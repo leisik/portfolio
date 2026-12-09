@@ -1,0 +1,264 @@
+[
+  {
+    "id": "project-01",
+    "title": "Landing Banach",
+    "description": "A bilingual website for a Polish blockchain startup. Available in Polish and English, it introduces the company’s mission, explains concepts like smart contracts and digital wallets in a beginner-friendly glossary, and gives visitors a way to get in touch.",
+    "my-role": "Designed and developed the entire landing page, implemented animations, and managed the production rollout.",
+    "technologies": [
+      "JavaScript",
+      "Material UI",
+      "CSS",
+      "HTML",
+      "Next.js",
+      "Vercel"
+    ],
+    "image": "/projects/landing-banach.png",
+    "demoUrl": null,
+    "sourceUrl": "https://landingbanach.vercel.app/",
+    "createdAt": {
+      "start": "2021-04",
+      "end": "2021-05"
+    }
+  },
+  {
+    "id": "project-02",
+    "title": "Soundoshi Landing Page",
+    "description": "A landing page for Soundoshi, a blockchain-based platform for music licensing and distribution. The page shows how music labels can offer tradable listening licenses, engage their most dedicated fans, and develop new revenue streams for artists.",
+    "my-role": "Collaborated with another developer, dividing ownership by page section. Designed and developed my assigned sections, implemented animations, and contributed to the production rollout.",
+    "technologies": [
+      "Next.js",
+      "React"
+    ],
+    "image": "/projects/landing-soundoshi.png",
+    "demoUrl": null,
+    "sourceUrl": "https://www.soundoshi.com/",
+    "createdAt": {
+      "start": "2022-06",
+      "end": "2022-07"
+    }
+  },
+  {
+    "id": "project-03",
+    "title": "PayBSV",
+    "description": "A website that allowed users to pay for items with Bitcoin SV (BSV).",
+    "my-role": "Designed and developed the entire landing page, implemented animations, and managed the production rollout.",
+    "technologies": [
+      "JavaScript",
+      "Material UI",
+      "CSS",
+      "HTML",
+      "Next.js",
+      "Vercel",
+      "Blockchain",
+      "LiveChat"
+    ],
+    "image": "/projects/paybsv.png",
+    "demoUrl": null,
+    "sourceUrl": "https://paybsv.vercel.app/",
+    "createdAt": {
+      "start": "2021-06",
+      "end": "2021-06"
+    }
+  },
+  {
+    "id": "project-04",
+    "title": "WieszCzemuMowiSieTuSzyfrem",
+    "description": "A website where users could claim a digital edition of the album PONO-PONDEMIA as an NFT.",
+    "my-role": "Collaborated with the client on the design, developed the website, managed its production launch, and maintained it after release.",
+    "technologies": [
+      "Next.js",
+      "Axios",
+      "MongoDB",
+      "CSS",
+      "JavaScript",
+      "Material UI"
+    ],
+    "image": "/projects/wiesz-czemu-mowi-sie-tu-szyfrem.png",
+    "demoUrl": null,
+    "sourceUrl": "https://wieszczemumowisietuszyfrem.vercel.app/",
+    "createdAt": {
+      "start": "2021-06",
+      "end": "2021-08"
+    }
+  },
+  {
+    "id": "project-05",
+    "title": "kupBSV",
+    "description": "A website for buying and selling Bitcoin SV (BSV) in Polish złoty (PLN).",
+    "my-role": "Researched implementation options, developed the website, and managed its production rollout.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "API",
+      "Axios",
+      "Blockchain",
+      "Material UI",
+      "Zustand",
+      "NextAuth.js"
+    ],
+    "image": "/projects/kupbsv.png",
+    "demoUrl": null,
+    "sourceUrl": "https://kupbsv.vercel.app/",
+    "createdAt": {
+      "start": "2021-03",
+      "end": "2021-03"
+    }
+  },
+  {
+    "id": "project-06",
+    "title": "Soundoshi",
+    "description": "A Web3 music streaming platform built around a blockchain-based token economy.",
+    "my-role": "Led frontend development, reviewed and approved UI designs, collaborated with the team on feature implementation, and conducted code reviews.",
+    "technologies": [
+      "Zustand",
+      "Audio Streaming",
+      "Blockchain",
+      "Tailwind CSS",
+      "NFT",
+      "NextAuth.js",
+      "API"
+    ],
+    "image": "/projects/soundoshi.jpg",
+    "demoUrl": null,
+    "demoNote": "No public demo is available because the project is confidential.",
+    "sourceUrl": null,
+    "createdAt": {
+      "start": "2022-04",
+      "end": "2023-07"
+    }
+  },
+  {
+    "id": "project-07",
+    "title": "Calo - Personalized Meal Planning Platform",
+    "description": "A responsive website for Calo’s personalized meal planning platform, built with a headless CMS and GraphQL.",
+    "my-role": "Developed the responsive frontend, configured WordPress as a headless CMS, created custom fields with ACF, and connected the frontend to WordPress via GraphQL and to other APIs.",
+    "technologies": [
+      "TypeScript",
+      "WordPress",
+      "Next.js",
+      "GraphQL",
+      "Framer Motion",
+      "ACF"
+    ],
+    "image": "/projects/calo.png",
+    "demoUrl": null,
+    "sourceUrl": "https://calo.app/en",
+    "createdAt": {
+      "start": "2023-09",
+      "end": "2024-04"
+    }
+  },
+  {
+    "id": "project-08",
+    "title": "Next Stop Earth - Travel Discovery Website",
+    "description": "An interactive travel discovery platform for exploring places worth visiting around the world on a 3D globe.",
+    "my-role": "Led development, set up Strapi and the code repository, coordinated directly with the U.S.-based client, and managed the production rollout.",
+    "technologies": [
+      "Next.js",
+      "Mapbox",
+      "Strapi",
+      "Heroku",
+      "PostgreSQL"
+    ],
+    "image": "/projects/next-stop-earth.png",
+    "demoUrl": null,
+    "sourceUrl": "https://nextstop.earth/",
+    "createdAt": {
+      "start": "2023-11",
+      "end": "2024-06"
+    }
+  },
+  {
+    "id": "project-09",
+    "title": "askSustainable",
+    "description": "An informational platform focused on personal finance, green banking, and sustainable investing, helping users explore climate-friendly financial products and sustainability concepts.",
+    "my-role": "Redesigned the entire platform, implemented multilingual support for Germany, Spain, and France, and integrated Airtable.",
+    "technologies": [
+      "Strapi",
+      "Airtable",
+      "API",
+      "NextAuth.js",
+      "Finance"
+    ],
+    "image": "/projects/ask-sustainable.png",
+    "demoUrl": null,
+    "demoNote": "The client took the site offline.",
+    "sourceUrl": null,
+    "createdAt": {
+      "start": "2024-04",
+      "end": "2024-10"
+    }
+  },
+  {
+    "id": "project-10",
+    "title": "Adchitects - Digital Agency Website",
+    "description": "A modern website for a digital agency that builds digital products, applications, web platforms, and e-commerce solutions for clients worldwide.",
+    "my-role": "Worked as a full-stack developer, collaborating with a frontend developer to build both the website’s frontend and backend.",
+    "technologies": [
+      "Next.js",
+      "Strapi",
+      "Tailwind CSS",
+      "Node.js",
+      "GraphQL",
+      "React Query",
+      "Framer Motion",
+      "React Hook Form",
+      "SendGrid"
+    ],
+    "image": "/projects/adchitects.png",
+    "demoUrl": null,
+    "sourceUrl": "https://adchitects.co/",
+    "createdAt": {
+      "start": "2025-02",
+      "end": "2025-08"
+    }
+  },
+  {
+    "id": "project-11",
+    "title": "SBG Funding – Online Funding Application",
+    "description": "A multi-step web application that lets business owners start the process of applying for business funding.",
+    "my-role": "Built the multi-step funding application from scratch, integrated it with Salesforce, and implemented application data storage in Firebase. Added email and phone verification and real-time validation for email addresses, phone numbers, tax IDs, and Social Security numbers.",
+    "technologies": [
+      "Next.js",
+      "React Hook Form",
+      "Salesforce",
+      "Firebase",
+      "Resend",
+      "Twilio",
+      "Plaid",
+      "Geocoding",
+      "PDF Generation"
+    ],
+    "image": "/projects/sbg-funding.png",
+    "demoUrl": null,
+    "sourceUrl": "https://apply.sbgfunding.com",
+    "createdAt": {
+      "start": "2025-07",
+      "end": "2026-01"
+    }
+  },
+  {
+    "id": "project-12",
+    "title": "Codeway - AI Powerhouse Website",
+    "description": "A corporate website showcasing Codeway’s products and culture, where visitors can explore careers, read company insights, and discover upcoming events.",
+    "my-role": "Led development of Codeway’s website, including its blog, careers section, and interactive events calendar. Set up a Turborepo monorepo, integrated DatoCMS via GraphQL, and built a custom CMS plugin. Implemented animations, server-side rendering, and dynamic metadata to support SEO.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "DatoCMS",
+      "GraphQL",
+      "Turborepo",
+      "GSAP",
+      "Motion"
+    ],
+    "image": "/projects/codeway.png",
+    "demoUrl": null,
+    "sourceUrl": "https://www.codeway.co/",
+    "createdAt": {
+      "start": "2026-04",
+      "end": "2026-06"
+    }
+  }
+]
