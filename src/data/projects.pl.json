@@ -260,5 +260,28 @@
       "start": "2026-04",
       "end": "2026-06"
     }
+  },
+  {
+    "id": "project-13",
+    "title": "TN Museum",
+    "description": "Interaktywna platforma Tenement Museum umożliwiająca wirtualne zwiedzanie wystaw za pomocą multimedialnych historii, galerii i animowanych przejść.",
+    "my-role": "Stworzyłem widoki wirtualnego zwiedzania, wdrożyłem animacje paralaksy i zintegrowałem Amazon S3 do przechowywania zasobów 3D.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Payload CMS",
+      "PostgreSQL",
+      "Amazon S3"
+    ],
+    "image": "/projects/tn-museum.png",
+    "demoUrl": null,
+    "sourceUrl": "https://www.tenementonline.org/",
+    "createdAt": {
+      "start": "2025-05",
+      "end": "2025-06"
+    }
   }
 ]
