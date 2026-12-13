@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react'
 import { profile } from '../data/profile'
 import { useCopy } from './language-context'
 import { Icon } from './portfolio-ui'
-import { TitleText } from './TitleText'
 
 export function ContactSection() {
   const copy = useCopy()
@@ -45,15 +44,15 @@ export function ContactSection() {
   }
 
   return <section className="frame contact" id="contact" aria-labelledby="contact-heading">
-    <h2 className="section-heading" id="contact-heading"><TitleText>{copy.contactLabel}</TitleText></h2>
-    <p className="contact-intro">
+    <h2 className="section-heading" id="contact-heading" data-home-reveal="contact"><span>{copy.contactLabel}</span></h2>
+    <p className="contact-intro" data-home-reveal="contact">
       <span>{copy.contactIntro}</span>
       <span>{copy.contactOutro}</span>
     </p>
 
     <div className="contact-layout">
       <div>
-        {status !== 'sent' && <form className="contact-form" onSubmit={sendEmail} aria-describedby="contact-form-status">
+        {status !== 'sent' && <form className="contact-form" onSubmit={sendEmail} aria-describedby="contact-form-status" data-home-stagger>
             <label className="contact-field">
               <Icon name="user" size={19} />
               <span className="visually-hidden">{labels.name}</span>
@@ -86,7 +85,7 @@ export function ContactSection() {
       </div>
 
       <address className="contact-details">
-        <ul>
+        <ul data-home-stagger>
           <li><a href={emailLink}><Icon name="mail" />{profile.email}</a></li>
           <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" />{profile.linkedin.replace(/^https:\/\/(?:www\.)?/, '').replace(/\/$/, '')}<Icon name="up" size={13} /></a></li>
           <li><a href={profile.github} target="_blank" rel="noopener noreferrer"><Icon name="github" />{profile.github.replace(/^https:\/\//, '')}<Icon name="up" size={13} /></a></li>

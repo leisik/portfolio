@@ -77,6 +77,11 @@ function Navbar({ pathname, url, language, onLanguageChange }: {
     return () => observer.disconnect()
   }, [activeSection, language])
 
+  function dismissMenu() {
+    setMenuUrl('')
+    menuToggle.current?.focus({ preventScroll: true })
+  }
+
   const sectionLinks = sections.map((section) => (
     <Link key={section} href={`/#${section}`} aria-current={activeSection === section ? 'location' : undefined} onClick={(event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -85,36 +90,36 @@ function Navbar({ pathname, url, language, onLanguageChange }: {
     }}><span>{copy[section]}</span></Link>
   ))
 
-  return <header ref={header} className="sticky-header" onKeyDown={(event) => {
-    if (event.key === 'Escape' && menuOpen) {
-      setMenuUrl('')
-      menuToggle.current?.focus()
-    }
-  }}>
-    <div className="site-header frame">
-      <Link href="/" className="brand" onClick={() => setMenuUrl('')}>
-        <span className="brand-name">{profile.name}<span className="brand-dot">.</span></span>
-        <span className="brand-subtitle">{copy.navSubtitle}</span>
-      </Link>
-      <button ref={menuToggle} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="navigation-panel" aria-label={menuOpen ? copy.closeMenu : copy.openMenu} onClick={() => setMenuUrl(menuOpen ? '' : url)}><Icon name={menuOpen ? 'close' : 'menu'} size={20} /></button>
-      <div className="navigation-panel" id="navigation-panel" data-open={menuOpen || undefined}>
-        <nav ref={navRef} className="site-nav" aria-label={copy.navigation}>
-          <span className="nav-indicator" hidden={!activeSection} aria-hidden="true" />
-          {sectionLinks}
-          {githubLink}
-        </nav>
-        <div className="header-actions">
-          <div className="language-switch" role="group" aria-label={copy.language}>
-            <button type="button" lang="pl" aria-label="Polski" aria-pressed={language === 'pl'} onClick={() => onLanguageChange('pl')}>PL</button>
-            <span aria-hidden="true">/</span>
-            <button type="button" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => onLanguageChange('en')}>EN</button>
+  return <>
+    {menuOpen && <div className="mobile-nav-backdrop" aria-hidden="true" onClick={dismissMenu} />}
+    <header ref={header} className="sticky-header" onKeyDown={(event) => {
+      if (event.key === 'Escape' && menuOpen) dismissMenu()
+    }}>
+      <div className="site-header frame">
+        <Link href="/" className="brand" onClick={() => setMenuUrl('')}>
+          <span className="brand-name">{profile.name}<span className="brand-dot">.</span></span>
+          <span className="brand-subtitle">{copy.navSubtitle}</span>
+        </Link>
+        <button ref={menuToggle} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="navigation-panel" aria-label={menuOpen ? copy.closeMenu : copy.openMenu} onClick={() => setMenuUrl(menuOpen ? '' : url)}><Icon name={menuOpen ? 'close' : 'menu'} size={20} /></button>
+        <div className="navigation-panel" id="navigation-panel" data-open={menuOpen || undefined}>
+          <nav ref={navRef} className="site-nav" aria-label={copy.navigation}>
+            <span className="nav-indicator" hidden={!activeSection} aria-hidden="true" />
+            {sectionLinks}
+            {githubLink}
+          </nav>
+          <div className="header-actions">
+            <div className="language-switch" role="group" aria-label={copy.language}>
+              <button type="button" lang="pl" aria-label="Polski" aria-pressed={language === 'pl'} onClick={() => onLanguageChange('pl')}>PL</button>
+              <span aria-hidden="true">/</span>
+              <button type="button" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => onLanguageChange('en')}>EN</button>
+            </div>
+            <ThemeToggle />
+            {githubLink}
           </div>
-          <ThemeToggle />
-          {githubLink}
         </div>
       </div>
-    </div>
-  </header>
+    </header>
+  </>
 }
 
 function RoutePosition({ url, pathname, onBackToTopChange }: {
@@ -206,7 +211,7 @@ export default function App() {
   return <LanguageContext value={language}>
     <a className="skip-link button button-dark" href="#main-content">{copy.skip}</a>
     <Navbar pathname={pathname} url={url} language={language} onLanguageChange={changeLanguage} />
-    <main id="main-content" tabIndex={-1} key={pathname} className={notFound ? 'page-enter not-found-page' : 'page-enter'}>
+    <main id="main-content" tabIndex={-1} key={pathname} className={notFound ? 'page-enter not-found-page' : pathname === '/' ? undefined : 'page-enter'}>
       <Suspense fallback={<p className="frame route-loading" role="status">{copy.loading}</p>}>
         <RoutePosition url={url} pathname={pathname} onBackToTopChange={setBackToTopPath} />
         {pathname === '/' ? <HomePage projects={projects} /> : pathname === projectsPath ? <ProjectsPage projects={projects} /> : project ? <ProjectDetailsPage project={project} next={projects[(projects.indexOf(project) + 1) % projects.length]} /> : <NotFoundPage />}

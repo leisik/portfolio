@@ -5,7 +5,7 @@ export function LoopRow({ label, items }: {
   label: string
   items: { node: ReactNode }[]
 }) {
-  return <div className="loop-row loop-row-skills">
+  return <div className="loop-row loop-row-skills" data-home-reveal="skills">
     <LogoLoop
       logos={items}
       ariaLabel={label}

@@ -4,7 +4,6 @@ import { technologiesByGroup, technologyName, type TechnologyGroup } from '../da
 import { useCopy } from './language-context'
 import { Icon } from './portfolio-ui'
 import { TechnologyLogo } from './TechnologyLogo'
-import { TitleText } from './TitleText'
 
 const featuredTechnologies = [
   'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js',
@@ -25,8 +24,8 @@ export function TechnologiesSection() {
   const [openGroup, setOpenGroup] = useState<TechnologyGroup | null>(null)
 
   return <section className="technologies" aria-labelledby="technologies-heading">
-    <h2 className="section-heading" id="technologies-heading"><TitleText>{copy.technologyHeading}</TitleText></h2>
-    <ul className="featured-technologies" aria-label={copy.technologyShowcase.featured}>
+    <h2 className="section-heading" id="technologies-heading" data-home-reveal><span>{copy.technologyHeading}</span></h2>
+    <ul className="featured-technologies" aria-label={copy.technologyShowcase.featured} data-home-stagger="rows">
       {featuredTechnologies.map((name) => <li className="featured-technology" key={name}>
         <span className="featured-technology-logo"><TechnologyLogo name={name} /></span>
         <span className="featured-technology-name">{name}</span>
