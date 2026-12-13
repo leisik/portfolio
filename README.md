@@ -31,13 +31,7 @@ Netlify builds use the site’s primary URL for canonicals, absolute social imag
 
 ## Contact email
 
-The contact form posts to `/api/contact`, served by the function in `netlify/functions/contact.mjs`. For local testing, run `npx netlify-cli dev` with these settings in a local `.env` file. On Netlify, set them as function environment variables.
-
-```dotenv
-RESEND_API_KEY=
-CONTACT_FROM=onboarding@resend.dev
-CONTACT_TO=maciejcieszyn1@gmail.com
-```
+The contact form posts to `/api/contact`, served by the function in `netlify/functions/contact.mjs`. Set `RESEND_API_KEY`, `CONTACT_FROM`, and `CONTACT_TO` as function environment variables in Netlify. For local testing, put them in a local `.env` file and run `npx netlify-cli dev`.
 
 Use a fresh sending-only Resend key. The onboarding sender requires the recipient to match the email on your Resend account. For production, set `CONTACT_FROM` to an address on your verified sending domain. If deploying to another host, route `/api/contact` to an equivalent server function.
 
