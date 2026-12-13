@@ -131,6 +131,7 @@ const TechText = ({
   style
 }: TechTextProps) => {
   const containerRef = useRef<HTMLSpanElement>(null);
+  const copyRef = useRef<HTMLSpanElement>(null);
   const baselineRef = useRef<HTMLSpanElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const settingsRef = useRef<Settings | null>(null);
@@ -170,12 +171,13 @@ const TechText = ({
 
   useEffect(() => {
     const container = containerRef.current;
+    const copy = copyRef.current;
     const baselineMarker = baselineRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     const scratch = document.createElement('canvas');
     const scratchCtx = scratch.getContext('2d');
-    if (!container || !canvas || !baselineMarker || !ctx || !scratchCtx) return undefined;
+    if (!container || !copy || !canvas || !baselineMarker || !ctx || !scratchCtx) return undefined;
 
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let width = 1;
@@ -769,7 +771,10 @@ const TechText = ({
       }
       const introPending = settings.intro !== 'none' && !introFinished;
       if (!pointer.inside && !container.hasAttribute('data-tech-text-active') && !settings.sweep && !introPending) return;
-      if (sizeDirty && !canvas.clientWidth) return;
+      if (sizeDirty && (!canvas.clientWidth || copy.getClientRects().length > 1)) {
+        container.removeAttribute('data-tech-text-active');
+        return;
+      }
       const typography = getComputedStyle(container);
       const fontSize = parseFloat(typography.fontSize);
       const s = {
@@ -1116,7 +1121,7 @@ const TechText = ({
 
   return (
     <span ref={containerRef} className={`tech-text ${className}`.trim()} style={style}>
-      <span className="tech-text-copy">{text}</span>
+      <span ref={copyRef} className="tech-text-copy">{text}</span>
       <span ref={baselineRef} className="tech-text-baseline" aria-hidden="true" />
       <canvas ref={canvasRef} className="tech-text-canvas" aria-hidden="true" />
     </span>

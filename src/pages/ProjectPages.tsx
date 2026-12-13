@@ -17,7 +17,7 @@ function externalUrl(value?: string | null) {
 export function ProjectsPage({ projects }: { projects: Project[] }) {
   const copy = useCopy()
   return <section className="frame inner-page">
-    <p className="eyebrow">{copy.portfolio}</p><h1><TitleText>{copy.allProjects}</TitleText></h1>
+    <p className="eyebrow">{copy.portfolio}</p><h1 data-back-to-top-after><TitleText>{copy.allProjects}</TitleText></h1>
     <div className="project-grid grid">{projects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div>
   </section>
 }
@@ -33,7 +33,7 @@ export function ProjectDetailsPage({ project, next }: { project: Project; next: 
     <Link className="inline-flex items-center gap-2 all-projects" href="/projects"><Icon name="previous" size={14} /> {copy.backProjects}</Link>
     <h1><TitleText>{project.title}</TitleText></h1>
     <p className="lead">{project.description}</p>
-    <div className="detail-cover">
+    <div className="detail-cover" data-back-to-top-after>
       <img src={project.image} alt={format(copy.coverAlt, { title: project.title })} width={project.imageWidth} height={project.imageHeight} />
     </div>
     <div className="detail-content">

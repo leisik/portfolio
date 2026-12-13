@@ -1,7 +1,8 @@
 .tech-text {
   position: relative;
   display: inline-block;
-  white-space: nowrap;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 
 .tech-text-baseline {

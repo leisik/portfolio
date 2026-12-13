@@ -12,7 +12,7 @@ import portrait from '../assets/hero-portrait.jpg'
 export default function HomePage({ projects }: { projects: Project[] }) {
   const copy = useCopy()
   return <>
-    <section className="hero" id="about" aria-labelledby="hero-title">
+    <section className="hero" id="about" aria-labelledby="hero-title" data-back-to-top-after>
       <div className="frame hero-inner grid">
         <div className="hero-copy">
           <p className="eyebrow"><TitleText hover reveal={false}>{copy.role.toUpperCase()}</TitleText></p>

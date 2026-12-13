@@ -25,7 +25,7 @@ function Navbar({ pathname, url, language, onLanguageChange }: {
   const [menuUrl, setMenuUrl] = useState('')
   const [active, setActive] = useState<(typeof sections)[number]>(sections[0])
   const header = useRef<HTMLElement>(null)
-  const desktopNav = useRef<HTMLElement>(null)
+  const navRef = useRef<HTMLElement>(null)
   const menuToggle = useRef<HTMLButtonElement>(null)
   const menuOpen = menuUrl === url
   const activeSection = pathname === '/' ? active : pathname.startsWith('/projects') ? 'work' : undefined
@@ -56,11 +56,13 @@ function Navbar({ pathname, url, language, onLanguageChange }: {
   }, [pathname])
 
   useLayoutEffect(() => {
-    const nav = desktopNav.current
+    const nav = navRef.current
     const link = nav?.querySelector<HTMLElement>('[aria-current]')
     if (!nav || !link) return
 
+    const mobile = matchMedia('(max-width: 960px)')
     const placeIndicator = () => {
+      if (mobile.matches) return
       nav.style.setProperty('--indicator-x', `${link.offsetLeft}px`)
       nav.style.setProperty('--indicator-width', `${link.offsetWidth}px`)
     }
@@ -92,30 +94,57 @@ function Navbar({ pathname, url, language, onLanguageChange }: {
         <span className="brand-name">{profile.name}<span className="brand-dot">.</span></span>
         <span className="brand-subtitle">{copy.navSubtitle}</span>
       </Link>
-      <nav ref={desktopNav} className="desktop-nav" aria-label={copy.navigation}>
-        <span className="nav-indicator" hidden={!activeSection} aria-hidden="true" />
-        {sectionLinks}
-      </nav>
-      <div className="header-actions">
-        <div className="language-switch" role="group" aria-label={copy.language}>
-          <button type="button" lang="pl" aria-label="Polski" aria-pressed={language === 'pl'} onClick={() => onLanguageChange('pl')}>PL</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => onLanguageChange('en')}>EN</button>
+      <button ref={menuToggle} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="navigation-panel" aria-label={menuOpen ? copy.closeMenu : copy.openMenu} onClick={() => setMenuUrl(menuOpen ? '' : url)}><Icon name={menuOpen ? 'close' : 'menu'} size={20} /></button>
+      <div className="navigation-panel" id="navigation-panel" data-open={menuOpen || undefined}>
+        <nav ref={navRef} className="site-nav" aria-label={copy.navigation}>
+          <span className="nav-indicator" hidden={!activeSection} aria-hidden="true" />
+          {sectionLinks}
+          {githubLink}
+        </nav>
+        <div className="header-actions">
+          <div className="language-switch" role="group" aria-label={copy.language}>
+            <button type="button" lang="pl" aria-label="Polski" aria-pressed={language === 'pl'} onClick={() => onLanguageChange('pl')}>PL</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => onLanguageChange('en')}>EN</button>
+          </div>
+          <ThemeToggle />
+          {githubLink}
         </div>
-        <ThemeToggle />
-        {githubLink}
-        <button ref={menuToggle} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-nav" aria-label={menuOpen ? copy.closeMenu : copy.openMenu} onClick={() => setMenuUrl(menuOpen ? '' : url)}><Icon name={menuOpen ? 'close' : 'menu'} size={20} /></button>
       </div>
-      <nav id="mobile-nav" className="mobile-nav" hidden={!menuOpen} aria-label={copy.navigation}>
-        {sectionLinks}
-        {githubLink}
-      </nav>
     </div>
   </header>
 }
 
-function RoutePosition({ url }: { url: string }) {
+function RoutePosition({ url, pathname, onBackToTopChange }: {
+  url: string
+  pathname: string
+  onBackToTopChange: (path?: string) => void
+}) {
   useLayoutEffect(() => restorePosition(url), [url])
+
+  useLayoutEffect(() => {
+    const firstSection = document.querySelector('[data-back-to-top-after]')
+    if (!firstSection) return
+
+    const header = document.querySelector<HTMLElement>('.sticky-header')
+    const mobile = matchMedia('(max-width: 960px)')
+    const update = () => {
+      const passed = mobile.matches && firstSection.getBoundingClientRect().bottom <= (header?.offsetHeight ?? 0)
+      onBackToTopChange(passed ? pathname : undefined)
+    }
+
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(firstSection)
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [pathname, onBackToTopChange])
+
   return null
 }
 
@@ -148,6 +177,7 @@ function updatePageMetadata(language: Language, title: string, description: stri
 
 export default function App() {
   const [language, setLanguage] = useState(initialLanguage)
+  const [backToTopPath, setBackToTopPath] = useState<string>()
   const previousLanguage = useRef(language)
   const copy = content[language]
   const projects = projectsFor(language)
@@ -168,7 +198,7 @@ export default function App() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const text = document.querySelectorAll<HTMLElement>(
-      '.desktop-nav > a > span, .mobile-nav > a > span, main :is(h1, h2, h3, p, .all-projects, .button, .next-project strong, .next-project .eyebrow), .site-footer button',
+      '.site-nav > a > span, main :is(h1, h2, h3, p, .all-projects, .button, .next-project strong, .next-project .eyebrow), .site-footer button',
     )
     const animations = Array.from(text)
       .filter((element) => {
@@ -197,7 +227,7 @@ export default function App() {
     <Navbar pathname={pathname} url={url} language={language} onLanguageChange={changeLanguage} />
     <main id="main-content" tabIndex={-1} key={pathname} className={notFound ? 'page-enter not-found-page' : 'page-enter'}>
       <Suspense fallback={<p className="frame route-loading" role="status">{copy.loading}</p>}>
-        <RoutePosition url={url} />
+        <RoutePosition url={url} pathname={pathname} onBackToTopChange={setBackToTopPath} />
         {pathname === '/' ? <HomePage projects={projects} /> : pathname === '/projects' ? <ProjectsPage projects={projects} /> : project ? <ProjectDetailsPage project={project} next={projects[(projects.indexOf(project) + 1) % projects.length]} /> : <NotFoundPage />}
       </Suspense>
     </main>
@@ -209,7 +239,18 @@ export default function App() {
           {profile.github && <a href={profile.github} aria-label="GitHub"><Icon name="github" /></a>}
           {profile.linkedin && <a href={profile.linkedin} aria-label="LinkedIn"><Icon name="linkedin" /></a>}
         </div>
-        <button type="button" className="all-projects inline-flex items-center gap-2" onClick={() => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>{copy.top} <Icon name="arrowUp" size={14} /></button>
+        <button
+          type="button"
+          className="back-to-top all-projects inline-flex items-center gap-2"
+          aria-label={copy.top}
+          data-visible={backToTopPath === pathname || undefined}
+          onClick={(event) => {
+            if (event.detail === 0) document.getElementById('main-content')?.focus({ preventScroll: true })
+            window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+          }}
+        >
+          <span>{copy.top}</span><Icon name="arrowUp" size={14} />
+        </button>
       </div>
     </footer>
   </LanguageContext>
