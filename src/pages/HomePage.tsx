@@ -7,6 +7,7 @@ import { SkillsSection } from '../components/SkillsSection'
 import { Icon, ProjectCard } from '../components/portfolio-ui'
 import { ProjectGallery } from '../components/ProjectGallery'
 import { Link } from '../components/navigation'
+import { TitleText } from '../components/TitleText'
 
 export function SocialLinks() {
   return <div className="social-links inline-flex items-center gap-4">
@@ -22,7 +23,7 @@ export default function HomePage({ featured, projects }: { featured: Project[]; 
       <div className="frame hero-inner relative grid">
         <div className="hero-copy relative">
           <p className="eyebrow">{copy.role}</p>
-          <h1 id="hero-title">{copy.heroFirst}<br /> {copy.heroSecond}<br /> {copy.heroThird} <em>{copy.heroAccent}</em></h1>
+          <h1 id="hero-title"><TitleText>{copy.heroFirst}</TitleText><br /> <TitleText>{copy.heroSecond}</TitleText><br /> <TitleText>{copy.heroThird}</TitleText> <em><TitleText>{copy.heroAccent}</TitleText></em></h1>
           <p className="intro">{format(copy.intro, { name: profile.name })}</p>
           <div className="actions flex flex-wrap gap-3">
             <Link className="button button-dark inline-flex items-center gap-2" href="/#work">{copy.viewWork} <Icon name="arrow" size={15} /></Link>
@@ -36,7 +37,7 @@ export default function HomePage({ featured, projects }: { featured: Project[]; 
 
     <section className="frame work section-rule" id="work">
       <p className="eyebrow">{copy.featuredLabel}</p>
-      <h2>{copy.selectedProjects}</h2>
+      <h2><TitleText>{copy.selectedProjects}</TitleText></h2>
       <div className="project-grid grid">{projects.map((project) => <ProjectCard key={project.slug} project={project} compactTags />)}</div>
     </section>
 

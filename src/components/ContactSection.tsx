@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { profile } from '../data/profile'
 import { useCopy } from './language-context'
 import { Icon } from './portfolio-ui'
+import { TitleText } from './TitleText'
 
 export function ContactSection() {
   const copy = useCopy()
@@ -44,7 +45,7 @@ export function ContactSection() {
   }
 
   return <section className="frame contact" id="contact" aria-labelledby="contact-heading">
-    <h2 className="section-heading" id="contact-heading">{copy.contactLabel}</h2>
+    <h2 className="section-heading" id="contact-heading"><TitleText>{copy.contactLabel}</TitleText></h2>
     <p className="contact-intro">
       <span>{copy.contactIntro}</span>
       <span>{copy.contactOutro}</span>

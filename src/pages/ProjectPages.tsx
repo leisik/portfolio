@@ -3,6 +3,7 @@ import { format } from '../data/language'
 import { useCopy } from '../components/language-context'
 import { Icon, ProjectCard, Tags } from '../components/portfolio-ui'
 import { Link } from '../components/navigation'
+import { TitleText } from '../components/TitleText'
 
 function externalUrl(value?: string | null) {
   try {
@@ -16,7 +17,7 @@ function externalUrl(value?: string | null) {
 export function ProjectsPage({ projects }: { projects: Project[] }) {
   const copy = useCopy()
   return <section className="frame inner-page">
-    <p className="eyebrow">{copy.portfolio}</p><h1>{copy.allProjects}</h1>
+    <p className="eyebrow">{copy.portfolio}</p><h1><TitleText>{copy.allProjects}</TitleText></h1>
     <div className="project-grid grid">{projects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div>
   </section>
 }
@@ -30,16 +31,16 @@ export function ProjectDetailsPage({ project, next }: { project: Project; next: 
   ]
   return <article className="frame inner-page">
     <Link className="inline-flex items-center gap-2 all-projects" href="/projects"><Icon name="previous" size={14} /> {copy.backProjects}</Link>
-    <h1>{project.title}</h1>
+    <h1><TitleText>{project.title}</TitleText></h1>
     <p className="lead">{project.description}</p>
     <img className="detail-cover" src={project.image} alt={format(copy.coverAlt, { title: project.title })} width={project.imageWidth} height={project.imageHeight} />
     <div className="detail-content">
-      {project.overview && <section><h2>{copy.overview}</h2><p>{project.overview}</p></section>}
-      {project.problem && project.solution && <section><h2>{copy.problemSolution}</h2><p>{project.problem}</p><p>{project.solution}</p></section>}
-      <section><h2>{copy.myRole}</h2><p>{project.role}</p></section>
-      <section><h2>{copy.stack}</h2><Tags project={project} /></section>
-      {project.features?.length && <section><h2>{copy.features}</h2><ul className="feature-list">{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></section>}
-      {project.screenshots?.length && <section><h2>{copy.screenshots}</h2>{project.screenshots.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</section>}
+      {project.overview && <section><h2><TitleText>{copy.overview}</TitleText></h2><p>{project.overview}</p></section>}
+      {project.problem && project.solution && <section><h2><TitleText>{copy.problemSolution}</TitleText></h2><p>{project.problem}</p><p>{project.solution}</p></section>}
+      <section><h2><TitleText>{copy.myRole}</TitleText></h2><p>{project.role}</p></section>
+      <section><h2><TitleText>{copy.stack}</TitleText></h2><Tags project={project} /></section>
+      {project.features?.length && <section><h2><TitleText>{copy.features}</TitleText></h2><ul className="feature-list">{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></section>}
+      {project.screenshots?.length && <section><h2><TitleText>{copy.screenshots}</TitleText></h2>{project.screenshots.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</section>}
       <div className="flex flex-wrap gap-3">{links.map(({ label, url }) => url && <a key={label} className="button button-outline inline-flex items-center gap-2" href={url}>{label}<Icon name="up" size={14} /></a>)}</div>
     </div>
     <Link className="next-project flex items-center justify-between" href={`/projects/${next.slug}`}><span><span className="eyebrow">{copy.nextProject}</span><strong>{next.title}</strong></span><Icon name="arrow" size={24} /></Link>
@@ -49,7 +50,7 @@ export function ProjectDetailsPage({ project, next }: { project: Project; next: 
 export function NotFoundPage() {
   const copy = useCopy()
   return <section className="frame inner-page">
-    <p className="eyebrow">404</p><h1>{copy.notFound}</h1>
+    <p className="eyebrow">404</p><h1><TitleText>{copy.notFound}</TitleText></h1>
     <p className="lead">{copy.notFoundMessage}</p>
     <Link className="button button-dark inline-flex items-center gap-2" href="/">{copy.backHome} <Icon name="arrow" size={15} /></Link>
   </section>

@@ -1,0 +1,28 @@
+.tech-text {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.tech-text-baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+.tech-text-canvas {
+  display: none;
+  position: absolute;
+  inset: -.2em;
+  width: calc(100% + .4em);
+  height: calc(100% + .4em);
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .tech-text-canvas { display: block; }
+  .tech-text[data-tech-text-active] .tech-text-canvas { opacity: 1; }
+  .tech-text[data-tech-text-active] .tech-text-copy { opacity: 0; }
+}

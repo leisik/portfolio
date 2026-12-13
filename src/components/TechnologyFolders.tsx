@@ -3,12 +3,13 @@ import { format } from '../data/language'
 import { technologiesByGroup, technologyName } from '../data/technologies'
 import FolderFloat, { folderNoteRowHeight } from './folder-float/FolderFloat'
 import { useCopy } from './language-context'
+import { TitleText } from './TitleText'
 
 export function TechnologyFolders() {
   const copy = useCopy()
 
   return <section className="frame technology-folders section-rule" aria-labelledby="technology-folders-heading">
-    <h2 className="section-heading" id="technology-folders-heading">{copy.technologyHeading}</h2>
+    <h2 className="section-heading" id="technology-folders-heading"><TitleText>{copy.technologyHeading}</TitleText></h2>
     <ul className="technology-folder-grid">
       {technologiesByGroup.map(({ id, names }) => <TechnologyFolder key={id} label={copy.technologyGroups[id]} names={names} />)}
     </ul>

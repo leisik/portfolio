@@ -4,6 +4,7 @@ import { useCopy } from './language-context'
 import { Icon } from './portfolio-ui'
 import { LoopRow } from './LoopRow'
 import { TechnologyLogo } from './TechnologyLogo'
+import { TitleText } from './TitleText'
 
 type Category = TechnologyGroup | 'all'
 
@@ -61,7 +62,7 @@ export function SkillsSection() {
     .flatMap(({ names }) => names)
 
   return <section className="frame skills section-rule" id="skills" aria-labelledby="skills-heading">
-    <h2 className="section-heading" id="skills-heading">{copy.skillsLabel}</h2>
+    <h2 className="section-heading" id="skills-heading"><TitleText>{copy.skillsLabel}</TitleText></h2>
     <LoopRow label={copy.skillsLabel} variant="skills" items={[
       ...copy.coreSkills.map((name, index) => ({
         node: <div className="skill-loop-card">
@@ -74,7 +75,7 @@ export function SkillsSection() {
       })),
     ]} />
 
-    <h2 className="section-heading" id="technologies-heading">{copy.technologyHeading}</h2>
+    <h2 className="section-heading" id="technologies-heading"><TitleText>{copy.technologyHeading}</TitleText></h2>
     <div className="technology-filters" role="group" aria-label={copy.loop.filter}>
       <button type="button" aria-pressed={category === 'all'} onClick={() => selectCategory('all')}>{copy.loop.all}</button>
       {technologiesByGroup.map(({ id }) => <button key={id} type="button" aria-pressed={category === id}
