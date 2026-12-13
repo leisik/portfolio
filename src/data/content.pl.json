@@ -22,32 +22,13 @@
   "heroSecond": "strony i aplikacje,",
   "heroThird": "z których",
   "heroAccent": "chce się korzystać.",
-  "intro": "Nazywam się {name}. Tworzę szybkie, skalowalne i przyjazne w obsłudze aplikacje internetowe.",
+  "intro": "Nazywam się {name} i jestem programistą full-stack. Tworzę produkty webowe od podstaw, od dostępnych interfejsów po obsługujące je API.",
   "viewWork": "Zobacz projekty",
   "contactMe": "Skontaktuj się",
   "skillsLabel": "Moje umiejętności",
-  "aboutLabel": "O mnie",
-  "aboutTitle": "Programista, który dba o szczegóły.",
-  "bio": "Lubię tworzyć produkty od początku do końca, od dopracowanego i dostępnego interfejsu po niezawodny, skalowalny backend. Cenię czytelny kod, przemyślany UX i proste, skuteczne rozwiązania techniczne.",
-  "workspaceAlt": "Biurko w słońcu z laptopem, kawą i rośliną",
-  "capabilities": [
-    [
-      "Programowanie fullstack",
-      "Od pomysłu do wdrożenia."
-    ],
-    [
-      "Tworzenie z myślą o produkcie",
-      "Rozwiązania techniczne, które odpowiadają na realne potrzeby."
-    ],
-    [
-      "Kod łatwy w utrzymaniu",
-      "Czytelny, skalowalny i gotowy na zmiany."
-    ]
-  ],
   "featuredLabel": "Wybrane realizacje",
   "selectedProjects": "Wybrane projekty",
   "allProjects": "Wszystkie projekty",
-  "viewAll": "Zobacz wszystkie projekty",
   "contactLabel": "Kontakt",
   "contactIntro": "Masz pomysł na projekt, pytanie lub chcesz się przywitać?",
   "contactOutro": "Chętnie Cię poznam.",
@@ -59,6 +40,7 @@
   "prevProject": "Poprzedni projekt",
   "nextProject": "Następny projekt",
   "previewAlt": "Podgląd projektu {title}",
+  "moreTechnologies": "Dodatkowe technologie ({count})",
   "coverAlt": "Okładka projektu {title}",
   "portfolio": "Portfolio",
   "demo": "Wersja demonstracyjna",

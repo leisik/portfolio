@@ -22,32 +22,13 @@
   "heroSecond": "web experiences",
   "heroThird": "that",
   "heroAccent": "feel right.",
-  "intro": "I’m {name}, a fullstack developer who turns ideas into fast, scalable and user-friendly web applications.",
+  "intro": "I’m {name}, a full-stack developer. I build web products end to end, from accessible interfaces to the APIs that support them.",
   "viewWork": "View My Work",
   "contactMe": "Contact Me",
   "skillsLabel": "My Skills",
-  "aboutLabel": "About Me",
-  "aboutTitle": "A developer who cares about the details.",
-  "bio": "I enjoy building products end-to-end, from a polished, accessible frontend to a reliable, scalable backend. I value clean code, thoughtful UX and a simple, effective tech stack.",
-  "workspaceAlt": "Sunlit desk with a laptop, coffee and a plant",
-  "capabilities": [
-    [
-      "Fullstack development",
-      "From idea to deployment."
-    ],
-    [
-      "Product-focused development",
-      "Technical solutions with real impact."
-    ],
-    [
-      "Clean and maintainable code",
-      "Readable, scalable and built to last."
-    ]
-  ],
   "featuredLabel": "Featured Work",
   "selectedProjects": "Selected Projects",
   "allProjects": "All projects",
-  "viewAll": "View All Projects",
   "contactLabel": "Get In Touch",
   "contactIntro": "Have a project in mind, a question, or just want to say hi?",
   "contactOutro": "I’d love to hear from you.",
@@ -59,6 +40,7 @@
   "prevProject": "Previous project",
   "nextProject": "Next project",
   "previewAlt": "{title} preview",
+  "moreTechnologies": "Additional technologies ({count})",
   "coverAlt": "{title} project cover",
   "portfolio": "Portfolio",
   "demo": "Live demo",

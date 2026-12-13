@@ -4,5 +4,4 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/maciej-cieszynski/',
   email: 'maciejcieszyn1@gmail.com',
   resume: '',
-  workspace: '/images/workspace.jpg',
 }

@@ -57,7 +57,7 @@ export function ProjectGallery({ featured }: { featured: Project[] }) {
         <div className="preview-track" style={{ translate: `${drag}px 0` }} data-dragging={drag !== 0}>
           {featured.map((item, index) => {
             const position = index === active ? 'center' : index === wrap(active - 1) ? 'left' : 'right'
-            const preview = <img src={item.image} alt="" width={1536} height={341} draggable={false} fetchPriority={index === 0 ? 'high' : 'auto'} />
+            const preview = <img src={item.image} alt="" width={item.imageWidth} height={item.imageHeight} draggable={false} fetchPriority={index === 0 ? 'high' : 'auto'} />
             return <div key={item.slug} className={`preview preview-${position}`}>
               {position === 'center'
                 ? <Link href={`/projects/${item.slug}`} aria-label={format(copy.viewProject, { title: item.title })}>{preview}</Link>

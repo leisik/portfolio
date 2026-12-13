@@ -44,7 +44,6 @@ Use a fresh sending-only Resend key. The onboarding sender requires the recipien
 ## Content
 
 - Update your name, bio, public email, social URLs and résumé URL in `src/data/profile.ts`. Set the contact form recipient separately through `CONTACT_TO`.
-- Replace `public/images/workspace.jpg`, or point the workspace field in `src/data/profile.ts` to a new asset.
 - Edit `src/data/content.en.json` and `src/data/content.pl.json` to update interface copy and bio. The PL / EN toggle remembers the selected language in the browser.
 - Edit the featured project IDs in `src/data/projects.ts` to change which projects appear on the homepage. Projects are ordered by completion month, newest first. Update archive content in `src/data/projects.en.json` and `src/data/projects.pl.json`. Keep matching project IDs in both files. Routes use the English image filenames as stable slugs.
 - Edit `src/data/technologies.ts` to update technology rows. Logo files are in `public/technology-logos`, and `src/data/technology-logos.json` records their sources. Technologies newly added to project data appear automatically if they are missing from the groups.

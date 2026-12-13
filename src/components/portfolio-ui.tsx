@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import type { Project } from '../data/projects'
 import { format } from '../data/language'
 import { useCopy } from './language-context'
@@ -52,15 +52,66 @@ export function Tags({ project, limit }: { project: Project; limit?: number }) {
   return <ul className="tags flex flex-wrap gap-1">{project.technologies.slice(0, limit).map((tech) => <li key={tech}>{tech}</li>)}</ul>
 }
 
-export function ProjectCard({ project }: { project: Project }) {
+function TechnologyRow({ technologies }: { technologies: string[] }) {
   const copy = useCopy()
+  const row = useRef<HTMLDivElement>(null)
+  const measurement = useRef<HTMLUListElement>(null)
+  const [visibleCount, setVisibleCount] = useState(0)
+  const total = technologies.length
+  const hidden = technologies.slice(visibleCount)
+
+  useLayoutEffect(() => {
+    const container = row.current
+    const sizingList = measurement.current
+    if (!container || !sizingList) return
+
+    const measure = () => {
+      const available = container.getBoundingClientRect().width
+      const gap = Number.parseFloat(getComputedStyle(sizingList).columnGap)
+      const widths = Array.from(sizingList.children, (item) => item.getBoundingClientRect().width)
+      let tagWidth = 0
+      let fits = 0
+
+      // The sizing list contains the tags first, then badges from +1 to +total.
+      for (let count = 0; count <= total; count++) {
+        const remaining = total - count
+        const badgeWidth = remaining ? widths[total + remaining - 1] + (count ? gap : 0) : 0
+        if (tagWidth + badgeWidth <= available) fits = count
+        if (remaining) tagWidth += widths[count] + (count ? gap : 0)
+      }
+
+      setVisibleCount(fits)
+    }
+
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(container)
+    observer.observe(sizingList)
+    return () => observer.disconnect()
+  }, [technologies, total])
+
+  return <div className="technology-row" ref={row}>
+    <ul className="tags flex gap-1">
+      {technologies.slice(0, visibleCount).map((tech) => <li key={tech}>{tech}</li>)}
+      {hidden.length > 0 && <li aria-label={format(copy.moreTechnologies, { count: String(hidden.length) })} title={hidden.join(', ')}>+{hidden.length}</li>}
+    </ul>
+    <ul className="tags technology-row-measurement flex gap-1" ref={measurement} aria-hidden="true">
+      {technologies.map((tech) => <li key={tech}>{tech}</li>)}
+      {technologies.map((tech, index) => <li key={`count-${tech}`}>+{index + 1}</li>)}
+    </ul>
+  </div>
+}
+
+export function ProjectCard({ project, compactTags = false }: { project: Project; compactTags?: boolean }) {
+  const copy = useCopy()
+  const imageClass = project.slug === 'soundoshi' ? 'card-image card-image-wide relative' : 'card-image relative'
   return <article className="project-card">
-    <Link className="card-image relative" href={`/projects/${project.slug}`} aria-label={format(copy.viewProject, { title: project.title })}>
-      <img src={project.image} alt={format(copy.previewAlt, { title: project.title })} loading="lazy" width={720} height={400} />
+    <Link className={imageClass} href={`/projects/${project.slug}`} aria-label={format(copy.viewProject, { title: project.title })}>
+      <img src={project.image} alt={format(copy.previewAlt, { title: project.title })} loading="lazy" width={project.imageWidth} height={project.imageHeight} />
       <span className="round-button grid place-items-center"><Icon name="up" size={16} /></span>
     </Link>
     <h3>{project.title}</h3>
-    <p>{project.description}</p>
-    <Tags project={project} />
+    <p className={project.excerpt ? 'project-excerpt' : undefined}>{project.excerpt ?? project.description}</p>
+    {compactTags ? <TechnologyRow technologies={project.technologies} /> : <Tags project={project} />}
   </article>
 }

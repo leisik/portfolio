@@ -7,8 +7,11 @@ export interface Project {
   slug: string
   title: string
   description: string
+  excerpt?: string
   technologies: string[]
   image: string
+  imageWidth?: number
+  imageHeight?: number
   overview?: string
   problem?: string
   solution?: string
@@ -21,6 +24,22 @@ export interface Project {
 }
 
 const featuredIds = new Set(['project-08', 'project-10', 'project-11'])
+
+const imageDimensions: Partial<Record<string, readonly [width: number, height: number]>> = {
+  '/projects/landing-banach.png': [1920, 930],
+  '/projects/landing-soundoshi.png': [1920, 932],
+  '/projects/paybsv.png': [1920, 938],
+  '/projects/wiesz-czemu-mowi-sie-tu-szyfrem.png': [1920, 938],
+  '/projects/kupbsv.png': [1920, 937],
+  '/projects/soundoshi.jpg': [1920, 1080],
+  '/projects/calo.png': [1920, 937],
+  '/projects/next-stop-earth.png': [1920, 938],
+  '/projects/ask-sustainable.png': [1903, 926],
+  '/projects/adchitects.png': [1920, 935],
+  '/projects/sbg-funding.png': [1920, 936],
+  '/projects/codeway.png': [1920, 937],
+  '/projects/tn-museum.png': [1920, 937],
+}
 
 export function featuredProjects(projects: Project[]): Project[] {
   return projects.filter((project) => featuredIds.has(project.id))
@@ -35,13 +54,17 @@ const newestFirst = [...archiveEn].sort((a, b) =>
 export function projectsFor(language: Language): Project[] {
   return newestFirst.map((original) => {
     const item = language === 'pl' ? polishArchive.get(original.id) ?? original : original
+    const [imageWidth, imageHeight] = imageDimensions[item.image] ?? []
     return {
       id: original.id,
       slug: original.image.split('/').pop()!.replace(/\.[^.]+$/, ''),
       title: item.title,
       description: item.description,
+      excerpt: item.excerpt,
       technologies: item.technologies,
       image: item.image,
+      imageWidth,
+      imageHeight,
       role: item['my-role'],
       demo: item.demoUrl,
       repository: item.sourceUrl?.startsWith('https://github.com/') ? item.sourceUrl : undefined,

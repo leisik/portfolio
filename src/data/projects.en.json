@@ -2,6 +2,7 @@
   {
     "id": "project-01",
     "title": "Landing Banach",
+    "excerpt": "A bilingual website for a Polish blockchain startup.",
     "description": "A bilingual website for a Polish blockchain startup. Available in Polish and English, it introduces the company’s mission, explains concepts like smart contracts and digital wallets in a beginner-friendly glossary, and gives visitors a way to get in touch.",
     "my-role": "Designed and developed the entire landing page, implemented animations, and managed the production rollout.",
     "technologies": [
@@ -23,6 +24,7 @@
   {
     "id": "project-02",
     "title": "Soundoshi Landing Page",
+    "excerpt": "A landing page for a Web3 music licensing platform.",
     "description": "A landing page for Soundoshi, a blockchain-based platform for music licensing and distribution. The page shows how music labels can offer tradable listening licenses, engage their most dedicated fans, and develop new revenue streams for artists.",
     "my-role": "Collaborated with another developer, dividing ownership by page section. Designed and developed my assigned sections, implemented animations, and contributed to the production rollout.",
     "technologies": [
@@ -129,7 +131,7 @@
   },
   {
     "id": "project-07",
-    "title": "Calo",
+    "title": "Calo App",
     "description": "A responsive website for Calo’s personalized meal planning platform, built with a headless CMS and GraphQL.",
     "my-role": "Developed the responsive frontend, configured WordPress as a headless CMS, created custom fields with ACF, and connected the frontend to WordPress via GraphQL and to other APIs.",
     "technologies": [
@@ -170,7 +172,8 @@
   },
   {
     "id": "project-09",
-    "title": "askSustainable",
+    "title": "AskSustainable",
+    "excerpt": "A guide to green banking and sustainable investing.",
     "description": "An informational platform focused on personal finance, green banking, and sustainable investing, helping users explore climate-friendly financial products and sustainability concepts.",
     "my-role": "Redesigned the entire platform, implemented multilingual support for Germany, Spain, and France, and integrated Airtable.",
     "technologies": [

@@ -156,7 +156,7 @@ export default function App() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const text = document.querySelectorAll<HTMLElement>(
-      '.desktop-nav > a > span, .mobile-nav > a > span, main :is(h1, h2, h3, p, .values strong, .all-projects, .button, .next-project strong, .next-project .eyebrow), .site-footer button',
+      '.desktop-nav > a > span, .mobile-nav > a > span, main :is(h1, h2, h3, p, .all-projects, .button, .next-project strong, .next-project .eyebrow), .site-footer button',
     )
     const animations = Array.from(text)
       .filter((element) => {
@@ -186,7 +186,7 @@ export default function App() {
     <main id="main-content" tabIndex={-1} key={pathname} className="page-enter">
       <Suspense fallback={<p className="frame route-loading" role="status">{copy.loading}</p>}>
         <RoutePosition url={url} />
-        {pathname === '/' ? <HomePage featured={featuredProjects(projects)} /> : pathname === '/projects' ? <ProjectsPage projects={projects} /> : project ? <ProjectDetailsPage project={project} next={projects[(projects.indexOf(project) + 1) % projects.length]} /> : <NotFoundPage />}
+        {pathname === '/' ? <HomePage featured={featuredProjects(projects)} projects={projects} /> : pathname === '/projects' ? <ProjectsPage projects={projects} /> : project ? <ProjectDetailsPage project={project} next={projects[(projects.indexOf(project) + 1) % projects.length]} /> : <NotFoundPage />}
       </Suspense>
     </main>
     <footer>
