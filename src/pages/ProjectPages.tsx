@@ -33,7 +33,9 @@ export function ProjectDetailsPage({ project, next }: { project: Project; next: 
     <Link className="inline-flex items-center gap-2 all-projects" href="/projects"><Icon name="previous" size={14} /> {copy.backProjects}</Link>
     <h1><TitleText>{project.title}</TitleText></h1>
     <p className="lead">{project.description}</p>
-    <img className="detail-cover" src={project.image} alt={format(copy.coverAlt, { title: project.title })} width={project.imageWidth} height={project.imageHeight} />
+    <div className="detail-cover">
+      <img src={project.image} alt={format(copy.coverAlt, { title: project.title })} width={project.imageWidth} height={project.imageHeight} />
+    </div>
     <div className="detail-content">
       {project.overview && <section><h2><TitleText>{copy.overview}</TitleText></h2><p>{project.overview}</p></section>}
       {project.problem && project.solution && <section><h2><TitleText>{copy.problemSolution}</TitleText></h2><p>{project.problem}</p><p>{project.solution}</p></section>}

@@ -106,9 +106,22 @@
     "location": "Zdalnie · Poznań, Polska",
     "emptyMessage": "Wpisz treść wiadomości."
   },
-  "loop": {
-    "all": "Wszystkie technologie",
-    "filter": "Kategoria technologii"
+  "technologyShowcase": {
+    "featured": "Wybrane technologie",
+    "explore": "Zobacz wszystkie technologie",
+    "more": "Jeszcze {count}",
+    "uses": {
+      "React": "Interfejsy użytkownika",
+      "Next.js": "Aplikacje full-stack",
+      "TypeScript": "JavaScript z typami",
+      "Tailwind CSS": "Stylowanie klasami użytkowymi",
+      "Node.js": "JavaScript po stronie serwera",
+      "GraphQL": "API do pobierania danych",
+      "PostgreSQL": "Relacyjne bazy danych",
+      "Payload CMS": "Zarządzanie treścią",
+      "Vercel": "Wdrażanie aplikacji",
+      "Playwright": "Testy end-to-end"
+    }
   },
   "technologyFolderCount": "Liczba narzędzi: {count}"
 }

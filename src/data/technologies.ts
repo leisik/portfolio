@@ -23,7 +23,7 @@ const technologyGroups = {
     'Node.js', 'API', 'REST API', 'GraphQL', 'NextAuth.js', 'Java', 'Bash',
     'Firefly', 'Headless CMS', 'Payload CMS', 'Strapi', 'Sanity', 'DatoCMS', 'WordPress', 'ACF',
   ],
-  database: ['MongoDB', 'PostgreSQL', 'Firebase'],
+  database: ['MongoDB', 'PostgreSQL', 'Supabase', 'Firebase'],
   integrations: [
     'Airtable', 'Salesforce', 'Plaid', 'Mapbox', 'Geocoding', 'LiveChat', 'Twilio',
     'Resend', 'SendGrid', 'Audio Streaming', 'PDF Generation', 'Finance',

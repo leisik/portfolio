@@ -641,7 +641,7 @@ const createEngine = (root, track, config, setLayout) => {
     st.resumeTimer = window.setTimeout(() => {
       st.resumeTimer = 0;
       wake();
-    }, 900);
+    }, 120);
   };
 
   const onEnter = e => {

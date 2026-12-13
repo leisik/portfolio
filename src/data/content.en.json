@@ -106,9 +106,22 @@
     "location": "Remote · Poznań, Poland",
     "emptyMessage": "Please enter a message."
   },
-  "loop": {
-    "all": "All technologies",
-    "filter": "Technology category"
+  "technologyShowcase": {
+    "featured": "Featured technologies",
+    "explore": "Explore all technologies",
+    "more": "{count} more",
+    "uses": {
+      "React": "User interfaces",
+      "Next.js": "Full-stack web apps",
+      "TypeScript": "Type-safe JavaScript",
+      "Tailwind CSS": "Utility-first styling",
+      "Node.js": "Server-side JavaScript",
+      "GraphQL": "Data APIs",
+      "PostgreSQL": "Relational data",
+      "Payload CMS": "Headless content",
+      "Vercel": "Web deployments",
+      "Playwright": "End-to-end testing"
+    }
   },
   "technologyFolderCount": "{count} tools"
 }

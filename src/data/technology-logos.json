@@ -234,6 +234,11 @@
     "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/strapi.svg",
     "monochrome": true
   },
+  "Supabase": {
+    "file": "supabase.svg",
+    "source": "https://raw.githubusercontent.com/supabase/supabase/master/apps/studio/public/supabase-logo.svg",
+    "monochrome": false
+  },
   "Tailwind CSS": {
     "file": "tailwind-css.svg",
     "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/tailwindcss.svg",
