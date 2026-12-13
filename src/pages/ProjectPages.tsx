@@ -1,4 +1,4 @@
-import type { Project } from '../data/projects'
+import { projectPath, projectsPath, type Project } from '../data/projects'
 import { format } from '../data/language'
 import { useCopy } from '../components/language-context'
 import { Icon, ProjectCard, Tags } from '../components/portfolio-ui'
@@ -30,7 +30,7 @@ export function ProjectDetailsPage({ project, next }: { project: Project; next: 
     { label: copy.website, url: externalUrl(project.website) },
   ]
   return <article className="frame inner-page">
-    <Link className="inline-flex items-center gap-2 all-projects" href="/projects"><Icon name="previous" size={14} /> {copy.backProjects}</Link>
+    <Link className="inline-flex items-center gap-2 all-projects" href={projectsPath}><Icon name="previous" size={14} /> {copy.backProjects}</Link>
     <h1><TitleText>{project.title}</TitleText></h1>
     <p className="lead">{project.description}</p>
     <div className="detail-cover" data-back-to-top-after>
@@ -45,6 +45,6 @@ export function ProjectDetailsPage({ project, next }: { project: Project; next: 
       {project.screenshots?.length && <section><h2><TitleText>{copy.screenshots}</TitleText></h2>{project.screenshots.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</section>}
       <div className="flex flex-wrap gap-3">{links.map(({ label, url }) => url && <a key={label} className="button button-outline inline-flex items-center gap-2" href={url}>{label}<Icon name="up" size={14} /></a>)}</div>
     </div>
-    <Link className="next-project flex items-center justify-between" href={`/projects/${next.slug}`}><span><span className="eyebrow">{copy.nextProject}</span><strong>{next.title}</strong></span><Icon name="arrow" size={24} /></Link>
+    <Link className="next-project flex items-center justify-between" href={projectPath(next.slug)}><span><span className="eyebrow">{copy.nextProject}</span><strong>{next.title}</strong></span><Icon name="arrow" size={24} /></Link>
   </article>
 }

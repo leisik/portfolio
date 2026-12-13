@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import type { Project } from '../data/projects'
+import { projectPath, type Project } from '../data/projects'
 import { format } from '../data/language'
 import { useCopy } from './language-context'
 import { Link } from './navigation'
@@ -117,7 +117,7 @@ export function ProjectCard({ project, compactTags = false }: { project: Project
   const copy = useCopy()
   const imageClass = project.slug === 'soundoshi' ? 'card-image card-image-wide relative' : 'card-image relative'
   return <article className="project-card">
-    <Link className={imageClass} href={`/projects/${project.slug}`} aria-label={format(copy.viewProject, { title: project.title })}>
+    <Link className={imageClass} href={projectPath(project.slug)} aria-label={format(copy.viewProject, { title: project.title })}>
       <img src={project.image} alt={format(copy.previewAlt, { title: project.title })} loading="lazy" width={project.imageWidth} height={project.imageHeight} />
       <span className="round-button grid place-items-center"><Icon name="up" size={16} /></span>
     </Link>

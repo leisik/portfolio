@@ -1,11 +1,13 @@
-import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from './components/portfolio-ui'
 import { ThemeToggle } from './components/ThemeToggle'
 import { Link } from './components/navigation'
 import { restorePosition, useLocation } from './components/route-state'
 import { profile } from './data/profile'
-import { projectsFor } from './data/projects'
-import { content, format, type Language } from './data/language'
+import { projectPath, projectsFor, projectsPath } from './data/projects'
+import { content, type Language } from './data/language'
+import { updatePageMetadata } from './components/page-metadata'
+import { pagePath } from './data/seo'
 import { LanguageContext, useCopy } from './components/language-context'
 import HomePage from './pages/HomePage'
 
@@ -28,7 +30,7 @@ function Navbar({ pathname, url, language, onLanguageChange }: {
   const navRef = useRef<HTMLElement>(null)
   const menuToggle = useRef<HTMLButtonElement>(null)
   const menuOpen = menuUrl === url
-  const activeSection = pathname === '/' ? active : pathname.startsWith('/projects') ? 'work' : undefined
+  const activeSection = pathname === '/' ? active : pathname.startsWith(projectsPath) ? 'work' : undefined
   const githubLink = <a className="header-github" href={profile.github}>GitHub <Icon name="up" size={15} /></a>
 
   useEffect(() => {
@@ -156,41 +158,20 @@ function initialLanguage(): Language {
   }
 }
 
-function updatePageMetadata(language: Language, title: string, description: string, notFound: boolean) {
-  document.documentElement.lang = language
-  document.title = `${title} · ${profile.name}`
-  document.querySelector('meta[name="description"]')?.setAttribute('content', description)
-  document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title)
-  document.querySelector('meta[property="og:description"]')?.setAttribute('content', description)
-
-  const robots = document.head.querySelector('meta[name="robots"][data-not-found]')
-  if (notFound && !robots) {
-    const meta = document.createElement('meta')
-    meta.name = 'robots'
-    meta.content = 'noindex, nofollow'
-    meta.setAttribute('data-not-found', '')
-    document.head.append(meta)
-  } else if (!notFound) {
-    robots?.remove()
-  }
-}
-
 export default function App() {
   const [language, setLanguage] = useState(initialLanguage)
   const [backToTopPath, setBackToTopPath] = useState<string>()
   const previousLanguage = useRef(language)
   const copy = content[language]
-  const projects = projectsFor(language)
   const url = useLocation()
-  const pathname = url.split(/[?#]/)[0].replace(/\/$/, '') || '/'
-  const project = projects.find((item) => pathname === `/projects/${item.slug}`)
-  const notFound = !project && pathname !== '/' && pathname !== '/projects'
-  const title = project?.title ?? (notFound ? copy.notFound.title : pathname === '/projects' ? copy.allProjects : copy.seoTitle)
-  const description = project?.description ?? (notFound ? copy.notFound.description : format(copy.seoDescription, { name: profile.name }))
+  const pathname = pagePath(url)
+  const projects = useMemo(() => projectsFor(language), [language])
+  const project = projects.find((item) => pathname === projectPath(item.slug))
+  const notFound = !project && pathname !== '/' && pathname !== projectsPath
 
   useLayoutEffect(() => {
-    updatePageMetadata(language, title, description, notFound)
-  }, [language, title, description, notFound])
+    updatePageMetadata(language, pathname, project)
+  }, [language, pathname, project])
 
   useLayoutEffect(() => {
     if (previousLanguage.current === language) return
@@ -228,7 +209,7 @@ export default function App() {
     <main id="main-content" tabIndex={-1} key={pathname} className={notFound ? 'page-enter not-found-page' : 'page-enter'}>
       <Suspense fallback={<p className="frame route-loading" role="status">{copy.loading}</p>}>
         <RoutePosition url={url} pathname={pathname} onBackToTopChange={setBackToTopPath} />
-        {pathname === '/' ? <HomePage projects={projects} /> : pathname === '/projects' ? <ProjectsPage projects={projects} /> : project ? <ProjectDetailsPage project={project} next={projects[(projects.indexOf(project) + 1) % projects.length]} /> : <NotFoundPage />}
+        {pathname === '/' ? <HomePage projects={projects} /> : pathname === projectsPath ? <ProjectsPage projects={projects} /> : project ? <ProjectDetailsPage project={project} next={projects[(projects.indexOf(project) + 1) % projects.length]} /> : <NotFoundPage />}
       </Suspense>
     </main>
     <footer>

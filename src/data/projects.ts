@@ -2,6 +2,12 @@ import archiveEn from './projects.en.json' with { type: 'json' }
 import archivePl from './projects.pl.json' with { type: 'json' }
 import type { Language } from './language.ts'
 
+export const projectsPath = '/projects/'
+
+export function projectPath(slug: string) {
+  return `${projectsPath}${encodeURIComponent(slug)}/`
+}
+
 export interface Project {
   id: string
   slug: string
