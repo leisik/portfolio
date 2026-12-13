@@ -10,7 +10,7 @@ const iconPaths = {
   message: <path d="M20 5H4a2 2 0 0 0-2 2v12l5-3h13a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z" />,
   location: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
   send: <path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2" />,
-  check: <path d="m5 12 4 4L19 6" />,
+  mailCheck: <><path d="M11 18H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v4M3 7l8.5 6L20 7" /><circle cx="18" cy="17" r="5" /><path d="m15.75 17 1.5 1.5 3-3" /></>,
 
   code: <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18" />,
   monitor: <><rect x="3" y="3" width="18" height="13" rx="2" /><path d="M12 16v5m-4 0h8" /></>,

@@ -506,10 +506,21 @@ section[id], #main-content { scroll-margin-top: calc(var(--navbar-height) + 10px
 .contact-success-icon {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border: 1px solid currentColor;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-success {
+    animation: contact-success-in 240ms ease-out both;
+  }
+}
+
+@keyframes contact-success-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .contact-details { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(18px, 4vw, 48px); font-style: normal; }
 .contact-details ul { display: grid; gap: 14px; padding-block: 9px; }

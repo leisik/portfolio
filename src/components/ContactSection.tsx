@@ -78,7 +78,7 @@ export function ContactSection() {
           {status === 'sending' && <span className="visually-hidden">{labels.sending}</span>}
           {status === 'error' && <p className="contact-form-error">{labels.error}</p>}
           {status === 'sent' && <div className="contact-success">
-            <span className="contact-success-icon"><Icon name="check" size={28} /></span>
+            <span className="contact-success-icon"><Icon name="mailCheck" size={30} /></span>
             <p>{labels.sent}</p>
           </div>}
         </div>
