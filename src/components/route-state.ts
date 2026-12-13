@@ -46,8 +46,16 @@ export function navigateTo(href: string) {
     return
   }
   scrollPositions.set(current, window.scrollY)
-  history.pushState(null, '', href)
+  history.pushState({ fromPortfolio: true }, '', href)
   current = snapshot()
   restoreScroll = false
   window.dispatchEvent(new Event(navigationEvent))
+}
+
+export function goBack() {
+  if (history.length > 1 && (history.state?.fromPortfolio || document.referrer.startsWith(location.origin + '/'))) {
+    history.back()
+  } else {
+    location.replace('/')
+  }
 }

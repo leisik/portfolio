@@ -4,7 +4,7 @@ import { ThemeToggle } from './components/ThemeToggle'
 import { Link } from './components/navigation'
 import { restorePosition, useLocation } from './components/route-state'
 import { profile } from './data/profile'
-import { featuredProjects, projectsFor } from './data/projects'
+import { projectsFor } from './data/projects'
 import { content, format, type Language } from './data/language'
 import { LanguageContext, useCopy } from './components/language-context'
 import HomePage from './pages/HomePage'
@@ -198,13 +198,17 @@ export default function App() {
     <main id="main-content" tabIndex={-1} key={pathname} className={notFound ? 'page-enter not-found-page' : 'page-enter'}>
       <Suspense fallback={<p className="frame route-loading" role="status">{copy.loading}</p>}>
         <RoutePosition url={url} />
-        {pathname === '/' ? <HomePage featured={featuredProjects(projects)} projects={projects} /> : pathname === '/projects' ? <ProjectsPage projects={projects} /> : project ? <ProjectDetailsPage project={project} next={projects[(projects.indexOf(project) + 1) % projects.length]} /> : <NotFoundPage />}
+        {pathname === '/' ? <HomePage projects={projects} /> : pathname === '/projects' ? <ProjectsPage projects={projects} /> : project ? <ProjectDetailsPage project={project} next={projects[(projects.indexOf(project) + 1) % projects.length]} /> : <NotFoundPage />}
       </Suspense>
     </main>
     <footer>
       {!notFound && <div className="footer-edge" aria-hidden="true" />}
-      <div className="frame site-footer flex items-center justify-between gap-4">
+      <div className="frame site-footer">
         <p>© {copyrightYear} {profile.name}</p>
+        <div className="footer-socials">
+          {profile.github && <a href={profile.github} aria-label="GitHub"><Icon name="github" /></a>}
+          {profile.linkedin && <a href={profile.linkedin} aria-label="LinkedIn"><Icon name="linkedin" /></a>}
+        </div>
         <button type="button" className="all-projects inline-flex items-center gap-2" onClick={() => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>{copy.top} <Icon name="arrowUp" size={14} /></button>
       </div>
     </footer>

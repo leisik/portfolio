@@ -23,8 +23,6 @@ export interface Project {
   website?: string | null
 }
 
-const featuredIds = new Set(['project-08', 'project-10', 'project-11'])
-
 const imageDimensions: Partial<Record<string, readonly [width: number, height: number]>> = {
   '/projects/landing-banach.png': [1920, 930],
   '/projects/landing-soundoshi.png': [1920, 932],
@@ -39,10 +37,6 @@ const imageDimensions: Partial<Record<string, readonly [width: number, height: n
   '/projects/sbg-funding.png': [1920, 936],
   '/projects/codeway.png': [1920, 937],
   '/projects/tn-museum.png': [1920, 937],
-}
-
-export function featuredProjects(projects: Project[]): Project[] {
-  return projects.filter((project) => featuredIds.has(project.id))
 }
 
 const polishArchive = new Map(archivePl.map((project) => [project.id, project]))

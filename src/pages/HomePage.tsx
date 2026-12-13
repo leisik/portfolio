@@ -5,23 +5,16 @@ import { profile } from '../data/profile'
 import { ContactSection } from '../components/ContactSection'
 import { SkillsSection } from '../components/SkillsSection'
 import { Icon, ProjectCard } from '../components/portfolio-ui'
-import { ProjectGallery } from '../components/ProjectGallery'
 import { Link } from '../components/navigation'
 import { TitleText } from '../components/TitleText'
+import portrait from '../assets/hero-portrait.jpg'
 
-export function SocialLinks() {
-  return <div className="social-links inline-flex items-center gap-4">
-    {profile.github && <a href={profile.github} aria-label="GitHub"><Icon name="github" /></a>}
-    {profile.linkedin && <a href={profile.linkedin} aria-label="LinkedIn"><Icon name="linkedin" /></a>}
-  </div>
-}
-
-export default function HomePage({ featured, projects }: { featured: Project[]; projects: Project[] }) {
+export default function HomePage({ projects }: { projects: Project[] }) {
   const copy = useCopy()
   return <>
     <section className="hero" id="about" aria-labelledby="hero-title">
-      <div className="frame hero-inner relative grid">
-        <div className="hero-copy relative">
+      <div className="frame hero-inner grid">
+        <div className="hero-copy">
           <p className="eyebrow"><TitleText hover reveal={false}>{copy.role.toUpperCase()}</TitleText></p>
           <h1 id="hero-title">
             <TitleText hover>{copy.heroFirst}</TitleText><br />{' '}
@@ -34,9 +27,10 @@ export default function HomePage({ featured, projects }: { featured: Project[]; 
             <Link className="button button-dark inline-flex items-center gap-2" href="/#work">{copy.viewWork} <Icon name="arrow" size={15} /></Link>
             <Link className="button button-outline inline-flex items-center" href="/#contact">{copy.contactMe}</Link>
           </div>
-          <div className="social"><SocialLinks /></div>
         </div>
-        <ProjectGallery featured={featured} />
+        <div className="hero-portrait">
+          <img src={portrait} alt={format(copy.portraitAlt, { name: profile.name })} width={1000} height={1000} fetchPriority="high" />
+        </div>
       </div>
     </section>
 
