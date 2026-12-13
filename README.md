@@ -1,32 +1,57 @@
-# React + TypeScript + Vite
+# Maciej Cieszyński · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React and TypeScript portfolio built with Vite. The homepage, archive and project details share the same bilingual project collection.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 20.19+ or 22.12+.
 
-## React Compiler
+If zsh reports `command not found: npm` and Node is installed through nvm, load nvm and select your installed Node version. On this machine, that version is 26.14.0.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+export NVM_DIR="$HOME/.nvm"
+source "$NVM_DIR/nvm.sh"
+nvm use 26
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+```sh
+npm ci
+npm run dev
+npm run lint
+npm exec tsc -- -b
+npm run build
+npm run preview
+```
+
+## Deployment
+
+Deploy the contents of `dist/` to a static host. Configure an internal rewrite for unknown paths to `/index.html` so that direct visits to `/projects/:slug` reach the client router. Serve existing assets first. Netlify can use the included `public/_redirects` file. On another host, configure the equivalent SPA fallback in its routing settings.
+
+Set `VITE_SITE_URL` to the canonical production origin before building. Vite generates `sitemap.xml` and an absolute Open Graph image URL when this value is present. Add the absolute sitemap URL to `public/robots.txt` or submit it to your search console. Project-specific titles and descriptions update in the browser. Hosts that need per-project social share cards should prerender those routes.
+
+## Contact email
+
+The contact form posts to `/api/contact`, served by the function in `netlify/functions/contact.mjs`. For local testing, run `npx netlify-cli dev` with these settings in a local `.env` file. On Netlify, set them as function environment variables.
+
+```dotenv
+RESEND_API_KEY=
+CONTACT_FROM=onboarding@resend.dev
+CONTACT_TO=maciejcieszyn1@gmail.com
+```
+
+Use a fresh sending-only Resend key. The onboarding sender requires the recipient to match the email on your Resend account. For production, set `CONTACT_FROM` to an address on your verified sending domain. If deploying to another host, route `/api/contact` to an equivalent server function.
+
+## Content
+
+- Update your name, bio, public email, social URLs and résumé URL in `src/data/profile.ts`. Set the contact form recipient separately through `CONTACT_TO`.
+- Replace `public/images/workspace.jpg`, or point the workspace field in `src/data/profile.ts` to a new asset.
+- Edit `src/data/content.en.json` and `src/data/content.pl.json` to update interface copy and bio. The PL / EN toggle remembers the selected language in the browser.
+- Edit the featured project IDs in `src/data/projects.ts` to change which projects appear on the homepage. Projects are ordered by completion month, newest first. Update archive content in `src/data/projects.en.json` and `src/data/projects.pl.json`. Keep matching project IDs in both files. Routes use the English image filenames as stable slugs.
+- Edit `src/data/technologies.ts` to update technology rows. Logo files are in `public/technology-logos`, and `src/data/technology-logos.json` records their sources. Technologies newly added to project data appear automatically if they are missing from the groups.
+- Edit the CSS variables and font stack in `src/index.css` to customize the palette, typography and spacing.
+
+## Interaction
+
+The gallery uses CSS perspective and React state. Drag, swipe, previous and next controls, pagination, and arrow keys update the same active project. The center preview opens its case study. The layout and route transitions honor the operating system’s reduced-motion preference.
+
+The npm registry was unavailable during implementation. The site currently uses local navigation, SVG icons and CSS transitions. React Router, Tailwind, React Bits WebGL, Motion, Lucide and Simple Icons are pending integration.

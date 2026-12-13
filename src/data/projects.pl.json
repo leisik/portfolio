@@ -129,7 +129,7 @@
   },
   {
     "id": "project-07",
-    "title": "Calo - platforma do spersonalizowanego planowania posiłków",
+    "title": "Calo",
     "description": "Responsywna witryna platformy Calo do spersonalizowanego planowania posiłków, zbudowana z wykorzystaniem headless CMS i GraphQL.",
     "my-role": "Zbudowałem responsywny frontend, skonfigurowałem WordPress jako headless CMS, utworzyłem pola niestandardowe w ACF i połączyłem frontend z WordPressem przez GraphQL oraz z innymi API.",
     "technologies": [
@@ -150,7 +150,7 @@
   },
   {
     "id": "project-08",
-    "title": "Next Stop Earth - platforma do odkrywania miejsc",
+    "title": "Next Stop Earth",
     "description": "Interaktywna platforma do odkrywania miejsc wartych odwiedzenia na całym świecie za pomocą globusa 3D.",
     "my-role": "Kierowałem pracami programistycznymi, skonfigurowałem Strapi i repozytorium kodu, prowadziłem bezpośrednią komunikację z klientem ze Stanów Zjednoczonych i odpowiadałem za wdrożenie produkcyjne.",
     "technologies": [
@@ -191,7 +191,7 @@
   },
   {
     "id": "project-10",
-    "title": "Adchitects - strona internetowa agencji cyfrowej",
+    "title": "Adchitects",
     "description": "Nowoczesna strona internetowa agencji tworzącej cyfrowe produkty, aplikacje, platformy webowe i rozwiązania e-commerce dla klientów z całego świata.",
     "my-role": "Pracowałem jako full-stack developer, współtworząc frontend i backend witryny z deweloperem frontendowym.",
     "technologies": [
@@ -215,7 +215,7 @@
   },
   {
     "id": "project-11",
-    "title": "SBG Funding – internetowy wniosek o finansowanie",
+    "title": "SBG Funding",
     "description": "Wieloetapowa aplikacja webowa umożliwiająca przedsiębiorcom rozpoczęcie procesu ubiegania się o finansowanie biznesu.",
     "my-role": "Zbudowałem od podstaw wieloetapowy formularz wniosku o finansowanie, zintegrowałem go z Salesforce i wdrożyłem zapisywanie danych w Firebase. Dodałem weryfikację adresów e-mail i numerów telefonu oraz sprawdzanie poprawności adresów e-mail, numerów telefonu, identyfikatorów podatkowych i numerów Social Security (SSN) podczas wpisywania.",
     "technologies": [
@@ -239,7 +239,7 @@
   },
   {
     "id": "project-12",
-    "title": "Codeway - witryna firmy tworzącej aplikacje AI",
+    "title": "Codeway",
     "description": "Strona firmowa prezentująca produkty i kulturę Codeway. Umożliwia przeglądanie ofert pracy, czytanie artykułów firmy i sprawdzanie nadchodzących wydarzeń.",
     "my-role": "Kierowałem pracami nad witryną Codeway, w tym nad blogiem, sekcją kariery i interaktywnym kalendarzem wydarzeń. Skonfigurowałem monorepo w Turborepo, zintegrowałem DatoCMS przez GraphQL i stworzyłem własną wtyczkę CMS. Wdrożyłem animacje, renderowanie po stronie serwera i dynamiczne metadane wspierające SEO.",
     "technologies": [

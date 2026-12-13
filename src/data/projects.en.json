@@ -129,7 +129,7 @@
   },
   {
     "id": "project-07",
-    "title": "Calo - Personalized Meal Planning Platform",
+    "title": "Calo",
     "description": "A responsive website for Calo’s personalized meal planning platform, built with a headless CMS and GraphQL.",
     "my-role": "Developed the responsive frontend, configured WordPress as a headless CMS, created custom fields with ACF, and connected the frontend to WordPress via GraphQL and to other APIs.",
     "technologies": [
@@ -150,7 +150,7 @@
   },
   {
     "id": "project-08",
-    "title": "Next Stop Earth - Travel Discovery Website",
+    "title": "Next Stop Earth",
     "description": "An interactive travel discovery platform for exploring places worth visiting around the world on a 3D globe.",
     "my-role": "Led development, set up Strapi and the code repository, coordinated directly with the U.S.-based client, and managed the production rollout.",
     "technologies": [
@@ -191,7 +191,7 @@
   },
   {
     "id": "project-10",
-    "title": "Adchitects - Digital Agency Website",
+    "title": "Adchitects",
     "description": "A modern website for a digital agency that builds digital products, applications, web platforms, and e-commerce solutions for clients worldwide.",
     "my-role": "Worked as a full-stack developer, collaborating with a frontend developer to build both the website’s frontend and backend.",
     "technologies": [
@@ -215,7 +215,7 @@
   },
   {
     "id": "project-11",
-    "title": "SBG Funding – Online Funding Application",
+    "title": "SBG Funding",
     "description": "A multi-step web application that lets business owners start the process of applying for business funding.",
     "my-role": "Built the multi-step funding application from scratch, integrated it with Salesforce, and implemented application data storage in Firebase. Added email and phone verification and real-time validation for email addresses, phone numbers, tax IDs, and Social Security numbers.",
     "technologies": [
@@ -239,7 +239,7 @@
   },
   {
     "id": "project-12",
-    "title": "Codeway - AI Powerhouse Website",
+    "title": "Codeway",
     "description": "A corporate website showcasing Codeway’s products and culture, where visitors can explore careers, read company insights, and discover upcoming events.",
     "my-role": "Led development of Codeway’s website, including its blog, careers section, and interactive events calendar. Set up a Turborepo monorepo, integrated DatoCMS via GraphQL, and built a custom CMS plugin. Implemented animations, server-side rendering, and dynamic metadata to support SEO.",
     "technologies": [

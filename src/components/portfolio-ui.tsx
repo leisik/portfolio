@@ -1,0 +1,66 @@
+import type { ReactNode } from 'react'
+import type { Project } from '../data/projects'
+import { format } from '../data/language'
+import { useCopy } from './language-context'
+import { Link } from './navigation'
+
+const iconPaths = {
+
+  user: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
+  message: <path d="M20 5H4a2 2 0 0 0-2 2v12l5-3h13a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z" />,
+  location: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
+  send: <path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2" />,
+  check: <path d="m5 12 4 4L19 6" />,
+
+  code: <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18" />,
+  monitor: <><rect x="3" y="3" width="18" height="13" rx="2" /><path d="M12 16v5m-4 0h8" /></>,
+  server: <><rect x="3" y="3" width="18" height="7" rx="2" /><rect x="3" y="14" width="18" height="7" rx="2" /><path d="M7 6.5h.01M7 17.5h.01m4-11h6m-6 11h6" /></>,
+  database: <><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>,
+  cloud: <path d="M6 18a4 4 0 1 1 .8-7.9 6 6 0 0 1 11.6 1.6A3.2 3.2 0 0 1 18 18H6Z" />,
+  rocket: <><path d="M12 16c3.5-1.5 7-5 8-12-7 1-10.5 4.5-12 8l4 4Zm-4-4H5l-3 3 5 1m5 0v3l-3 3-1-5m-3 2-2 2" /><circle cx="15" cy="9" r="1" /></>,
+
+  moon: <path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z" />,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42" /></>,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  close: <path d="m6 6 12 12M18 6 6 18" />,
+  mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
+  linkedin: <><path d="M5 9v11m5-11v11m0-7a4 4 0 0 1 8 0v7" /><circle cx="5" cy="5" r="1" /></>,
+  arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
+  arrowUp: <path d="M12 20V5m-6 6 6-6 6 6" />,
+  up: <path d="M6 18 18 6M8 6h10v10" />,
+  previous: <path d="m15 6-6 6 6 6" />,
+  next: <path d="m9 6 6 6-6 6" />,
+  laptop: <><rect x="4" y="4" width="16" height="12" rx="1" /><path d="m4 16-2 4h20l-2-4" /></>,
+  layers: <><path d="m12 2 10 5-10 5L2 7l10-5Zm-7 9-3 2 10 5 10-5-3-2M5 17l-3 2 10 5 10-5-3-2" /></>,
+  heart: <path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z" />,
+  react: <><circle cx="12" cy="12" r="1.5" /><ellipse cx="12" cy="12" rx="11" ry="4.3" /><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(60 12 12)" /><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-60 12 12)" /></>,
+  nextjs: <><circle cx="12" cy="12" r="10" /><path d="M8 16V8l10 12m-3-6V8" /></>,
+  typescript: <><rect x="2" y="2" width="20" height="20" rx="2" /><path d="M5 9h8m-4 0v8m5-1c2 2 5 1 5-1 0-2-5-1-5-4s3-3 5-2" /></>,
+  node: <><path d="m12 1 9 5v12l-9 5-9-5V6l9-5Z" /><path d="M10 8v7c0 2-2 2-3 1m10-7c-2-2-5-1-5 1 0 2 5 1 5 4 0 2-4 3-5 1" /></>,
+  mongo: <><path d="M12 1C6 7 4 15 12 21c8-6 6-14 0-20Z" fill="currentColor" stroke="none" /><path d="M12 14v9" strokeWidth="1" /></>,
+  git: <><rect x="4" y="4" width="16" height="16" rx="1" transform="rotate(45 12 12)" /><path d="m7 6 8 8m-4-4v7" /><circle cx="15.5" cy="14.5" r="1" /><circle cx="11" cy="17" r="1" /></>,
+  github: <path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.23.71-1.51-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.1-2.98 0 0 .95-.3 3.1 1.15a10.7 10.7 0 0 1 5.64 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z" />,
+} satisfies Record<string, ReactNode>
+
+export type IconName = keyof typeof iconPaths
+export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{iconPaths[name]}</svg>
+}
+
+
+export function Tags({ project, limit }: { project: Project; limit?: number }) {
+  return <ul className="tags flex flex-wrap gap-1">{project.technologies.slice(0, limit).map((tech) => <li key={tech}>{tech}</li>)}</ul>
+}
+
+export function ProjectCard({ project }: { project: Project }) {
+  const copy = useCopy()
+  return <article className="project-card">
+    <Link className="card-image relative" href={`/projects/${project.slug}`} aria-label={format(copy.viewProject, { title: project.title })}>
+      <img src={project.image} alt={format(copy.previewAlt, { title: project.title })} loading="lazy" width={720} height={400} />
+      <span className="round-button grid place-items-center"><Icon name="up" size={16} /></span>
+    </Link>
+    <h3>{project.title}</h3>
+    <p>{project.description}</p>
+    <Tags project={project} />
+  </article>
+}

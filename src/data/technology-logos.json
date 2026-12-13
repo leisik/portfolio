@@ -1,0 +1,277 @@
+{
+  "ACF": {
+    "file": "acf.svg",
+    "source": "https://ps.w.org/advanced-custom-fields/assets/icon.svg?rev=3207824",
+    "monochrome": false
+  },
+  "AWS": {
+    "file": "aws.svg",
+    "source": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+    "monochrome": false
+  },
+  "Airtable": {
+    "file": "airtable.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/airtable.svg",
+    "monochrome": true
+  },
+  "Amazon S3": {
+    "file": "amazon-s3.svg",
+    "source": "https://api.iconify.design/logos/aws-s3.svg",
+    "monochrome": false
+  },
+  "Axios": {
+    "file": "axios.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/axios.svg",
+    "monochrome": true
+  },
+  "Azure": {
+    "file": "azure.svg",
+    "source": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/azure/azure-original.svg",
+    "monochrome": false
+  },
+  "Bash": {
+    "file": "bash.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/gnubash.svg",
+    "monochrome": true
+  },
+  "CSS": {
+    "file": "css.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/css.svg",
+    "monochrome": true
+  },
+  "Claude": {
+    "file": "claude.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/claude.svg",
+    "monochrome": true
+  },
+  "ClickUp": {
+    "file": "clickup.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/clickup.svg",
+    "monochrome": true
+  },
+  "CodeRabbit": {
+    "file": "coderabbit.svg",
+    "source": "https://www.coderabbit.ai/content/assets/orange-logomark.svg",
+    "monochrome": false
+  },
+  "Codex": {
+    "file": "codex.svg",
+    "source": "https://svgl.app/library/codex_light.svg",
+    "monochrome": true
+  },
+  "DatoCMS": {
+    "file": "datocms.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/datocms.svg",
+    "monochrome": true
+  },
+  "Firebase": {
+    "file": "firebase.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/firebase.svg",
+    "monochrome": true
+  },
+  "GSAP": {
+    "file": "gsap.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/gsap.svg",
+    "monochrome": true
+  },
+  "Git": {
+    "file": "git.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/git.svg",
+    "monochrome": true
+  },
+  "GitHub Actions": {
+    "file": "github-actions.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/githubactions.svg",
+    "monochrome": true
+  },
+  "GitHub Copilot": {
+    "file": "github-copilot.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/githubcopilot.svg",
+    "monochrome": true
+  },
+  "GraphQL": {
+    "file": "graphql.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/graphql.svg",
+    "monochrome": true
+  },
+  "HTML": {
+    "file": "html.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/html5.svg",
+    "monochrome": true
+  },
+  "Heroku": {
+    "file": "heroku.svg",
+    "source": "https://api.iconify.design/logos/heroku-icon.svg",
+    "monochrome": false
+  },
+  "Java": {
+    "file": "java.svg",
+    "source": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/java/java-original.svg",
+    "monochrome": false
+  },
+  "JavaScript": {
+    "file": "javascript.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/javascript.svg",
+    "monochrome": true
+  },
+  "Jira": {
+    "file": "jira.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/jira.svg",
+    "monochrome": true
+  },
+  "Linux": {
+    "file": "linux.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/linux.svg",
+    "monochrome": true
+  },
+  "LiveChat": {
+    "file": "livechat.svg",
+    "source": "https://www.livechat.com/new-logo/livechat-signet.f698de252c7b03888d3b12d19f986b08bc67d8187c96dea1dcea37776b91c4b4.svg",
+    "monochrome": false
+  },
+  "Mapbox": {
+    "file": "mapbox.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/mapbox.svg",
+    "monochrome": true
+  },
+  "Material UI": {
+    "file": "material-ui.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/mui.svg",
+    "monochrome": true
+  },
+  "MongoDB": {
+    "file": "mongodb.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/mongodb.svg",
+    "monochrome": true
+  },
+  "Motion": {
+    "file": "motion.svg",
+    "source": "https://svgl.app/library/motion.svg",
+    "monochrome": true
+  },
+  "Next.js": {
+    "file": "next-js.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/nextdotjs.svg",
+    "monochrome": true
+  },
+  "NextAuth.js": {
+    "file": "nextauth-js.png",
+    "source": "https://raw.githubusercontent.com/nextauthjs/next-auth/main/docs/public/img/logo-sm.png",
+    "monochrome": false
+  },
+  "Node.js": {
+    "file": "node-js.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/nodedotjs.svg",
+    "monochrome": true
+  },
+  "PWA": {
+    "file": "pwa.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/pwa.svg",
+    "monochrome": true
+  },
+  "Payload CMS": {
+    "file": "payload-cms.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/payloadcms.svg",
+    "monochrome": true
+  },
+  "Plaid": {
+    "file": "plaid.svg",
+    "source": "https://plaid.com/",
+    "monochrome": true
+  },
+  "Playwright": {
+    "file": "playwright.svg",
+    "source": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/playwright/playwright-original.svg",
+    "monochrome": false
+  },
+  "PostgreSQL": {
+    "file": "postgresql.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/postgresql.svg",
+    "monochrome": true
+  },
+  "React": {
+    "file": "react.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/react.svg",
+    "monochrome": true
+  },
+  "React Hook Form": {
+    "file": "react-hook-form.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/reacthookform.svg",
+    "monochrome": true
+  },
+  "React Query": {
+    "file": "react-query.svg",
+    "source": "https://svgl.app/library/tanstack_light.svg",
+    "monochrome": false
+  },
+  "Redux": {
+    "file": "redux.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/redux.svg",
+    "monochrome": true
+  },
+  "Resend": {
+    "file": "resend.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/resend.svg",
+    "monochrome": true
+  },
+  "Salesforce": {
+    "file": "salesforce.svg",
+    "source": "https://api.iconify.design/logos/salesforce.svg",
+    "monochrome": false
+  },
+  "Sanity": {
+    "file": "sanity.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/sanity.svg",
+    "monochrome": true
+  },
+  "SendGrid": {
+    "file": "sendgrid.svg",
+    "source": "https://api.iconify.design/logos/sendgrid-icon.svg",
+    "monochrome": false
+  },
+  "Strapi": {
+    "file": "strapi.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/strapi.svg",
+    "monochrome": true
+  },
+  "Tailwind CSS": {
+    "file": "tailwind-css.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/tailwindcss.svg",
+    "monochrome": true
+  },
+  "Turborepo": {
+    "file": "turborepo.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/turborepo.svg",
+    "monochrome": true
+  },
+  "Twilio": {
+    "file": "twilio.svg",
+    "source": "https://api.iconify.design/logos/twilio-icon.svg",
+    "monochrome": false
+  },
+  "TypeScript": {
+    "file": "typescript.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/typescript.svg",
+    "monochrome": true
+  },
+  "Vercel": {
+    "file": "vercel.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/vercel.svg",
+    "monochrome": true
+  },
+  "Vitest": {
+    "file": "vitest.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/vitest.svg",
+    "monochrome": true
+  },
+  "WordPress": {
+    "file": "wordpress.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/wordpress.svg",
+    "monochrome": true
+  },
+  "Zustand": {
+    "file": "zustand.svg",
+    "source": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/zustand/zustand-original.svg",
+    "monochrome": false
+  }
+}
