@@ -62,11 +62,12 @@ export interface TechTextProps {
   intro?: 'none' | 'type' | 'assemble' | 'metrics';
   introDuration?: number;
   guides?: boolean;
+  hover?: boolean;
   className?: string;
   style?: CSSProperties;
 }
 
-type Settings = Required<Omit<TechTextProps, 'className' | 'style'>>;
+type Settings = Required<Omit<TechTextProps, 'className' | 'style' | 'hover'>>;
 
 const LABEL_FONT = '10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const FALLOFF_STEPS = 8;
@@ -125,6 +126,7 @@ const TechText = ({
   intro = 'none',
   introDuration = 2,
   guides = false,
+  hover = true,
   className = '',
   style
 }: TechTextProps) => {
@@ -1050,12 +1052,14 @@ const TechText = ({
       container.removeAttribute('data-tech-text-active');
     };
 
-    container.addEventListener('pointermove', onMove, { passive: true });
-    container.addEventListener('pointerenter', onMove, { passive: true });
-    container.addEventListener('pointerdown', onDown, { passive: true });
-    container.addEventListener('pointerup', onUp, { passive: true });
-    container.addEventListener('pointercancel', onUp, { passive: true });
-    container.addEventListener('pointerleave', onLeave, { passive: true });
+    if (hover) {
+      container.addEventListener('pointermove', onMove, { passive: true });
+      container.addEventListener('pointerenter', onMove, { passive: true });
+      container.addEventListener('pointerdown', onDown, { passive: true });
+      container.addEventListener('pointerup', onUp, { passive: true });
+      container.addEventListener('pointercancel', onUp, { passive: true });
+      container.addEventListener('pointerleave', onLeave, { passive: true });
+    }
     canvas.addEventListener('contextrestored', invalidateLayout);
     canvas.addEventListener('contextlost', onContextLost);
 
@@ -1108,7 +1112,7 @@ const TechText = ({
       canvas.removeEventListener('contextrestored', invalidateLayout);
       canvas.removeEventListener('contextlost', onContextLost);
     };
-  }, []);
+  }, [hover]);
 
   return (
     <span ref={containerRef} className={`tech-text ${className}`.trim()} style={style}>

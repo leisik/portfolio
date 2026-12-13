@@ -25,7 +25,7 @@ npm run preview
 
 ## Deployment
 
-Deploy the contents of `dist/` to a static host. Configure an internal rewrite for unknown paths to `/index.html` so that direct visits to `/projects/:slug` reach the client router. Serve existing assets first. Netlify can use the included `public/_redirects` file. On another host, configure the equivalent SPA fallback in its routing settings.
+Publish `dist/` on Netlify after running `npm run build`. The build generates `_redirects` from the portfolio’s project list so that the archive and each project load on direct visits. Netlify serves existing files and uses the generated `404.html` for missing URLs. The 404 document loads the interactive React page at the requested URL. On another static host, configure equivalent rewrites for the known pages and serve `404.html` with HTTP 404 for misses.
 
 Set `VITE_SITE_URL` to the canonical production origin before building. Vite generates `sitemap.xml` and an absolute Open Graph image URL when this value is present. Add the absolute sitemap URL to `public/robots.txt` or submit it to your search console. Project-specific titles and descriptions update in the browser. Hosts that need per-project social share cards should prerender those routes.
 

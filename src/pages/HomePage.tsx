@@ -22,8 +22,13 @@ export default function HomePage({ featured, projects }: { featured: Project[]; 
     <section className="hero" id="about" aria-labelledby="hero-title">
       <div className="frame hero-inner relative grid">
         <div className="hero-copy relative">
-          <p className="eyebrow">{copy.role}</p>
-          <h1 id="hero-title"><TitleText>{copy.heroFirst}</TitleText><br /> <TitleText>{copy.heroSecond}</TitleText><br /> <TitleText>{copy.heroThird}</TitleText> <em><TitleText>{copy.heroAccent}</TitleText></em></h1>
+          <p className="eyebrow"><TitleText hover reveal={false}>{copy.role.toUpperCase()}</TitleText></p>
+          <h1 id="hero-title">
+            <TitleText hover>{copy.heroFirst}</TitleText><br />{' '}
+            <TitleText hover>{copy.heroSecond}</TitleText><br />{' '}
+            <TitleText hover>{copy.heroThird}</TitleText>{' '}
+            <em><TitleText hover>{copy.heroAccent}</TitleText></em>
+          </h1>
           <p className="intro">{format(copy.intro, { name: profile.name })}</p>
           <div className="actions flex flex-wrap gap-3">
             <Link className="button button-dark inline-flex items-center gap-2" href="/#work">{copy.viewWork} <Icon name="arrow" size={15} /></Link>

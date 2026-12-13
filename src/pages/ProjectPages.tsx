@@ -48,12 +48,3 @@ export function ProjectDetailsPage({ project, next }: { project: Project; next: 
     <Link className="next-project flex items-center justify-between" href={`/projects/${next.slug}`}><span><span className="eyebrow">{copy.nextProject}</span><strong>{next.title}</strong></span><Icon name="arrow" size={24} /></Link>
   </article>
 }
-
-export function NotFoundPage() {
-  const copy = useCopy()
-  return <section className="frame inner-page">
-    <p className="eyebrow">404</p><h1><TitleText>{copy.notFound}</TitleText></h1>
-    <p className="lead">{copy.notFoundMessage}</p>
-    <Link className="button button-dark inline-flex items-center gap-2" href="/">{copy.backHome} <Icon name="arrow" size={15} /></Link>
-  </section>
-}

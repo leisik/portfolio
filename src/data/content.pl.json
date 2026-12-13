@@ -53,9 +53,17 @@
   "stack": "Technologie",
   "features": "Najważniejsze funkcje",
   "screenshots": "Dodatkowe zrzuty ekranu",
-  "notFound": "Nie znaleziono strony",
-  "notFoundMessage": "Szukana strona mogła zmienić adres.",
-  "backHome": "Wróć na stronę główną",
+  "notFound": {
+    "title": "404 Nie znaleziono strony",
+    "heading": "Nie znaleziono strony",
+    "description": "Na stronie głównej możesz zobaczyć moje projekty, poznać moje umiejętności i skontaktować się ze mną.",
+    "home": "Wróć na stronę główną",
+    "hint": "Przesuń kursor, aby odkryć ukryte piksele.",
+    "covered": "Odkryto",
+    "progressLabel": "Odkryte piksele",
+    "restored": "Odkryto wszystkie piksele.",
+    "redirecting": "Powrót na stronę główną…"
+  },
   "technologyGroups": {
     "frontend": "Frontend",
     "backend": "Backend, dane i CMS",

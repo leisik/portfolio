@@ -11,7 +11,7 @@ import HomePage from './pages/HomePage'
 
 const ProjectsPage = lazy(() => import('./pages/ProjectPages').then((module) => ({ default: module.ProjectsPage })))
 const ProjectDetailsPage = lazy(() => import('./pages/ProjectPages').then((module) => ({ default: module.ProjectDetailsPage })))
-const NotFoundPage = lazy(() => import('./pages/ProjectPages').then((module) => ({ default: module.NotFoundPage })))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const copyrightYear = new Date().getFullYear()
 const sections = ['about', 'work', 'skills', 'contact'] as const
 
@@ -127,12 +127,23 @@ function initialLanguage(): Language {
   }
 }
 
-function updatePageMetadata(language: Language, title: string, description: string) {
+function updatePageMetadata(language: Language, title: string, description: string, notFound: boolean) {
   document.documentElement.lang = language
   document.title = `${title} · ${profile.name}`
   document.querySelector('meta[name="description"]')?.setAttribute('content', description)
   document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title)
   document.querySelector('meta[property="og:description"]')?.setAttribute('content', description)
+
+  const robots = document.head.querySelector('meta[name="robots"][data-not-found]')
+  if (notFound && !robots) {
+    const meta = document.createElement('meta')
+    meta.name = 'robots'
+    meta.content = 'noindex, nofollow'
+    meta.setAttribute('data-not-found', '')
+    document.head.append(meta)
+  } else if (!notFound) {
+    robots?.remove()
+  }
 }
 
 export default function App() {
@@ -143,12 +154,13 @@ export default function App() {
   const url = useLocation()
   const pathname = url.split(/[?#]/)[0].replace(/\/$/, '') || '/'
   const project = projects.find((item) => pathname === `/projects/${item.slug}`)
-  const title = project?.title ?? (pathname === '/projects' ? copy.allProjects : pathname === '/' ? copy.seoTitle : copy.notFound)
-  const description = project?.description ?? format(copy.seoDescription, { name: profile.name })
+  const notFound = !project && pathname !== '/' && pathname !== '/projects'
+  const title = project?.title ?? (notFound ? copy.notFound.title : pathname === '/projects' ? copy.allProjects : copy.seoTitle)
+  const description = project?.description ?? (notFound ? copy.notFound.description : format(copy.seoDescription, { name: profile.name }))
 
   useLayoutEffect(() => {
-    updatePageMetadata(language, title, description)
-  }, [language, title, description])
+    updatePageMetadata(language, title, description, notFound)
+  }, [language, title, description, notFound])
 
   useLayoutEffect(() => {
     if (previousLanguage.current === language) return
@@ -183,14 +195,14 @@ export default function App() {
   return <LanguageContext value={language}>
     <a className="skip-link button button-dark" href="#main-content">{copy.skip}</a>
     <Navbar pathname={pathname} url={url} language={language} onLanguageChange={changeLanguage} />
-    <main id="main-content" tabIndex={-1} key={pathname} className="page-enter">
+    <main id="main-content" tabIndex={-1} key={pathname} className={notFound ? 'page-enter not-found-page' : 'page-enter'}>
       <Suspense fallback={<p className="frame route-loading" role="status">{copy.loading}</p>}>
         <RoutePosition url={url} />
         {pathname === '/' ? <HomePage featured={featuredProjects(projects)} projects={projects} /> : pathname === '/projects' ? <ProjectsPage projects={projects} /> : project ? <ProjectDetailsPage project={project} next={projects[(projects.indexOf(project) + 1) % projects.length]} /> : <NotFoundPage />}
       </Suspense>
     </main>
     <footer>
-      <div className="footer-edge" aria-hidden="true" />
+      {!notFound && <div className="footer-edge" aria-hidden="true" />}
       <div className="frame site-footer flex items-center justify-between gap-4">
         <p>© {copyrightYear} {profile.name}</p>
         <button type="button" className="all-projects inline-flex items-center gap-2" onClick={() => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>{copy.top} <Icon name="arrowUp" size={14} /></button>

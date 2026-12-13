@@ -1,12 +1,13 @@
 import TechText from './tech-text/TechText'
 
-export function TitleText({ children }: { children: string }) {
+export function TitleText({ children, hover = false, reveal = true }: { children: string; hover?: boolean; reveal?: boolean }) {
   return <span className="title-text">
     {children.split(/(\s+)/).map((part, index) => !part.trim() ? part :
       <TechText
         key={index}
         text={part}
-        intro="type"
+        hover={hover}
+        intro={reveal ? 'type' : 'none'}
         introDuration={0.85}
         sweep={false}
         draggable={false}

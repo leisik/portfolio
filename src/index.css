@@ -180,6 +180,15 @@ section[id], #main-content { scroll-margin-top: calc(var(--navbar-height) + 10px
 .next-project strong { display: block; font-size: clamp(22px, 4vw, 34px); }
 .route-loading { min-height: 65vh; padding-top: 40px; }
 
+#root:has(> .not-found-page) {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+}
+
+.not-found-page { display: grid; }
+.not-found-page > .route-loading { min-height: 0; }
+
 @media (min-width: 621px) and (max-width: 900px) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

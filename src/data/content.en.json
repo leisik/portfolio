@@ -53,9 +53,17 @@
   "stack": "Technology stack",
   "features": "Key features",
   "screenshots": "Additional screenshots",
-  "notFound": "Page not found",
-  "notFoundMessage": "The page you’re looking for may have moved.",
-  "backHome": "Back to homepage",
+  "notFound": {
+    "title": "404 Page not found",
+    "heading": "Page not found",
+    "description": "You can find my projects, skills, and contact details on the homepage.",
+    "home": "Back to home",
+    "hint": "Move your cursor to reveal the hidden pixels.",
+    "covered": "Revealed",
+    "progressLabel": "Pixels revealed",
+    "restored": "All pixels revealed.",
+    "redirecting": "Taking you back to the homepage…"
+  },
   "technologyGroups": {
     "frontend": "Frontend",
     "backend": "Backend, data & CMS",
