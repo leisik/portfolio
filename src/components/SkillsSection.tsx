@@ -1,14 +1,31 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { technologiesByGroup, technologyName, type TechnologyGroup } from '../data/technologies'
 import { useCopy } from './language-context'
-import { Icon } from './portfolio-ui'
+import { Icon, type IconName } from './portfolio-ui'
 import { LoopRow } from './LoopRow'
 import { TechnologyLogo } from './TechnologyLogo'
 import { TitleText } from './TitleText'
 
 type Category = TechnologyGroup | 'all'
 
-const capabilityIcons = ['code', 'monitor', 'server', 'database', 'cloud', 'rocket'] as const
+const skills = [
+  ['fullstack', 'code'],
+  ['frontend', 'monitor'],
+  ['backend', 'server'],
+  ['databases', 'database'],
+  ['apiIntegration', 'plug'],
+  ['devops', 'cloud'],
+  ['applicationArchitecture', 'layers'],
+  ['performance', 'gauge'],
+  ['responsiveDesign', 'monitorSmartphone'],
+  ['contentArchitecture', 'fileText'],
+  ['apiDesign', 'workflow'],
+  ['codeQuality', 'fileCheck'],
+  ['requirements', 'clipboardList'],
+  ['clientCollaboration', 'messagesSquare'],
+  ['teamLeadership', 'usersRound'],
+  ['projectDelivery', 'rocket'],
+] as const satisfies readonly (readonly [string, IconName])[]
 
 export function SkillsSection() {
   const copy = useCopy()
@@ -63,17 +80,12 @@ export function SkillsSection() {
 
   return <section className="frame skills section-rule" id="skills" aria-labelledby="skills-heading">
     <h2 className="section-heading" id="skills-heading"><TitleText>{copy.skillsLabel}</TitleText></h2>
-    <LoopRow label={copy.skillsLabel} variant="skills" items={[
-      ...copy.coreSkills.map((name, index) => ({
-        node: <div className="skill-loop-card">
-          <Icon name={capabilityIcons[index]} size={28} />
-          <span>{name}</span>
-        </div>,
-      })),
-      ...copy.professionalSkills.map((name) => ({
-        node: <div className="skill-loop-card">{name}</div>,
-      })),
-    ]} />
+    <LoopRow label={copy.skillsLabel} variant="skills" items={skills.map(([id, icon]) => ({
+      node: <div className="skill-loop-card">
+        <Icon name={icon} size={28} />
+        <span>{copy.skillNames[id]}</span>
+      </div>,
+    }))} />
 
     <h2 className="section-heading" id="technologies-heading"><TitleText>{copy.technologyHeading}</TitleText></h2>
     <div className="technology-filters" role="group" aria-label={copy.loop.filter}>

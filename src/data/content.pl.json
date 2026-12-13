@@ -76,27 +76,25 @@
     "SEO": "Optymalizacja SEO"
   },
   "professionalSkillsLabel": "Umiejętności zawodowe",
-  "professionalSkills": [
-    "Architektura aplikacji",
-    "Optymalizacja wydajności",
-    "Responsywne projektowanie stron",
-    "Architektura treści",
-    "Projektowanie i implementacja API",
-    "Jakość kodu i dobre praktyki programistyczne",
-    "Analiza wymagań",
-    "Współpraca z klientem",
-    "Prowadzenie zespołu",
-    "Realizacja projektów od koncepcji do wdrożenia"
-  ],
+  "skillNames": {
+    "fullstack": "Programowanie fullstack",
+    "frontend": "Programowanie frontend",
+    "backend": "Programowanie backend",
+    "databases": "Projektowanie baz danych",
+    "apiIntegration": "Integracja API",
+    "devops": "Wdrożenia i DevOps",
+    "applicationArchitecture": "Architektura aplikacji",
+    "performance": "Optymalizacja wydajności",
+    "responsiveDesign": "Responsywne projektowanie stron",
+    "contentArchitecture": "Architektura treści",
+    "apiDesign": "Projektowanie i implementacja API",
+    "codeQuality": "Jakość kodu i dobre praktyki programistyczne",
+    "requirements": "Analiza wymagań",
+    "clientCollaboration": "Współpraca z klientem",
+    "teamLeadership": "Prowadzenie zespołu",
+    "projectDelivery": "Realizacja projektów od koncepcji do wdrożenia"
+  },
   "technologyHeading": "Technologie",
-  "coreSkills": [
-    "Programowanie fullstack",
-    "Programowanie frontend",
-    "Programowanie backend",
-    "Projektowanie baz danych",
-    "Integracja API",
-    "Wdrożenia i DevOps"
-  ],
   "contactForm": {
     "name": "Twoje imię",
     "email": "Twój e-mail",

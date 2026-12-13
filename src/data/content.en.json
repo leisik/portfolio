@@ -76,27 +76,25 @@
     "SEO": "SEO optimization"
   },
   "professionalSkillsLabel": "Professional skills",
-  "professionalSkills": [
-    "Application architecture",
-    "Performance optimization",
-    "Responsive web design",
-    "Content architecture",
-    "API design and implementation",
-    "Code quality and engineering practices",
-    "Requirements analysis",
-    "Client collaboration",
-    "Team leadership",
-    "End-to-end project delivery"
-  ],
+  "skillNames": {
+    "fullstack": "Fullstack development",
+    "frontend": "Frontend development",
+    "backend": "Backend development",
+    "databases": "Database design",
+    "apiIntegration": "API integration",
+    "devops": "Deployment & DevOps",
+    "applicationArchitecture": "Application architecture",
+    "performance": "Performance optimization",
+    "responsiveDesign": "Responsive web design",
+    "contentArchitecture": "Content architecture",
+    "apiDesign": "API design and implementation",
+    "codeQuality": "Code quality and engineering practices",
+    "requirements": "Requirements analysis",
+    "clientCollaboration": "Client collaboration",
+    "teamLeadership": "Team leadership",
+    "projectDelivery": "End-to-end project delivery"
+  },
   "technologyHeading": "Technologies",
-  "coreSkills": [
-    "Fullstack development",
-    "Frontend development",
-    "Backend development",
-    "Database design",
-    "API integration",
-    "Deployment & DevOps"
-  ],
   "contactForm": {
     "name": "Your name",
     "email": "Your email",
