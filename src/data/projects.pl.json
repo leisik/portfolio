@@ -29,7 +29,9 @@
     "my-role": "Wspólnie z drugim deweloperem podzieliliśmy pracę według sekcji strony. Zaprojektowałem i stworzyłem przydzielone mi sekcje, zaimplementowałem animacje i uczestniczyłem we wdrożeniu produkcyjnym.",
     "technologies": [
       "Next.js",
-      "React"
+      "React",
+      "Tailwind CSS",
+      "Framer Motion"
     ],
     "image": "/projects/landing-soundoshi.png",
     "demoUrl": null,
@@ -117,6 +119,7 @@
       "Blockchain",
       "Tailwind CSS",
       "NFT",
+      "React Player",
       "NextAuth.js",
       "API"
     ],
@@ -138,8 +141,10 @@
       "TypeScript",
       "WordPress",
       "Next.js",
+      "SCSS Modules",
       "GraphQL",
       "Framer Motion",
+      "Headless CMS",
       "ACF"
     ],
     "image": "/projects/calo.png",
@@ -160,7 +165,10 @@
       "Mapbox",
       "Strapi",
       "Heroku",
-      "PostgreSQL"
+      "PostgreSQL",
+      "Axios",
+      "GraphQL",
+      "Zustand"
     ],
     "image": "/projects/next-stop-earth.png",
     "demoUrl": null,
@@ -181,7 +189,9 @@
       "Airtable",
       "API",
       "NextAuth.js",
-      "Finance"
+      "Finance",
+      "Next.js",
+      "SCSS Modules"
     ],
     "image": "/projects/ask-sustainable.png",
     "demoUrl": null,
