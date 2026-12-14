@@ -1,6 +1,6 @@
-import { useId, useState, type ReactNode } from 'react'
+import { useId, useState, useSyncExternalStore } from 'react'
 import { format } from '../data/language'
-import { technologiesByGroup, technologyName, type TechnologyGroup } from '../data/technologies'
+import { technologiesByGroup, technologyName } from '../data/technologies'
 import { useCopy } from './language-context'
 import { Icon } from './portfolio-ui'
 import { TechnologyLogo } from './TechnologyLogo'
@@ -9,19 +9,31 @@ const featuredTechnologies = [
   'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js',
   'GraphQL', 'PostgreSQL', 'Payload CMS', 'Vercel', 'Playwright',
 ] as const
-const featuredNames = new Set<string>(featuredTechnologies)
-const directoryGroups = technologiesByGroup.map(({ id, names }) => ({
-  id,
-  names: id === 'database' ? names : names.filter((name) => !featuredNames.has(name)),
-})).filter(({ names }) => names.length > 0)
-const additionalCount = directoryGroups.flatMap(({ names }) => names)
-  .filter((name) => !featuredNames.has(name)).length
+const technologyCount = technologiesByGroup.reduce((count, { names }) => count + names.length, 0)
+const directoryMobileLayout = '(max-width: 640px)'
+// CSS columns fill top to bottom. Alternate the groups so the desktop order reads across.
+const desktopGroups = [
+  ...technologiesByGroup.filter((_, index) => index % 2 === 0),
+  ...technologiesByGroup.filter((_, index) => index % 2 === 1),
+]
+
+function subscribeToDirectoryLayout(onChange: () => void) {
+  const query = matchMedia(directoryMobileLayout)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
+function directoryLayoutIsMobile() {
+  return matchMedia(directoryMobileLayout).matches
+}
 
 export function TechnologiesSection() {
   const copy = useCopy()
   const localizedNames: Record<string, string> = copy.technologyNames
   const [directoryOpen, setDirectoryOpen] = useState(false)
-  const [openGroup, setOpenGroup] = useState<TechnologyGroup | null>(null)
+  const directoryId = useId()
+  const mobile = useSyncExternalStore(subscribeToDirectoryLayout, directoryLayoutIsMobile)
+  const directoryGroups = mobile ? technologiesByGroup : desktopGroups
 
   return <section className="technologies" aria-labelledby="technologies-heading">
     <h2 className="section-heading" id="technologies-heading" data-home-reveal><span>{copy.technologyHeading}</span></h2>
@@ -33,52 +45,38 @@ export function TechnologiesSection() {
       </li>)}
     </ul>
 
-    <TechnologyDisclosure
-      className="technology-directory"
-      title={copy.technologyShowcase.explore}
-      count={format(copy.technologyShowcase.more, { count: String(additionalCount) })}
-      open={directoryOpen}
-      onToggle={() => setDirectoryOpen((current) => !current)}
-    >
-      <div className="technology-directory-groups">
-        {directoryGroups.map(({ id, names }) => <TechnologyDisclosure
-          className="technology-directory-group"
-          key={id}
-          title={copy.technologyGroups[id]}
-          count={names.length}
-          open={openGroup === id}
-          onToggle={() => setOpenGroup((current) => current === id ? null : id)}
-        >
-          <ul className="technology-directory-items">
-            {names.map((name) => <li key={name}>
-              <TechnologyLogo name={name} />
-              <span>{localizedNames[name] ?? technologyName(name)}</span>
-            </li>)}
-          </ul>
-        </TechnologyDisclosure>)}
+    <div className="technology-directory">
+      <button
+        className="technology-directory-trigger"
+        type="button"
+        aria-expanded={directoryOpen}
+        aria-controls={directoryId}
+        onClick={() => setDirectoryOpen((current) => !current)}
+      >
+        <span>{directoryOpen ? copy.technologyShowcase.hideStack : copy.technologyShowcase.showStack}</span>
+        <span className="technology-directory-count">
+          {format(copy.technologyShowcase.count, { count: String(technologyCount) })}
+        </span>
+        <Icon name="next" size={16} />
+      </button>
+      <div className="technology-disclosure-panel" id={directoryId} inert={!directoryOpen}>
+        <div className="technology-disclosure-content">
+          <div className="technology-directory-groups">
+            {directoryGroups.map(({ id, names }) => <section
+              className="technology-directory-group"
+              key={id}
+            >
+              <h3>{copy.technologyGroups[id]}</h3>
+              <ul className="technology-directory-items">
+                {names.map((name) => <li key={name}>
+                  <TechnologyLogo name={name} />
+                  <span>{localizedNames[name] ?? technologyName(name)}</span>
+                </li>)}
+              </ul>
+            </section>)}
+          </div>
+        </div>
       </div>
-    </TechnologyDisclosure>
-  </section>
-}
-
-function TechnologyDisclosure({ className, title, count, open, onToggle, children }: {
-  className: string
-  title: string
-  count: string | number
-  open: boolean
-  onToggle: () => void
-  children: ReactNode
-}) {
-  const panelId = useId()
-
-  return <div className={className}>
-    <button className="technology-directory-trigger" type="button" aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
-      <span>{title}</span>
-      <span className="technology-directory-count">{count}</span>
-      <Icon name="next" size={16} />
-    </button>
-    <div className="technology-disclosure-panel" id={panelId} inert={!open}>
-      <div className="technology-disclosure-content">{children}</div>
     </div>
-  </div>
+  </section>
 }

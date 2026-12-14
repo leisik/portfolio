@@ -119,8 +119,9 @@
   },
   "technologyShowcase": {
     "featured": "Wybrane technologie",
-    "explore": "Zobacz wszystkie technologie",
-    "more": "Jeszcze {count}",
+    "showStack": "Pokaż wszystkie technologie",
+    "hideStack": "Ukryj pełną listę",
+    "count": "Łącznie: {count}",
     "uses": {
       "React": "Interfejsy użytkownika",
       "Next.js": "Aplikacje full-stack",
