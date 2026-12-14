@@ -36,6 +36,8 @@
   "contactIntro": "Masz pomysł na projekt, pytanie lub chcesz się przywitać?",
   "contactOutro": "Chętnie Cię poznam.",
   "viewProject": "Zobacz projekt {title}",
+  "projectNavigation": "Nawigacja między projektami",
+  "previousProject": "Poprzedni projekt",
   "nextProject": "Następny projekt",
   "previewAlt": "Podgląd projektu {title}",
   "moreTechnologies": "Dodatkowe technologie ({count})",

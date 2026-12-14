@@ -171,7 +171,8 @@ export default function App() {
   const url = useLocation()
   const pathname = pagePath(url)
   const projects = useMemo(() => projectsFor(language), [language])
-  const project = projects.find((item) => pathname === projectPath(item.slug))
+  const projectIndex = projects.findIndex((item) => pathname === projectPath(item.slug))
+  const project = projects[projectIndex]
   const notFound = !project && pathname !== '/' && pathname !== projectsPath
 
   useLayoutEffect(() => {
@@ -184,7 +185,7 @@ export default function App() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const text = document.querySelectorAll<HTMLElement>(
-      '.site-nav > a > span, main :is(h1, h2, h3, p, .all-projects, .button, .next-project strong, .next-project .eyebrow), .site-footer button',
+      '.site-nav > a > span, main :is(h1, h2, h3, p, .all-projects, .button, .project-nav-link strong, .project-nav-link .eyebrow), .site-footer button',
     )
     const animations = Array.from(text)
       .filter((element) => {
@@ -214,7 +215,7 @@ export default function App() {
     <main id="main-content" tabIndex={-1} key={pathname} className={notFound ? 'page-enter not-found-page' : pathname === '/' ? undefined : 'page-enter'}>
       <Suspense fallback={<p className="frame route-loading" role="status">{copy.loading}</p>}>
         <RoutePosition url={url} pathname={pathname} onBackToTopChange={setBackToTopPath} />
-        {pathname === '/' ? <HomePage projects={projects} /> : pathname === projectsPath ? <ProjectsPage projects={projects} /> : project ? <ProjectDetailsPage project={project} next={projects[(projects.indexOf(project) + 1) % projects.length]} /> : <NotFoundPage />}
+        {pathname === '/' ? <HomePage projects={projects} /> : pathname === projectsPath ? <ProjectsPage projects={projects} /> : project ? <ProjectDetailsPage project={project} previous={projects[projectIndex - 1]} next={projects[projectIndex + 1]} /> : <NotFoundPage />}
       </Suspense>
     </main>
     <footer>

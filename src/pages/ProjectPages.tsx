@@ -5,6 +5,12 @@ import { Icon, ProjectCard, Tags } from '../components/portfolio-ui'
 import { Link } from '../components/navigation'
 import { TitleText } from '../components/TitleText'
 
+const projectThumbnails = import.meta.glob<string>('../assets/project-thumbnails/*.jpg', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+})
+
 function externalUrl(value?: string | null) {
   try {
     const url = new URL(value ?? '')
@@ -22,7 +28,18 @@ export function ProjectsPage({ projects }: { projects: Project[] }) {
   </section>
 }
 
-export function ProjectDetailsPage({ project, next }: { project: Project; next: Project }) {
+function ProjectNavLink({ project, direction }: { project: Project; direction: 'previous' | 'next' }) {
+  const copy = useCopy()
+  const thumbnail = projectThumbnails[`../assets/project-thumbnails/${project.slug}.jpg`] ?? project.image
+
+  return <Link className={`project-nav-link project-nav-${direction}`} href={projectPath(project.slug)} rel={direction === 'previous' ? 'prev' : 'next'}>
+    <Icon name={direction} size={20} />
+    <img src={thumbnail} alt="" loading="lazy" width={120} height={60} />
+    <span><span className="eyebrow">{direction === 'previous' ? copy.previousProject : copy.nextProject}</span><strong>{project.title}</strong></span>
+  </Link>
+}
+
+export function ProjectDetailsPage({ project, previous, next }: { project: Project; previous?: Project; next?: Project }) {
   const copy = useCopy()
   const links = [
     { label: copy.demo, url: externalUrl(project.demo) },
@@ -45,6 +62,9 @@ export function ProjectDetailsPage({ project, next }: { project: Project; next: 
       {project.screenshots?.length && <section><h2><TitleText>{copy.screenshots}</TitleText></h2>{project.screenshots.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</section>}
       <div className="flex flex-wrap gap-3">{links.map(({ label, url }) => url && <a key={label} className="button button-outline inline-flex items-center gap-2" href={url}>{label}<Icon name="up" size={14} /></a>)}</div>
     </div>
-    <Link className="next-project flex items-center justify-between" href={projectPath(next.slug)}><span><span className="eyebrow">{copy.nextProject}</span><strong>{next.title}</strong></span><Icon name="arrow" size={24} /></Link>
+    {(previous || next) && <nav className="project-nav" aria-label={copy.projectNavigation}>
+      {previous && <ProjectNavLink project={previous} direction="previous" />}
+      {next && <ProjectNavLink project={next} direction="next" />}
+    </nav>}
   </article>
 }

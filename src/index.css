@@ -289,10 +289,45 @@ section[id], #main-content { scroll-margin-top: calc(var(--navbar-height) + 10px
 .detail-content p, .detail-content li { color: var(--muted); line-height: 1.65; }
 .detail-content h2 { margin-bottom: 8px; }
 .detail-content .feature-list { padding-left: 1.3em; list-style: disc; }
-.next-project { border-top: 1px solid var(--line); padding-block: 25px; }
-.next-project > span { min-inline-size: 0; overflow-wrap: anywhere; }
-.next-project > svg { flex: none; }
-.next-project strong { display: block; font-size: clamp(22px, 4vw, 34px); }
+.project-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.project-nav-link {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 18px);
+  padding: clamp(8px, 1.25vw, 16px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.project-nav-link:is(:hover, :focus-visible) { background-color: var(--control-hover); }
+.project-nav-next { grid-column: 2; flex-direction: row-reverse; text-align: end; }
+.project-nav-link > span { min-inline-size: 0; overflow-wrap: anywhere; }
+.project-nav-link > svg { flex: none; }
+.project-nav-link img {
+  flex: none;
+  width: clamp(72px, 10vw, 120px);
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--surface);
+}
+.project-nav-link strong { display: block; margin-top: 2px; font-size: clamp(15px, 2vw, 24px); line-height: 1.2; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-nav-link { --project-nav-timing: 180ms ease; transition: background-color var(--project-nav-timing); }
+  .project-nav-link > svg { transition: translate var(--project-nav-timing); }
+  .project-nav-previous:is(:hover, :focus-visible) > svg { translate: -8px; }
+  .project-nav-next:is(:hover, :focus-visible) > svg { translate: 8px; }
+}
+@media (max-width: 620px) {
+  .project-nav { grid-template-columns: minmax(0, 1fr); }
+  .project-nav-next { grid-column: 1; }
+}
 .route-loading { min-height: 65vh; padding-top: 40px; }
 
 #root:has(> .not-found-page) {

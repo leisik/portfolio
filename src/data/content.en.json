@@ -36,6 +36,8 @@
   "contactIntro": "Have a project in mind, a question, or just want to say hi?",
   "contactOutro": "I’d love to hear from you.",
   "viewProject": "View {title} project",
+  "projectNavigation": "Project navigation",
+  "previousProject": "Previous project",
   "nextProject": "Next project",
   "previewAlt": "{title} preview",
   "moreTechnologies": "Additional technologies ({count})",
