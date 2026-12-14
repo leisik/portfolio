@@ -18,7 +18,7 @@ export interface Project {
   image: string
   imageWidth?: number
   imageHeight?: number
-  overview?: string
+  livePreview?: boolean
   problem?: string
   solution?: string
   role: string
@@ -65,6 +65,7 @@ export function projectsFor(language: Language): Project[] {
       image: item.image,
       imageWidth,
       imageHeight,
+      livePreview: original.livePreview,
       role: item['my-role'],
       demo: item.demoUrl,
       repository: item.sourceUrl?.startsWith('https://github.com/') ? item.sourceUrl : undefined,

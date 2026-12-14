@@ -14,6 +14,7 @@
       "Vercel"
     ],
     "image": "/projects/landing-banach.png",
+    "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://landingbanach.vercel.app/",
     "createdAt": {
@@ -32,6 +33,7 @@
       "React"
     ],
     "image": "/projects/landing-soundoshi.png",
+    "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://www.soundoshi.com/",
     "createdAt": {
@@ -55,6 +57,7 @@
       "LiveChat"
     ],
     "image": "/projects/paybsv.png",
+    "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://paybsv.vercel.app/",
     "createdAt": {
@@ -76,6 +79,7 @@
       "Material UI"
     ],
     "image": "/projects/wiesz-czemu-mowi-sie-tu-szyfrem.png",
+    "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://wieszczemumowisietuszyfrem.vercel.app/",
     "createdAt": {
@@ -99,6 +103,7 @@
       "NextAuth.js"
     ],
     "image": "/projects/kupbsv.png",
+    "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://kupbsv.vercel.app/",
     "createdAt": {
@@ -143,6 +148,7 @@
       "ACF"
     ],
     "image": "/projects/calo.png",
+    "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://calo.app/en",
     "createdAt": {
@@ -163,6 +169,7 @@
       "PostgreSQL"
     ],
     "image": "/projects/next-stop-earth.png",
+    "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://nextstop.earth/",
     "createdAt": {
@@ -209,6 +216,7 @@
       "SendGrid"
     ],
     "image": "/projects/adchitects.png",
+    "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://adchitects.co/",
     "createdAt": {
@@ -280,6 +288,7 @@
       "Amazon S3"
     ],
     "image": "/projects/tn-museum.png",
+    "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://www.tenementonline.org/",
     "createdAt": {

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { projectPath, projectsPath, type Project } from '../data/projects'
 import { format } from '../data/language'
 import { useCopy } from '../components/language-context'
@@ -41,26 +42,45 @@ function ProjectNavLink({ project, direction }: { project: Project; direction: '
 
 export function ProjectDetailsPage({ project, previous, next }: { project: Project; previous?: Project; next?: Project }) {
   const copy = useCopy()
+  const [previewOpen, setPreviewOpen] = useState(false)
+  const demoUrl = externalUrl(project.demo)
+  const siteUrl = externalUrl(project.website) ?? demoUrl
+  const previewUrl = project.livePreview ? siteUrl : null
   const links = [
-    { label: copy.demo, url: externalUrl(project.demo) },
+    { label: copy.demo, url: demoUrl === siteUrl ? null : demoUrl },
     { label: copy.repository, url: externalUrl(project.repository) },
-    { label: copy.website, url: externalUrl(project.website) },
   ]
   return <article className="frame inner-page">
     <Link className="inline-flex items-center gap-2 all-projects" href={projectsPath}><Icon name="previous" size={14} /> {copy.backProjects}</Link>
-    <h1><TitleText>{project.title}</TitleText></h1>
-    <p className="lead">{project.description}</p>
-    <div className="detail-cover" data-back-to-top-after>
-      <img src={project.image} alt={format(copy.coverAlt, { title: project.title })} width={project.imageWidth} height={project.imageHeight} />
+    <header className="detail-header">
+      <div>
+        <h1><TitleText>{project.title}</TitleText></h1>
+        <p className="lead">{project.description}</p>
+      </div>
+      <div className="detail-preview-actions flex flex-wrap gap-3">
+        {siteUrl && <a className={`button ${previewUrl ? 'button-outline' : 'button-dark'} detail-open-site inline-flex items-center gap-2`} href={siteUrl} target="_blank" rel="noopener noreferrer">{copy.openSite}<Icon name="up" size={14} /></a>}
+        {previewUrl ? <button className="button button-dark detail-preview-toggle inline-flex items-center gap-2" type="button" aria-expanded={previewOpen} aria-controls="project-media" onClick={() => setPreviewOpen((open) => !open)}>
+          {previewOpen ? copy.hidePreview : copy.livePreview}<Icon name={previewOpen ? 'close' : 'monitor'} size={14} />
+        </button> : <a className={`button ${siteUrl ? 'button-outline' : 'button-dark'} inline-flex items-center gap-2`} href={project.image} target="_blank" rel="noopener noreferrer">{copy.viewScreenshot}<Icon name="up" size={14} /></a>}
+      </div>
+    </header>
+    <div id="project-media" data-back-to-top-after>
+      {previewOpen && previewUrl ? <iframe
+        className="detail-preview-frame"
+        src={previewUrl}
+        title={format(copy.livePreviewTitle, { title: project.title })}
+        sandbox="allow-scripts allow-same-origin"
+      /> : <div className="detail-cover">
+        <img src={project.image} alt={format(copy.coverAlt, { title: project.title })} width={project.imageWidth} height={project.imageHeight} />
+      </div>}
     </div>
     <div className="detail-content">
-      {project.overview && <section><h2><TitleText>{copy.overview}</TitleText></h2><p>{project.overview}</p></section>}
       {project.problem && project.solution && <section><h2><TitleText>{copy.problemSolution}</TitleText></h2><p>{project.problem}</p><p>{project.solution}</p></section>}
       <section><h2><TitleText>{copy.myRole}</TitleText></h2><p>{project.role}</p></section>
       <section><h2><TitleText>{copy.stack}</TitleText></h2><Tags project={project} /></section>
       {project.features?.length && <section><h2><TitleText>{copy.features}</TitleText></h2><ul className="feature-list">{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></section>}
       {project.screenshots?.length && <section><h2><TitleText>{copy.screenshots}</TitleText></h2>{project.screenshots.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</section>}
-      <div className="flex flex-wrap gap-3">{links.map(({ label, url }) => url && <a key={label} className="button button-outline inline-flex items-center gap-2" href={url}>{label}<Icon name="up" size={14} /></a>)}</div>
+      {links.some(({ url }) => url) && <div className="flex flex-wrap gap-3">{links.map(({ label, url }) => url && <a key={label} className="button button-outline inline-flex items-center gap-2" href={url}>{label}<Icon name="up" size={14} /></a>)}</div>}
     </div>
     {(previous || next) && <nav className="project-nav" aria-label={copy.projectNavigation}>
       {previous && <ProjectNavLink project={previous} direction="previous" />}
