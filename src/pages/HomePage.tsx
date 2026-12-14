@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from 'react'
+import { Fragment, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from 'react'
 import type { Project } from '../data/projects'
 import { format } from '../data/language'
 import { useCopy } from '../components/language-context'
@@ -34,9 +34,10 @@ export default function HomePage({ projects }: { projects: Project[] }) {
         <div className="hero-copy">
           <p className="eyebrow" data-home-reveal="hero"><TitleText hover reveal={false}>{copy.role.toUpperCase()}</TitleText></p>
           <h1 id="hero-title" data-home-reveal="hero">
-            <TitleText hover reveal={false}>{copy.heroFirst}</TitleText><br />{' '}
-            <TitleText hover reveal={false}>{copy.heroSecond}</TitleText><br />{' '}
-            <TitleText hover reveal={false}>{copy.heroThird}</TitleText>{' '}
+            {copy.heroLeadLines.map((line) => <Fragment key={line}>
+              <TitleText hover reveal={false}>{line}</TitleText><br />{' '}
+            </Fragment>)}
+            <TitleText hover reveal={false}>{copy.heroLastLine}</TitleText>{' '}
             <em><TitleText hover reveal={false}>{copy.heroAccent}</TitleText></em>
           </h1>
           <p className="intro" data-home-reveal="hero">{format(copy.intro, { name: profile.name })}</p>

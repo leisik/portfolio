@@ -44,9 +44,12 @@
     padding-block: clamp(42px, 5.8vw, 88px);
   }
   .eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: .16em; font-weight: 650; color: var(--label); }
+  .hero-copy { container-type: inline-size; }
   .hero-copy .eyebrow { color: var(--quiet-accent); }
   h1, h2, h3 { letter-spacing: -.047em; font-weight: 650; }
   h1 { margin-top: 21px; font-size: clamp(42px, 4.25vw, 70px); line-height: .99; }
+  .hero-copy h1 { font-size: min(clamp(42px, 4.25vw, 70px), 11cqi); }
+  :root[lang='pl'] .hero-copy h1 { font-size: min(clamp(35px, 3.75vw, 63px), 7.8cqi); }
   h1 em { font-weight: inherit; color: var(--heading-accent); }
   .intro { max-width: 44ch; margin-top: 24px; color: var(--muted); font-size: clamp(14px, 1.28vw, 17px); line-height: 1.55; }
   .actions { margin-top: 27px; }
@@ -101,6 +104,8 @@
   }
   @media (max-width: 620px) {
     h1 { font-size: clamp(36px, 9.5vw, 54px); }
+    .hero-copy h1 { font-size: min(clamp(36px, 9.5vw, 54px), 11cqi); }
+    :root[lang='pl'] .hero-copy h1 { font-size: min(clamp(31px, 8.15vw, 50px), 7.8cqi); }
     .actions { margin-top: 20px; }
     .project-grid { grid-template-columns: minmax(0, 1fr); }
     .project-disclosure {
@@ -457,8 +462,6 @@ section[id], #main-content { scroll-margin-top: calc(var(--navbar-height) + 10px
   .nav-indicator { transition: none; }
 }
 
-:root[lang='pl'] .hero-copy h1 { font-size: clamp(35px, 3.75vw, 63px); }
-
 @media (max-width: 960px) {
   :root { --navbar-height: 72px; }
   .sticky-header {
@@ -534,7 +537,6 @@ section[id], #main-content { scroll-margin-top: calc(var(--navbar-height) + 10px
 
 @media (max-width: 620px) {
   .brand-name { font-size: clamp(17px, 4.5vw, 20px); }
-  :root[lang='pl'] .hero-copy h1 { font-size: clamp(31px, 8.15vw, 50px); }
 }
 
 .skills { padding-block: clamp(32px, 5vw, 64px); }
