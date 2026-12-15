@@ -136,7 +136,7 @@
     "id": "project-07",
     "title": "Calo App",
     "description": "Responsywna witryna platformy Calo do spersonalizowanego planowania posiłków, zbudowana z wykorzystaniem headless CMS i GraphQL.",
-    "my-role": "Zbudowałem responsywny frontend, skonfigurowałem WordPress jako headless CMS, utworzyłem pola niestandardowe w ACF i połączyłem frontend z WordPressem przez GraphQL oraz z innymi API.",
+    "my-role": "Zbudowałem responsywny frontend Calo i wdrożyłem układ od prawej do lewej dla użytkowników z Bliskiego Wschodu. Skonfigurowałem WordPress jako headless CMS, utworzyłem niestandardowe pola za pomocą ACF i połączyłem frontend z WordPressem przez GraphQL. Wdrożyłem też integracje z API Instagrama i Calendly.",
     "technologies": [
       "TypeScript",
       "WordPress",
@@ -159,7 +159,7 @@
     "id": "project-08",
     "title": "Next Stop Earth",
     "description": "Interaktywna platforma do odkrywania miejsc wartych odwiedzenia na całym świecie za pomocą globusa 3D.",
-    "my-role": "Kierowałem pracami programistycznymi, skonfigurowałem Strapi i repozytorium kodu, prowadziłem bezpośrednią komunikację z klientem ze Stanów Zjednoczonych i odpowiadałem za wdrożenie produkcyjne.",
+    "my-role": "Kierowałem pracami nad Next Stop Earth, interaktywną platformą do odkrywania miejsc wartych odwiedzenia, stworzoną z wykorzystaniem Next.js i Mapbox. Założyłem repozytorium kodu i skonfigurowałem Strapi do zarządzania punktami zainteresowania, tematycznymi kolekcjami i relacjami z podróży. Koordynowałem prace bezpośrednio z klientem ze Stanów Zjednoczonych i odpowiadałem za wdrożenie produkcyjne.",
     "technologies": [
       "Next.js",
       "Mapbox",
@@ -183,7 +183,7 @@
     "title": "AskSustainable",
     "excerpt": "Przewodnik po zielonej bankowości i zrównoważonych inwestycjach.",
     "description": "Platforma informacyjna poświęcona finansom osobistym, zielonej bankowości i zrównoważonemu inwestowaniu. Pomaga użytkownikom poznawać produkty finansowe przyjazne dla klimatu oraz zagadnienia związane ze zrównoważonym rozwojem.",
-    "my-role": "Przeprojektowałem całą platformę, wdrożyłem obsługę wielu języków na rynkach niemieckim, hiszpańskim i francuskim oraz zintegrowałem platformę z Airtable.",
+    "my-role": "Przeprojektowałem platformę AskSustainable, od nawigacji po strony, na których użytkownicy przeglądają i porównują zrównoważone produkty finansowe. Wdrożyłem obsługę wielu języków na rynkach niemieckim, hiszpańskim i francuskim. Zintegrowałem Airtable ze Strapi, aby zespół redakcyjny mógł importować dane o produktach finansowych bezpośrednio z panelu administracyjnego.",
     "technologies": [
       "Strapi",
       "Airtable",
@@ -206,7 +206,7 @@
     "id": "project-10",
     "title": "Adchitects",
     "description": "Nowoczesna strona internetowa agencji tworzącej cyfrowe produkty, aplikacje, platformy webowe i rozwiązania e-commerce dla klientów z całego świata.",
-    "my-role": "Pracowałem jako full-stack developer, współtworząc frontend i backend witryny z deweloperem frontendowym.",
+    "my-role": "Pracowałem jako full-stack developer przy stronie Adchitects, którą tworzyłem w Next.js wspólnie z deweloperem frontendowym. Współtworzyłem komponenty wielokrotnego użytku i połączyłem opisy realizacji ze Strapi, aby zespół mógł zarządzać ich treścią w CMS-ie. Pracowałem też nad integracją z HubSpotem po stronie serwera, która przesyła zapytania ze strony do CRM-u.",
     "technologies": [
       "Next.js",
       "Strapi",
@@ -230,7 +230,7 @@
     "id": "project-11",
     "title": "SBG Funding",
     "description": "Wieloetapowa aplikacja webowa umożliwiająca przedsiębiorcom rozpoczęcie procesu ubiegania się o finansowanie biznesu.",
-    "my-role": "Zbudowałem od podstaw wieloetapowy formularz wniosku o finansowanie, zintegrowałem go z Salesforce i wdrożyłem zapisywanie danych w Firebase. Dodałem weryfikację adresów e-mail i numerów telefonu oraz sprawdzanie poprawności adresów e-mail, numerów telefonu, identyfikatorów podatkowych i numerów Social Security (SSN) podczas wpisywania.",
+    "my-role": "Przebudowałem od podstaw czteroetapowy formularz wniosku o finansowanie oparty na WordPressie, który wyświetlał wiele pytań na jednym etapie. Nowa wersja formularza była atrakcyjniejsza wizualnie, skróciła czas wypełniania o 37% i zmniejszyła odsetek porzuconych wniosków o 23%. Zintegrowałem formularz z Salesforce i wdrożyłem zapisywanie danych w Firebase. Dodałem weryfikację adresów e-mail i numerów telefonu oraz sprawdzanie poprawności adresów e-mail, numerów telefonu, identyfikatorów podatkowych i numerów Social Security (SSN) podczas wpisywania. Wdrożyłem generowanie umów w formacie PDF oraz zintegrowałem formularz z DocuSign, aby umożliwić ich elektroniczne podpisywanie.",
     "technologies": [
       "Next.js",
       "React Hook Form",
@@ -240,7 +240,8 @@
       "Twilio",
       "Plaid",
       "Geocoding",
-      "PDF Generation"
+      "PDF Generation",
+      "DocuSign"
     ],
     "image": "/projects/sbg-funding.png",
     "demoUrl": null,
@@ -278,7 +279,7 @@
     "id": "project-13",
     "title": "TN Museum",
     "description": "Interaktywna platforma Tenement Museum umożliwiająca wirtualne zwiedzanie wystaw za pomocą multimedialnych historii, galerii i animowanych przejść.",
-    "my-role": "Stworzyłem widoki wirtualnego zwiedzania, wdrożyłem animacje paralaksy i zintegrowałem Amazon S3 do przechowywania zasobów 3D.",
+    "my-role": "Stworzyłem pełnoekranowe wirtualne wycieczki z nawigacją między slajdami, interaktywnymi informacjami o eksponatach i galeriami multimedialnymi. Za pomocą Framer Motion dodałem efekty paralaksy, które podczas przewijania nadają stronie muzeum wrażenie głębi. Zintegrowałem Amazon S3 z Payload CMS, aby przechowywać zasoby 3D projektu.",
     "technologies": [
       "Next.js",
       "React",

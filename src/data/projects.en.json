@@ -141,7 +141,7 @@
     "id": "project-07",
     "title": "Calo App",
     "description": "A responsive website for Calo’s personalized meal planning platform, built with a headless CMS and GraphQL.",
-    "my-role": "Developed the responsive frontend, configured WordPress as a headless CMS, created custom fields with ACF, and connected the frontend to WordPress via GraphQL and to other APIs.",
+    "my-role": "I built the responsive frontend for Calo and implemented a right-to-left layout for users in the Middle East. I configured WordPress as a headless CMS, created custom fields with ACF, and connected the frontend to WordPress via GraphQL. I also integrated the Instagram and Calendly APIs.",
     "technologies": [
       "TypeScript",
       "WordPress",
@@ -165,7 +165,7 @@
     "id": "project-08",
     "title": "Next Stop Earth",
     "description": "An interactive travel discovery platform for exploring places worth visiting around the world on a 3D globe.",
-    "my-role": "Led development, set up Strapi and the code repository, coordinated directly with the U.S.-based client, and managed the production rollout.",
+    "my-role": "I led development of Next Stop Earth, an interactive travel discovery site built with Next.js and Mapbox. I set up the code repository and configured Strapi to manage points of interest, curated collections, and travel stories. I coordinated directly with the U.S.-based client and managed the production rollout.",
     "technologies": [
       "Next.js",
       "Mapbox",
@@ -190,7 +190,7 @@
     "title": "AskSustainable",
     "excerpt": "A guide to green banking and sustainable investing.",
     "description": "An informational platform focused on personal finance, green banking, and sustainable investing, helping users explore climate-friendly financial products and sustainability concepts.",
-    "my-role": "Redesigned the entire platform, implemented multilingual support for Germany, Spain, and France, and integrated Airtable.",
+    "my-role": "I redesigned the AskSustainable platform, from its navigation to the pages where users browse and compare sustainable financial products. I implemented multilingual support for Germany, Spain, and France. I integrated Airtable with Strapi so the content team could import financial product data directly from the admin panel.",
     "technologies": [
       "Strapi",
       "Airtable",
@@ -213,7 +213,7 @@
     "id": "project-10",
     "title": "Adchitects",
     "description": "A modern website for a digital agency that builds digital products, applications, web platforms, and e-commerce solutions for clients worldwide.",
-    "my-role": "Worked as a full-stack developer, collaborating with a frontend developer to build both the website’s frontend and backend.",
+    "my-role": "I worked as a full-stack developer on the Adchitects website, collaborating with a frontend developer to build the site in Next.js. I helped build reusable page components and connected the case studies to Strapi so the team could manage content through the CMS. I also worked on the server-side HubSpot integration that sends website inquiries to the CRM.",
     "technologies": [
       "Next.js",
       "Strapi",
@@ -238,7 +238,7 @@
     "id": "project-11",
     "title": "SBG Funding",
     "description": "A multi-step web application that lets business owners start the process of applying for business funding.",
-    "my-role": "Built the multi-step funding application from scratch, integrated it with Salesforce, and implemented application data storage in Firebase. Added email and phone verification and real-time validation for email addresses, phone numbers, tax IDs, and Social Security numbers.",
+    "my-role": "Rebuilt the original four-step WordPress funding application from scratch. The old form grouped many questions into a single step. The redesign made the form more visually appealing, cut the time applicants spent filling it out by 37%, and reduced the drop-off rate by 23%. Integrated the application with Salesforce, stored application data in Firebase, and added email and phone verification and real-time validation for email addresses, phone numbers, tax IDs, and Social Security numbers. Implemented PDF agreement generation and integrated DocuSign for electronic signatures.",
     "technologies": [
       "Next.js",
       "React Hook Form",
@@ -248,7 +248,8 @@
       "Twilio",
       "Plaid",
       "Geocoding",
-      "PDF Generation"
+      "PDF Generation",
+      "DocuSign"
     ],
     "image": "/projects/sbg-funding.png",
     "demoUrl": null,
@@ -286,7 +287,7 @@
     "id": "project-13",
     "title": "TN Museum",
     "description": "An interactive platform for the Tenement Museum that lets visitors explore exhibitions virtually through multimedia stories, galleries, and animated transitions.",
-    "my-role": "Developed virtual tour views, implemented parallax animations, and integrated Amazon S3 storage for 3D assets.",
+    "my-role": "I built full-screen virtual tours with slide navigation, interactive exhibit details, and media galleries. I used Framer Motion to create scroll-driven parallax effects that added depth to the museum website. I integrated Amazon S3 with Payload CMS to store the project’s 3D assets.",
     "technologies": [
       "Next.js",
       "React",

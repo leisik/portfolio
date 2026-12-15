@@ -26,7 +26,7 @@ const technologyGroups = {
   database: ['MongoDB', 'PostgreSQL', 'Supabase', 'Firebase'],
   integrations: [
     'Airtable', 'Salesforce', 'Plaid', 'Mapbox', 'Geocoding', 'LiveChat', 'Twilio',
-    'Resend', 'SendGrid', 'Audio Streaming', 'PDF Generation', 'Finance',
+    'Resend', 'SendGrid', 'Audio Streaming', 'PDF Generation', 'DocuSign', 'Finance',
     'Web3', 'Blockchain', 'NFT', 'Tokenomics', 'VoLTE', '5G',
   ],
   cloud: [
