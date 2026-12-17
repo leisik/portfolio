@@ -35,7 +35,7 @@ export default function HomePage({ projects }: { projects: Project[] }) {
     <section className="hero" id="about" aria-labelledby="hero-title" data-back-to-top-after>
       <div className="frame hero-inner grid">
         <div className="hero-copy">
-          <p className="eyebrow" data-home-reveal="hero"><TitleText hover reveal={false}>{copy.role.toUpperCase()}</TitleText></p>
+          <p className="eyebrow" data-home-reveal="hero">{copy.role}</p>
           <h1 id="hero-title" data-home-reveal="hero">
             {copy.heroLeadLines.map((line) => <Fragment key={line}>
               <TitleText hover reveal={false}>{line}</TitleText><br />{' '}

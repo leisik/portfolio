@@ -26,6 +26,7 @@ export function ProjectsPage({ projects }: { projects: Project[] }) {
   const copy = useCopy()
   return <section className="frame inner-page">
     <p className="eyebrow">{copy.portfolio}</p><h1 data-back-to-top-after><TitleText>{copy.allProjects}</TitleText></h1>
+    <h2 className="visually-hidden">{copy.allProjects}</h2>
     <div className="project-grid grid">{projects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div>
   </section>
 }
@@ -76,7 +77,7 @@ export function ProjectDetailsPage({ project, previous, next }: { project: Proje
         title={format(copy.livePreviewTitle, { title: project.title })}
         sandbox="allow-scripts allow-same-origin"
       /> : <div className="detail-cover">
-        <img src={project.image} alt={format(copy.coverAlt, { title: project.title })} width={project.imageWidth} height={project.imageHeight} />
+        <img src={project.image} alt={project.coverAlt ?? format(copy.coverAlt, { title: project.title })} width={project.imageWidth} height={project.imageHeight} />
       </div>}
     </div>
     <div className="detail-content">

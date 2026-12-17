@@ -14,6 +14,7 @@
       "Vercel"
     ],
     "image": "/projects/landing-banach.png",
+    "coverAlt": "Banach Group homepage with the company logo on a black background and the tagline “O block przed wszystkimi”.",
     "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://landingbanach.vercel.app/",
@@ -35,6 +36,7 @@
       "Framer Motion"
     ],
     "image": "/projects/landing-soundoshi.png",
+    "coverAlt": "Soundoshi landing page with the headline “The new way to engage superfans” above a row of partner logos on a black background.",
     "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://www.soundoshi.com/",
@@ -59,6 +61,7 @@
       "LiveChat"
     ],
     "image": "/projects/paybsv.png",
+    "coverAlt": "PayBSV homepage on a yellow background, with fields for an item link and an email address and a “Wyślij” (Send) button.",
     "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://paybsv.vercel.app/",
@@ -81,6 +84,7 @@
       "Material UI"
     ],
     "image": "/projects/wiesz-czemu-mowi-sie-tu-szyfrem.png",
+    "coverAlt": "Pondemia album page with a photo of the artist in front of a graffiti wall and a form for claiming a token with an email and wallet address.",
     "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://wieszczemumowisietuszyfrem.vercel.app/",
@@ -105,6 +109,7 @@
       "NextAuth.js"
     ],
     "image": "/projects/kupbsv.png",
+    "coverAlt": "kupBSV exchange widget with Buy and Sell tabs, the current Bitcoin SV price in złoty, amount fields and BLIK and Tpay payment options.",
     "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://kupbsv.vercel.app/",
@@ -129,6 +134,7 @@
       "API"
     ],
     "image": "/projects/soundoshi.jpg",
+    "coverAlt": "Soundoshi streaming app in a dark theme, with featured songs, featured artists, a sidebar menu and a music player bar.",
     "demoUrl": null,
     "demoNote": "No public demo is available because the project is confidential.",
     "sourceUrl": null,
@@ -153,6 +159,7 @@
       "ACF"
     ],
     "image": "/projects/calo.png",
+    "coverAlt": "Calo weekly menu page with meal category filters and photos of four dishes with their calorie counts.",
     "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://calo.app/en",
@@ -177,6 +184,7 @@
       "Zustand"
     ],
     "image": "/projects/next-stop-earth.png",
+    "coverAlt": "Next Stop Earth homepage with a 3D globe covered in location pins and a “Start Exploring” button.",
     "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://nextstop.earth/",
@@ -201,6 +209,7 @@
       "SCSS Modules"
     ],
     "image": "/projects/ask-sustainable.png",
+    "coverAlt": "AskSustainable homepage with the headline “There’s change in your pocket” next to an illustration of a green globe with a tree, a wind turbine and solar panels.",
     "demoUrl": null,
     "demoNote": "The client took the site offline.",
     "sourceUrl": null,
@@ -226,6 +235,7 @@
       "SendGrid"
     ],
     "image": "/projects/adchitects.png",
+    "coverAlt": "Adchitects homepage with the headline “Experience is everything. Let’s make it a good one.” above previews of two mobile apps.",
     "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://adchitects.co/",
@@ -252,6 +262,7 @@
       "DocuSign"
     ],
     "image": "/projects/sbg-funding.png",
+    "coverAlt": "SBG Funding application form asking “What type of business do you own?”, with four options: LLC, Partnership, Corporation and Sole Proprietor.",
     "demoUrl": null,
     "sourceUrl": "https://apply.sbgfunding.com",
     "createdAt": {
@@ -276,6 +287,7 @@
       "Motion"
     ],
     "image": "/projects/codeway.png",
+    "coverAlt": "Codeway homepage with the headline “We Build Category Leading Consumer AI Apps at Global Scale” above a glowing red sphere on a dark background.",
     "demoUrl": null,
     "sourceUrl": "https://www.codeway.co/",
     "createdAt": {
@@ -299,6 +311,7 @@
       "Amazon S3"
     ],
     "image": "/projects/tn-museum.png",
+    "coverAlt": "Tenement Museum “Virtual Visit” screen with a red Start button over a photo of a brick building with a fire escape.",
     "livePreview": true,
     "demoUrl": null,
     "sourceUrl": "https://www.tenementonline.org/",
