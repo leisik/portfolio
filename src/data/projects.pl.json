@@ -83,6 +83,7 @@
       "JavaScript",
       "Material UI",
       "Web3",
+      "Blockchain",
       "Tokenomics"
     ],
     "image": "/projects/wiesz-czemu-mowi-sie-tu-szyfrem.png",
@@ -131,6 +132,7 @@
       "Audio Streaming",
       "Blockchain",
       "Tailwind CSS",
+      "PWA",
       "NFT",
       "React Player",
       "AWS",
@@ -164,7 +166,8 @@
       "GraphQL",
       "Framer Motion",
       "Headless CMS",
-      "ACF"
+      "ACF",
+      "SendGrid"
     ],
     "image": "/projects/calo.png",
     "coverAlt": "Strona z tygodniowym menu Calo z filtrami kategorii posiłków i zdjęciami czterech dań wraz z kalorycznością.",
@@ -190,7 +193,8 @@
       "PostgreSQL",
       "Axios",
       "GraphQL",
-      "Zustand"
+      "Zustand",
+      "SCSS Modules"
     ],
     "image": "/projects/next-stop-earth.png",
     "coverAlt": "Strona główna Next Stop Earth z globem 3D pokrytym pinezkami miejsc i przyciskiem „Start Exploring”.",
