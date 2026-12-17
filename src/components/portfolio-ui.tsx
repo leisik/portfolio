@@ -106,7 +106,10 @@ function TechnologyRow({ technologies }: { technologies: string[] }) {
   return <div className="technology-row" ref={row}>
     <ul className="tags flex gap-1">
       {technologies.slice(0, visibleCount).map((tech) => <li key={tech}>{tech}</li>)}
-      {hidden.length > 0 && <li aria-label={format(copy.moreTechnologies, { count: String(hidden.length) })} title={hidden.join(', ')}>+{hidden.length}</li>}
+      {hidden.length > 0 && <li title={hidden.join(', ')}>
+        <span aria-hidden="true">+{hidden.length}</span>
+        <span className="visually-hidden">{format(copy.moreTechnologies, { count: String(hidden.length) })}: {hidden.join(', ')}</span>
+      </li>}
     </ul>
     <ul className="tags technology-row-measurement flex gap-1" ref={measurement} aria-hidden="true">
       {technologies.map((tech) => <li key={tech}>{tech}</li>)}

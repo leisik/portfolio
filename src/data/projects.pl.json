@@ -14,6 +14,7 @@
       "Vercel"
     ],
     "image": "/projects/landing-banach.png",
+    "coverAlt": "Strona główna Banach Group z logo firmy na czarnym tle i hasłem „O block przed wszystkimi”.",
     "demoUrl": null,
     "sourceUrl": "https://landingbanach.vercel.app/",
     "createdAt": {
@@ -34,6 +35,7 @@
       "Framer Motion"
     ],
     "image": "/projects/landing-soundoshi.png",
+    "coverAlt": "Landing page Soundoshi z nagłówkiem „The new way to engage superfans” nad rzędem logotypów partnerów na czarnym tle.",
     "demoUrl": null,
     "sourceUrl": "https://www.soundoshi.com/",
     "createdAt": {
@@ -57,6 +59,7 @@
       "LiveChat"
     ],
     "image": "/projects/paybsv.png",
+    "coverAlt": "Strona główna PayBSV na żółtym tle, z polami na link do przedmiotu i adres e-mail oraz przyciskiem „Wyślij”.",
     "demoUrl": null,
     "sourceUrl": "https://paybsv.vercel.app/",
     "createdAt": {
@@ -78,6 +81,7 @@
       "Material UI"
     ],
     "image": "/projects/wiesz-czemu-mowi-sie-tu-szyfrem.png",
+    "coverAlt": "Strona albumu Pondemia ze zdjęciem artysty na tle ściany z graffiti i formularzem odbioru tokena na podstawie adresu e-mail i portfela.",
     "demoUrl": null,
     "sourceUrl": "https://wieszczemumowisietuszyfrem.vercel.app/",
     "createdAt": {
@@ -101,6 +105,7 @@
       "NextAuth.js"
     ],
     "image": "/projects/kupbsv.png",
+    "coverAlt": "Panel wymiany kupBSV z zakładkami Kup i Sprzedaj, aktualnym kursem Bitcoin SV w złotych, polami kwot oraz płatnościami BLIK i Tpay.",
     "demoUrl": null,
     "sourceUrl": "https://kupbsv.vercel.app/",
     "createdAt": {
@@ -124,6 +129,7 @@
       "API"
     ],
     "image": "/projects/soundoshi.jpg",
+    "coverAlt": "Aplikacja streamingowa Soundoshi w ciemnym motywie, z polecanymi utworami, polecanymi artystami, menu bocznym i paskiem odtwarzacza.",
     "demoUrl": null,
     "demoNote": "Publiczna wersja demonstracyjna jest niedostępna ze względu na poufność projektu.",
     "sourceUrl": null,
@@ -148,6 +154,7 @@
       "ACF"
     ],
     "image": "/projects/calo.png",
+    "coverAlt": "Strona z tygodniowym menu Calo z filtrami kategorii posiłków i zdjęciami czterech dań wraz z kalorycznością.",
     "demoUrl": null,
     "sourceUrl": "https://calo.app/en",
     "createdAt": {
@@ -171,6 +178,7 @@
       "Zustand"
     ],
     "image": "/projects/next-stop-earth.png",
+    "coverAlt": "Strona główna Next Stop Earth z globem 3D pokrytym pinezkami miejsc i przyciskiem „Start Exploring”.",
     "demoUrl": null,
     "sourceUrl": "https://nextstop.earth/",
     "createdAt": {
@@ -194,6 +202,7 @@
       "SCSS Modules"
     ],
     "image": "/projects/ask-sustainable.png",
+    "coverAlt": "Strona główna AskSustainable z nagłówkiem „There’s change in your pocket” obok ilustracji zielonego globu z drzewem, turbiną wiatrową i panelami słonecznymi.",
     "demoUrl": null,
     "demoNote": "Klient wyłączył witrynę.",
     "sourceUrl": null,
@@ -219,6 +228,7 @@
       "SendGrid"
     ],
     "image": "/projects/adchitects.png",
+    "coverAlt": "Strona główna Adchitects z nagłówkiem „Experience is everything. Let’s make it a good one.” nad podglądem dwóch aplikacji mobilnych.",
     "demoUrl": null,
     "sourceUrl": "https://adchitects.co/",
     "createdAt": {
@@ -244,6 +254,7 @@
       "DocuSign"
     ],
     "image": "/projects/sbg-funding.png",
+    "coverAlt": "Formularz SBG Funding z pytaniem „What type of business do you own?” i czterema opcjami: LLC, Partnership, Corporation i Sole Proprietor.",
     "demoUrl": null,
     "sourceUrl": "https://apply.sbgfunding.com",
     "createdAt": {
@@ -268,6 +279,7 @@
       "Motion"
     ],
     "image": "/projects/codeway.png",
+    "coverAlt": "Strona główna Codeway z nagłówkiem „We Build Category Leading Consumer AI Apps at Global Scale” nad świecącą czerwoną kulą na ciemnym tle.",
     "demoUrl": null,
     "sourceUrl": "https://www.codeway.co/",
     "createdAt": {
@@ -291,6 +303,7 @@
       "Amazon S3"
     ],
     "image": "/projects/tn-museum.png",
+    "coverAlt": "Ekran „Virtual Visit” Tenement Museum z czerwonym przyciskiem Start na tle zdjęcia ceglanej kamienicy ze schodami przeciwpożarowymi.",
     "demoUrl": null,
     "sourceUrl": "https://www.tenementonline.org/",
     "createdAt": {
