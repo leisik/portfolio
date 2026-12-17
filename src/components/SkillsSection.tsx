@@ -27,11 +27,15 @@ const definitions: { id: AreaId; icon: IconName; groups: TechnologyGroup[]; skil
   { id: 'work', icon: 'usersRound', groups: ['ai', 'delivery'], skills: ['fullstack', 'applicationArchitecture', 'requirements', 'clientCollaboration', 'teamLeadership', 'projectDelivery'], featured: ['Claude', 'Codex', 'GitHub Copilot', 'CodeRabbit', 'Jira', 'Agile'] },
 ]
 
+// Kept outside the component so that coming back from a project finds each tile as it was left. Otherwise the
+// page is shorter than before and the same scroll position shows something else.
+const tileMemory = new Map<string, { selected?: string; expanded: boolean }>()
+
 function SkillsArea({ definition, projects }: { definition: (typeof definitions)[number]; projects: Project[] }) {
   const copy = useCopy()
   const { id, icon, groups, skills, featured, last = [] } = definition
-  const [selected, setSelected] = useState<string>()
-  const [expanded, setExpanded] = useState(false)
+  const [selected, setSelected] = useState(() => tileMemory.get(id)?.selected)
+  const [expanded, setExpanded] = useState(() => tileMemory.get(id)?.expanded ?? false)
   // How many chips fit in `maxRows` rows next to the toggle, for these chip names. Missing while it is measured.
   const [measurement, setMeasurement] = useState<{ names: string; limit: number } | null>(null)
   const list = useRef<HTMLUListElement>(null)
@@ -80,6 +84,8 @@ function SkillsArea({ definition, projects }: { definition: (typeof definitions)
     }
     setMeasurement({ names, limit: fit })
   }, [limit, names])
+
+  useEffect(() => { tileMemory.set(id, { selected, expanded }) }, [id, selected, expanded])
 
   // Measure again when the tile changes width, or when the web font arrives and changes the chip widths.
   useEffect(() => {

@@ -16,6 +16,7 @@ const projectMobileLayout = '(max-width: 620px)'
 const oldestVisibleSlug = 'betting-league'
 // Kept outside the component so going back from a project finds the list as it was left.
 let desktopShowAllProjects = false
+let mobileOlderProjectsExpanded = false
 
 function subscribeToProjectLayout(onChange: () => void) {
   const query = matchMedia(projectMobileLayout)
@@ -67,7 +68,7 @@ export default function HomePage({ projects }: { projects: Project[] }) {
 function HomeProjects({ projects }: { projects: Project[] }) {
   const copy = useCopy()
   const mobile = useSyncExternalStore(subscribeToProjectLayout, projectLayoutIsMobile)
-  const [olderProjectsExpanded, setOlderProjectsExpanded] = useState(false)
+  const [olderProjectsExpanded, setOlderProjectsExpanded] = useState(mobileOlderProjectsExpanded)
   const olderProjectsPanel = useRef<HTMLDivElement>(null)
   const focusFirstProject = useRef(false)
   const [showAll, setShowAll] = useState(desktopShowAllProjects)
@@ -107,6 +108,7 @@ function HomeProjects({ projects }: { projects: Project[] }) {
   }
 
   useLayoutEffect(() => {
+    mobileOlderProjectsExpanded = olderProjectsExpanded
     if (olderProjectsExpanded && focusFirstProject.current) {
       olderProjectsPanel.current?.querySelector('a')?.focus({ preventScroll: true })
     }
