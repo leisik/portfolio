@@ -221,7 +221,6 @@ export default function App() {
       </Suspense>
     </main>
     <footer>
-      {!notFound && <div className="footer-edge" aria-hidden="true" />}
       <div className="frame site-footer">
         <p>© {copyrightYear} {profile.name}</p>
         <div className="footer-socials">
