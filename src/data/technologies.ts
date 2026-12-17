@@ -17,22 +17,22 @@ export function technologyLogo(name: string) {
 const technologyGroups = {
   frontend: [
     'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'JavaScript', 'HTML', 'CSS', 'Material UI', 'Redux', 'Zustand', 'React Query',
-    'React Hook Form', 'Axios', 'Motion', 'GSAP', 'PWA',
+    'React Hook Form', 'Axios', 'Motion', 'GSAP', 'PWA', 'SCSS Modules', 'React Player', 'shadcn/ui',
   ],
   backend: [
-    'Node.js', 'API', 'REST API', 'GraphQL', 'NextAuth.js', 'Java', 'Bash',
-    'Firefly', 'Headless CMS', 'Payload CMS', 'Strapi', 'Sanity', 'DatoCMS', 'WordPress', 'ACF',
+    'Node.js', 'API', 'REST API', 'GraphQL', 'NextAuth.js',
+    'Headless CMS', 'Payload CMS', 'Strapi', 'Sanity', 'DatoCMS', 'WordPress', 'ACF', 'Java', 'Bash',
   ],
   database: ['MongoDB', 'PostgreSQL', 'Supabase', 'Firebase'],
   integrations: [
     'Airtable', 'Salesforce', 'Plaid', 'Mapbox', 'Geocoding', 'LiveChat', 'Twilio',
     'Resend', 'SendGrid', 'Audio Streaming', 'PDF Generation', 'DocuSign', 'Finance',
-    'Web3', 'Blockchain', 'NFT', 'Tokenomics', 'VoLTE', '5G',
+    'Web3', 'Blockchain', 'NFT', 'API-Football',
   ],
   cloud: [
     'Git', 'Vercel', 'AWS', 'Amazon S3', 'Azure', 'Heroku', 'Linux', 'GitHub Actions', 'CI/CD', 'Turborepo',
   ],
-  quality: ['Vitest', 'Playwright', 'WCAG', 'SEO'],
+  quality: ['Playwright', 'WCAG', 'SEO', 'ESLint', 'Husky'],
   ai: ['Codex', 'Claude', 'CodeRabbit', 'GitHub Copilot'],
   delivery: ['Jira', 'ClickUp', 'Agile', 'Scrum'],
   other: [],
@@ -40,11 +40,51 @@ const technologyGroups = {
 
 export type TechnologyGroup = keyof typeof technologyGroups
 
-const aliases: Record<string, string> = { 'Framer Motion': 'Motion', HTML5: 'HTML', CSS3: 'CSS' }
+const aliases: Record<string, string> = {
+  'Framer Motion': 'Motion', HTML5: 'HTML', CSS3: 'CSS',
+  'Next.js 16': 'Next.js', 'React 19': 'React', 'Tailwind CSS 4': 'Tailwind CSS',
+}
+
+// Versioned tags ("Next.js 16") are the same skill as the plain name.
+export function normalizeTechnology(name: string) {
+  return aliases[name] ?? name.replace(/\s+\d+(\.\d+)*$/, '')
+}
+
+// Still shown on project pages, but not as skill chips: either implied by other skills (React and TypeScript
+// cover HTML, CSS and JavaScript) or too narrow to be a skill of their own.
+export const hiddenFromSkills = new Set(['HTML', 'CSS', 'JavaScript', 'App Router', 'Web Push', 'Tokenomics', 'Server Actions'])
+
+// Using the key means using the values too, so projects don't need to tag both.
+const implications: Record<string, string[]> = {
+  'Next.js': ['React', 'Node.js'],
+  'NextAuth.js': ['Next.js'],
+  'Material UI': ['React'],
+  Zustand: ['React'],
+  Redux: ['React'],
+  'React Query': ['React'],
+  'React Hook Form': ['React'],
+  'React Player': ['React'],
+  Motion: ['React'],
+  Supabase: ['PostgreSQL'],
+  'Amazon S3': ['AWS'],
+  GraphQL: ['API'],
+  'REST API': ['API'],
+}
+
+/** Every technology a project uses, including the ones its tags imply. */
+export function technologiesUsedBy(tags: string[]) {
+  const used = new Set<string>()
+  const pending = tags.map(normalizeTechnology)
+  for (let name = pending.pop(); name !== undefined; name = pending.pop()) {
+    if (used.has(name)) continue
+    used.add(name)
+    pending.push(...(implications[name] ?? []))
+  }
+  return used
+}
+
 const projectTechnologies = new Set(
-  [...projectsFor('en'), ...projectsFor('pl')].flatMap((project) =>
-    project.technologies.map((name) => aliases[name] ?? name),
-  ),
+  [...projectsFor('en'), ...projectsFor('pl')].flatMap((project) => project.technologies.map(normalizeTechnology)),
 )
 const knownTechnologies = new Set(Object.values(technologyGroups).flat())
 

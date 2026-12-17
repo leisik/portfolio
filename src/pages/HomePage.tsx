@@ -12,7 +12,8 @@ import { useHomeReveals } from './useHomeReveals'
 import portrait from '../assets/hero-portrait.jpg'
 
 const projectMobileLayout = '(max-width: 620px)'
-const desktopHiddenCount = 4
+// Projects older than this one are tucked behind a "show more" control, on every screen size.
+const oldestVisibleSlug = 'betting-league'
 // Kept outside the component so going back from a project finds the list as it was left.
 let desktopShowAllProjects = false
 
@@ -57,7 +58,7 @@ export default function HomePage({ projects }: { projects: Project[] }) {
 
     <HomeProjects projects={projects} />
 
-    <SkillsSection />
+    <SkillsSection projects={projects} />
 
     <ContactSection />
   </div>
@@ -73,18 +74,19 @@ function HomeProjects({ projects }: { projects: Project[] }) {
   const grid = useRef<HTMLDivElement>(null)
   const focusRevealedProject = useRef(false)
   const animateRevealedProjects = useRef(false)
-  const hiddenProjects = projects.slice(-desktopHiddenCount)
+  const visibleCount = (projects.findIndex((project) => project.slug === oldestVisibleSlug) + 1) || projects.length
+  const hiddenProjects = projects.slice(visibleCount)
 
   useLayoutEffect(() => {
     desktopShowAllProjects = showAll
     if (showAll && focusRevealedProject.current) {
       const links = grid.current?.querySelectorAll<HTMLAnchorElement>('a.card-image')
-      links?.[links.length - desktopHiddenCount]?.focus({ preventScroll: true })
+      links?.[visibleCount]?.focus({ preventScroll: true })
     }
     focusRevealedProject.current = false
     if (showAll && animateRevealedProjects.current && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const cards = Array.from(grid.current?.querySelectorAll<HTMLElement>('.older-projects-inner > .project-card') ?? [])
-      cards.slice(-desktopHiddenCount).forEach((card, index) => {
+      cards.forEach((card, index) => {
         card.dataset.homeRevealed = ''
         card.removeAttribute('data-home-pending')
         card.animate(
@@ -94,7 +96,7 @@ function HomeProjects({ projects }: { projects: Project[] }) {
       })
     }
     animateRevealedProjects.current = false
-  }, [showAll])
+  }, [showAll, visibleCount])
 
   function toggleAllProjects(event: MouseEvent<HTMLButtonElement>) {
     const button = event.currentTarget
@@ -124,8 +126,7 @@ function HomeProjects({ projects }: { projects: Project[] }) {
   }
 
   const { recentCards, olderCards } = useMemo(() => {
-    const throughCalo = projects.findIndex((project) => project.slug === 'calo') + 1
-    const initialCount = throughCalo || projects.length
+    const initialCount = visibleCount
     return {
       recentCards: projects.slice(0, initialCount).map((project, index) => <ProjectCard key={project.slug} project={project} compactTags featured={index === 0} />),
       olderCards: projects.slice(initialCount).map((project, index) => <ProjectCard
@@ -135,7 +136,7 @@ function HomeProjects({ projects }: { projects: Project[] }) {
         style={{ '--project-stagger': `${Math.min(index * 48, 240)}ms` } as CSSProperties}
       />),
     }
-  }, [projects])
+  }, [projects, visibleCount])
 
   return <section className="frame work section-rule" id="work">
     <p className="eyebrow" data-home-reveal="work-heading">{copy.featuredLabel}</p>
@@ -158,7 +159,7 @@ function HomeProjects({ projects }: { projects: Project[] }) {
         </button>
       </div>}
     </div>
-    {projects.length > desktopHiddenCount && <button
+    {hiddenProjects.length > 0 && <button
       className="projects-more"
       type="button"
       aria-expanded={showAll}
@@ -166,7 +167,7 @@ function HomeProjects({ projects }: { projects: Project[] }) {
       onClick={toggleAllProjects}
     >
       {!showAll && <span className="projects-more-thumbs" aria-hidden="true">
-        {hiddenProjects.map((project) => <img key={project.slug} src={project.image} alt="" loading="lazy" />)}
+        {hiddenProjects.slice(0, 4).map((project) => <img key={project.slug} src={project.image} alt="" loading="lazy" />)}
       </span>}
       <span>{showAll ? copy.showFewerProjects : copy.showMoreProjects}</span>
       {!showAll && <span className="projects-more-count">+{hiddenProjects.length}</span>}

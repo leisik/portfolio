@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { projectPath, projectsPath, type Project } from '../data/projects'
 import { format } from '../data/language'
-import { useCopy } from '../components/language-context'
+import { LanguageContext, useCopy } from '../components/language-context'
 import { Icon, ProjectCard, Tags } from '../components/portfolio-ui'
 import { Link } from '../components/navigation'
 import { goBack } from '../components/route-state'
@@ -44,7 +44,11 @@ function ProjectNavLink({ project, direction }: { project: Project; direction: '
 
 export function ProjectDetailsPage({ project, previous, next }: { project: Project; previous?: Project; next?: Project }) {
   const copy = useCopy()
+  const language = useContext(LanguageContext)
   const [previewOpen, setPreviewOpen] = useState(false)
+  const { start, end } = project.createdAt
+  const dateFormatter = new Intl.DateTimeFormat(language, { month: 'long', year: 'numeric', timeZone: 'UTC' })
+  const projectDates = dateFormatter.formatRange(new Date(`${start}-01T00:00:00Z`), new Date(`${end}-01T00:00:00Z`))
   const demoUrl = externalUrl(project.demo)
   const siteUrl = externalUrl(project.website) ?? demoUrl
   const previewUrl = project.livePreview ? siteUrl : null
@@ -62,6 +66,10 @@ export function ProjectDetailsPage({ project, previous, next }: { project: Proje
       <div>
         <h1><TitleText>{project.title}</TitleText></h1>
         <p className="lead">{project.description}</p>
+        <dl className="detail-meta">
+          {project.projectType && <div><dt className="eyebrow">{copy.projectType}</dt><dd>{copy.projectTypes[project.projectType]}</dd></div>}
+          <div><dt className="eyebrow">{copy.projectDates}</dt><dd>{projectDates}</dd></div>
+        </dl>
       </div>
       <div className="detail-preview-actions flex flex-wrap gap-3">
         {siteUrl && <a className={`button ${previewUrl ? 'button-outline' : 'button-dark'} detail-open-site inline-flex items-center gap-2`} href={siteUrl} target="_blank" rel="noopener noreferrer">{copy.openSite}<Icon name="up" size={14} /></a>}

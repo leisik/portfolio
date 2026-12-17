@@ -7,7 +7,7 @@
   "AWS": {
     "file": "aws.svg",
     "source": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
-    "monochrome": false
+    "monochrome": true
   },
   "Airtable": {
     "file": "airtable.svg",
@@ -102,12 +102,12 @@
   "Heroku": {
     "file": "heroku.svg",
     "source": "https://api.iconify.design/logos/heroku-icon.svg",
-    "monochrome": false
+    "monochrome": true
   },
   "Java": {
     "file": "java.svg",
     "source": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/java/java-original.svg",
-    "monochrome": false
+    "monochrome": true
   },
   "JavaScript": {
     "file": "javascript.svg",
@@ -202,7 +202,7 @@
   "React Query": {
     "file": "react-query.svg",
     "source": "https://svgl.app/library/tanstack_light.svg",
-    "monochrome": false
+    "monochrome": true
   },
   "Redux": {
     "file": "redux.svg",
