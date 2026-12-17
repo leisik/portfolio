@@ -8,10 +8,14 @@ export function projectPath(slug: string) {
   return `${projectsPath}${encodeURIComponent(slug)}/`
 }
 
+export type ProjectType = 'commercial' | 'nonprofit'
+
 export interface Project {
   id: string
   slug: string
   title: string
+  projectType?: ProjectType
+  createdAt: { start: string; end: string }
   description: string
   excerpt?: string
   technologies: string[]
@@ -44,6 +48,7 @@ const imageDimensions: Partial<Record<string, readonly [width: number, height: n
   '/projects/sbg-funding.png': [1920, 936],
   '/projects/codeway.png': [1920, 937],
   '/projects/tn-museum.png': [1920, 937],
+  '/projects/betting-league.png': [1920, 934],
 }
 
 const polishArchive = new Map(archivePl.map((project) => [project.id, project]))
@@ -56,10 +61,13 @@ export function projectsFor(language: Language): Project[] {
   return newestFirst.map((original) => {
     const item = language === 'pl' ? polishArchive.get(original.id) ?? original : original
     const [imageWidth, imageHeight] = imageDimensions[item.image] ?? []
+    const { projectType } = original
     return {
       id: original.id,
       slug: original.image.split('/').pop()!.replace(/\.[^.]+$/, ''),
       title: item.title,
+      projectType: projectType === 'commercial' || projectType === 'nonprofit' ? projectType : undefined,
+      createdAt: original.createdAt,
       description: item.description,
       excerpt: item.excerpt,
       technologies: item.technologies,
@@ -69,6 +77,7 @@ export function projectsFor(language: Language): Project[] {
       imageHeight,
       livePreview: original.livePreview,
       role: item['my-role'],
+      features: item.features,
       demo: item.demoUrl,
       repository: item.sourceUrl?.startsWith('https://github.com/') ? item.sourceUrl : undefined,
       website: item.sourceUrl?.startsWith('https://github.com/') ? undefined : item.sourceUrl,

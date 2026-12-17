@@ -7,7 +7,7 @@ My personal portfolio, built with React, TypeScript and Vite.
 - English and Polish, with Polish as the default for Polish-language browsers
 - Light and dark themes
 - Shared-element transitions between project cards and project pages, using the View Transitions API
-- Touch-friendly skills carousel with drag, rewind and fling
+- Skills and technologies bento grid, where each technology links to the projects that use it
 - Contact form backed by a Netlify Function and Resend
 - Prerendered pages with route-specific metadata and social previews
 - Support for the operating system’s reduced-motion preference
