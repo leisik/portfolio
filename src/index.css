@@ -107,6 +107,7 @@
     .hero-copy h1 { font-size: min(clamp(36px, 9.5vw, 54px), 11cqi); }
     :root[lang='pl'] .hero-copy h1 { font-size: min(clamp(31px, 8.15vw, 50px), 7.8cqi); }
     .actions { margin-top: 20px; }
+    .hero-portrait { width: 100%; }
     .project-grid { grid-template-columns: minmax(0, 1fr); }
     .project-disclosure {
       --project-preview-size: clamp(50px, calc(42vw - 100px), 90px);
