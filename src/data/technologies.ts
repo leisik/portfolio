@@ -17,7 +17,7 @@ export function technologyLogo(name: string) {
 const technologyGroups = {
   frontend: [
     'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'JavaScript', 'HTML', 'CSS', 'Material UI', 'Redux', 'Zustand', 'React Query',
-    'React Hook Form', 'Axios', 'Motion', 'GSAP', 'PWA', 'SCSS Modules', 'React Player', 'shadcn/ui',
+    'React Hook Form', 'Axios', 'Motion', 'GSAP', 'PWA', 'SCSS Modules', 'shadcn/ui',
   ],
   backend: [
     'Node.js', 'API', 'REST API', 'GraphQL', 'NextAuth.js',
@@ -26,9 +26,10 @@ const technologyGroups = {
   database: ['MongoDB', 'PostgreSQL', 'Supabase', 'Firebase'],
   integrations: [
     'Airtable', 'Salesforce', 'Plaid', 'Mapbox', 'Geocoding', 'LiveChat', 'Twilio',
-    'Resend', 'SendGrid', 'Audio Streaming', 'PDF Generation', 'DocuSign', 'Finance',
-    'Web3', 'Blockchain', 'NFT', 'API-Football',
+    'Resend', 'SendGrid', 'DocuSign', 'API-Football',
   ],
+  // What the products were about. Shown with the frontend, after the frontend technologies.
+  domain: ['Web3', 'Blockchain', 'Audio Streaming', 'PDF Generation', 'Finance'],
   cloud: [
     'Git', 'Vercel', 'AWS', 'Amazon S3', 'Azure', 'Heroku', 'Linux', 'GitHub Actions', 'CI/CD', 'Turborepo',
   ],
@@ -52,7 +53,7 @@ export function normalizeTechnology(name: string) {
 
 // Still shown on project pages, but not as skill chips: either implied by other skills (React and TypeScript
 // cover HTML, CSS and JavaScript) or too narrow to be a skill of their own.
-export const hiddenFromSkills = new Set(['HTML', 'CSS', 'JavaScript', 'App Router', 'Web Push', 'Tokenomics', 'Server Actions'])
+export const hiddenFromSkills = new Set(['HTML', 'CSS', 'JavaScript', 'App Router', 'Web Push', 'Tokenomics', 'Server Actions', 'React Player', 'NFT'])
 
 // Using the key means using the values too, so projects don't need to tag both.
 const implications: Record<string, string[]> = {

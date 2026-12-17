@@ -128,15 +128,16 @@
   "skillsSection": {
     "heading": "Skills & technologies",
     "hint": "Pick a technology to see the projects that use it",
-    "usedIn": "Used in",
     "more": "+{count} more",
     "showLess": "Show less",
+    "usedIn": "Used in",
     "projectCount": "{count} projects",
     "areas": {
       "frontend": "Frontend",
-      "backend": "Backend & integrations",
+      "backend": "Backend",
       "data": "Data",
       "cloud": "Cloud & quality",
+      "integrations": "Integrations",
       "work": "How I work"
     }
   }
