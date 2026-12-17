@@ -4,6 +4,7 @@ import { format } from '../data/language'
 import { useCopy } from '../components/language-context'
 import { Icon, ProjectCard, Tags } from '../components/portfolio-ui'
 import { Link } from '../components/navigation'
+import { goBack } from '../components/route-state'
 import { TitleText } from '../components/TitleText'
 
 const projectThumbnails = import.meta.glob<string>('../assets/project-thumbnails/*.jpg', {
@@ -51,7 +52,11 @@ export function ProjectDetailsPage({ project, previous, next }: { project: Proje
     { label: copy.repository, url: externalUrl(project.repository) },
   ]
   return <article className="frame inner-page">
-    <Link className="inline-flex items-center gap-2 all-projects" href={projectsPath}><Icon name="previous" size={14} /> {copy.backProjects}</Link>
+    <Link className="detail-back" href={projectsPath} onClick={(event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      goBack()
+    }}><Icon name="previous" size={14} /> {copy.back}</Link>
     <header className="detail-header">
       <div>
         <h1><TitleText>{project.title}</TitleText></h1>

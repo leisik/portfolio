@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#181818" />
+    <meta name="theme-color" content="#161411" />
     <!-- page-metadata -->
     <script>
       try {
         const theme = localStorage.getItem('portfolio-theme');
         if (theme === 'light' || theme === 'dark') {
           document.documentElement.dataset.theme = theme;
-          document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#181818' : '#F5F3EE';
+          document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#161411' : '#F5F3EE';
         }
       } catch {
         // Keep the default theme when storage is unavailable.

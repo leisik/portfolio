@@ -41,7 +41,7 @@ export function useHomeReveals(homepage: RefObject<HTMLElement | null>) {
       for (const target of ordered) {
         if (!pending.has(target)) continue
         settle(target)
-        if (reducedMotion.matches || target.matches(':focus-within') || target.closest('[data-mobile-disclosure]')) continue
+        if (reducedMotion.matches || document.documentElement.dataset.projectTransition === 'back' || target.matches(':focus-within') || target.closest('[data-mobile-disclosure]')) continue
 
         const container = target.closest<HTMLElement>('[data-home-stagger]')
         const name = target.dataset.homeReveal

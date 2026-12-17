@@ -3,6 +3,8 @@ import { projectPath, type Project } from '../data/projects'
 import { format } from '../data/language'
 import { useCopy } from './language-context'
 import { Link } from './navigation'
+import { openProject } from './project-transition'
+import { navigateTo } from './route-state'
 
 const iconPaths = {
 
@@ -117,7 +119,7 @@ export function ProjectCard({ project, compactTags = false, style }: { project: 
   const copy = useCopy()
   const imageClass = project.slug === 'soundoshi' ? 'card-image card-image-wide relative' : 'card-image relative'
   return <article className="project-card" style={style}>
-    <Link className={imageClass} href={projectPath(project.slug)} aria-label={format(copy.viewProject, { title: project.title })}>
+    <Link className={imageClass} href={projectPath(project.slug)} onClick={(event) => openProject(event, projectPath(project.slug), navigateTo)} aria-label={format(copy.viewProject, { title: project.title })}>
       <img src={project.image} alt={format(copy.previewAlt, { title: project.title })} loading="lazy" width={project.imageWidth} height={project.imageHeight} />
       <span className="round-button grid place-items-center"><Icon name="up" size={16} /></span>
     </Link>
