@@ -90,7 +90,7 @@ function HomeProjects({ projects }: { projects: Project[] }) {
     const throughCalo = projects.findIndex((project) => project.slug === 'calo') + 1
     const initialCount = throughCalo || projects.length
     return {
-      recentCards: projects.slice(0, initialCount).map((project) => <ProjectCard key={project.slug} project={project} compactTags />),
+      recentCards: projects.slice(0, initialCount).map((project, index) => <ProjectCard key={project.slug} project={project} compactTags featured={index === 0} />),
       olderCards: projects.slice(initialCount).map((project, index) => <ProjectCard
         key={project.slug}
         project={project}
