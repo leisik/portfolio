@@ -128,15 +128,16 @@
   "skillsSection": {
     "heading": "Umiejętności i technologie",
     "hint": "Wybierz technologię, aby zobaczyć projekty, w których jej użyto",
-    "usedIn": "Użyte w",
     "more": "+{count} więcej",
     "showLess": "Pokaż mniej",
+    "usedIn": "Użyte w",
     "projectCount": "projektów: {count}",
     "areas": {
       "frontend": "Frontend",
-      "backend": "Backend i integracje",
+      "backend": "Backend",
       "data": "Dane",
       "cloud": "Chmura i jakość",
+      "integrations": "Integracje",
       "work": "Jak pracuję"
     }
   }

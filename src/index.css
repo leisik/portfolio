@@ -622,7 +622,7 @@ section[id], #main-content { scroll-margin-top: calc(var(--navbar-height) + 10px
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-areas: "f f f f f f f b b b b b" "d d d d d c c c c c c c" "w w w w w w w w w w w w";
+  grid-template-areas: "f f f f f f f b b b b b" "d d d d d c c c c c c c" "i i i i i i i w w w w w";
   gap: 14px;
   margin-top: 28px;
 }
@@ -631,6 +631,7 @@ section[id], #main-content { scroll-margin-top: calc(var(--navbar-height) + 10px
 .skills-area-backend { grid-area: b; }
 .skills-area-data { grid-area: d; }
 .skills-area-cloud { grid-area: c; }
+.skills-area-integrations { grid-area: i; }
 .skills-area-work { grid-area: w; }
 .skills-area-head { display: flex; align-items: center; gap: 12px; }
 .skills-area h3 { font-size: clamp(21px, 2vw, 28px); line-height: 1.15; }
@@ -641,12 +642,12 @@ section[id], #main-content { scroll-margin-top: calc(var(--navbar-height) + 10px
 .skills-chips li { max-width: 100%; }
 .skills-chip { display: flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: 13px; text-align: left; }
 button.skills-chip { touch-action: manipulation; }
+.skills-chip-more { border-style: dashed; color: var(--muted); }
 /* The chevron marks chips that open a row of projects. It flips while that row is open. */
 button.skills-chip > svg { flex: none; margin-right: -2px; color: var(--label); rotate: 90deg; }
 button.skills-chip[aria-pressed=true] > svg { rotate: -90deg; color: var(--button); }
 @media (prefers-reduced-motion: no-preference) { button.skills-chip > svg { transition: rotate 220ms ease, color 180ms ease; } }
 button.skills-chip[aria-pressed=true] { border-color: var(--button); box-shadow: 0 0 0 1px var(--button); }
-.skills-chip-more { border-style: dashed; color: var(--muted); }
 @media (hover: hover) { button.skills-chip:hover { border-color: var(--quiet-accent); } }
 
 .skills-used { margin-top: 20px; }
@@ -663,7 +664,7 @@ button.skills-chip[aria-pressed=true] { border-color: var(--button); box-shadow:
 @keyframes skills-used-in { from { opacity: 0; translate: 0 6px; } }
 
 @media (max-width: 860px) {
-  .skills-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "f" "b" "d" "c" "w"; }
+  .skills-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "f" "b" "d" "c" "i" "w"; }
 }
 
 .contact {
