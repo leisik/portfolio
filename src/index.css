@@ -1020,3 +1020,42 @@ html[data-project-transition='back']::view-transition-group(project-cover) {
 
 #root > footer { border-top: 1px solid var(--line); background: var(--hero-bg); }
 :root[data-theme='dark'] #root > footer { background: #161411; }
+
+.projects-more { display: none; }
+@media (min-width: 621px) {
+  .work .project-grid:not([data-show-all]) .older-projects-inner > .project-card:nth-last-child(-n + 4) { display: none; }
+  .projects-more {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    min-height: 48px;
+    margin: 40px auto 0;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: var(--tile-bg);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 550;
+  }
+  .projects-more:hover { color: var(--ink); }
+  .projects-more-thumbs { display: flex; padding-left: 10px; }
+  .projects-more-thumbs img {
+    width: 34px;
+    height: 34px;
+    margin-left: -10px;
+    border: 2px solid var(--tile-bg);
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: left top;
+    background: var(--surface);
+  }
+  .projects-more-count { padding: 3px 8px; border-radius: 999px; background: var(--paper); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .projects-more > svg { rotate: 90deg; }
+  .projects-more[aria-expanded='true'] > svg { rotate: -90deg; }
+}
+@media (min-width: 621px) and (prefers-reduced-motion: no-preference) {
+  .projects-more { transition: color 180ms ease; }
+  .projects-more > svg { transition: rotate 220ms ease, translate 180ms ease; }
+  .projects-more[aria-expanded='false']:hover > svg { translate: 0 2px; }
+}
