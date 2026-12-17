@@ -24,8 +24,8 @@
 
 [data-theme="dark"] .not-found {
   --memory-accent: var(--heading-accent);
-  --progress-track: #7b8896;
-  --progress-fill: #e0eeff;
+  --progress-track: #8a7d6e;
+  --progress-fill: #f0ddcf;
 }
 
 .not-found-grid {
