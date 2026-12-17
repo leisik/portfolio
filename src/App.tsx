@@ -157,10 +157,12 @@ function RoutePosition({ url, pathname, onBackToTopChange }: {
 
 function initialLanguage(): Language {
   try {
-    return localStorage.getItem('portfolio-language') === 'pl' ? 'pl' : 'en'
+    const saved = localStorage.getItem('portfolio-language')
+    if (saved === 'pl' || saved === 'en') return saved
   } catch {
-    return 'en'
+    // Storage is unavailable, so fall back to the browser language.
   }
+  return navigator.language?.toLowerCase().startsWith('pl') ? 'pl' : 'en'
 }
 
 export default function App() {
