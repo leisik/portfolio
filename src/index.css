@@ -178,6 +178,11 @@ section[id], #main-content { scroll-margin-top: calc(var(--navbar-height) + 10px
 .card-image:focus-within img { filter: saturate(1); }
 .card-image .round-button { z-index: 2; }
 
+@media (hover: none) {
+  .card-image img, .detail-cover img { filter: none; }
+  :is(.card-image, .detail-cover)::after { display: none; }
+}
+
 @media (hover: hover) {
   .card-image:hover::after { opacity: 0; }
   .card-image:hover img { filter: saturate(1); }
