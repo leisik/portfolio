@@ -40,7 +40,9 @@ function Navbar({ pathname, url, language, onLanguageChange }: {
       return element ? [{ id, element }] : []
     })
     const update = () => {
-      const threshold = Math.max(header.current?.offsetHeight ?? 0, window.innerHeight * .42)
+      // Starts at the header and grows with scroll, so a short hero doesn't activate Work at the top of the page.
+      const headerHeight = header.current?.offsetHeight ?? 0
+      const threshold = Math.max(headerHeight, Math.min(headerHeight + window.scrollY, window.innerHeight * .42))
       const current = targets.findLast(({ element }) => element.getBoundingClientRect().top <= threshold)
       const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
       setActive(atBottom ? 'contact' : current?.id ?? sections[0])
