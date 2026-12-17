@@ -118,7 +118,7 @@
     "sending": "Sending your message…",
     "sent": "Your message was sent.",
     "error": "Couldn’t send your message. Try again or email me directly.",
-    "location": "Remote · Poznań, Poland",
+    "location": "Poznań, Poland",
     "errors": {
       "name": "Enter your name.",
       "email": "Enter an email address like name@example.com.",
