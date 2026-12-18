@@ -653,7 +653,8 @@ button.skills-chip[aria-pressed=true] { border-color: var(--button); box-shadow:
 .skills-used { margin-top: 20px; }
 .skills-used ul { display: flex; gap: 12px; margin: 10px -4px 0; padding: 4px 4px 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
 .skills-used li { flex: none; width: clamp(128px, 12vw, 148px); scroll-snap-align: start; }
-.skills-used a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; font-size: 12px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.skills-used a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; font-size: 12px; font-weight: 600; line-height: 1.3; }
+.skills-used a span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .skills-used img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 9px; border: 1px solid var(--line); }
 
 @media (prefers-reduced-motion: no-preference) {
