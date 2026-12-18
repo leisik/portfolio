@@ -62,7 +62,7 @@
       "Web3",
       "Tokenomics"
     ],
-    "image": "/projects/paybsv.png",
+    "image": "/projects/paybsv.jpg",
     "coverAlt": "PayBSV homepage on a yellow background, with fields for an item link and an email address and a “Wyślij” (Send) button.",
     "livePreview": true,
     "demoUrl": null,
@@ -89,7 +89,7 @@
       "Blockchain",
       "Tokenomics"
     ],
-    "image": "/projects/wiesz-czemu-mowi-sie-tu-szyfrem.png",
+    "image": "/projects/wiesz-czemu-mowi-sie-tu-szyfrem.jpg",
     "coverAlt": "Pondemia album page with a photo of the artist in front of a graffiti wall and a form for claiming a token with an email and wallet address.",
     "livePreview": true,
     "demoUrl": null,
@@ -174,7 +174,7 @@
       "ACF",
       "SendGrid"
     ],
-    "image": "/projects/calo.png",
+    "image": "/projects/calo.jpg",
     "coverAlt": "Calo weekly menu page with meal category filters and photos of four dishes with their calorie counts.",
     "livePreview": true,
     "demoUrl": null,
@@ -202,7 +202,7 @@
       "Zustand",
       "SCSS Modules"
     ],
-    "image": "/projects/next-stop-earth.png",
+    "image": "/projects/next-stop-earth.jpg",
     "coverAlt": "Next Stop Earth homepage with a 3D globe covered in location pins and a “Start Exploring” button.",
     "livePreview": true,
     "demoUrl": null,
@@ -288,7 +288,7 @@
       "PDF Generation",
       "DocuSign"
     ],
-    "image": "/projects/sbg-funding.png",
+    "image": "/projects/sbg-funding.jpg",
     "coverAlt": "SBG Funding application form asking “What type of business do you own?”, with four options: LLC, Partnership, Corporation and Sole Proprietor.",
     "demoUrl": null,
     "sourceUrl": "https://apply.sbgfunding.com",
@@ -315,7 +315,7 @@
       "GSAP",
       "Motion"
     ],
-    "image": "/projects/codeway.png",
+    "image": "/projects/codeway.jpg",
     "coverAlt": "Codeway homepage with the headline “We Build Category Leading Consumer AI Apps at Global Scale” above a glowing red sphere on a dark background.",
     "demoUrl": null,
     "sourceUrl": "https://www.codeway.co/",
@@ -342,7 +342,7 @@
       "AWS",
       "Amazon S3"
     ],
-    "image": "/projects/tn-museum.png",
+    "image": "/projects/tn-museum.jpg",
     "coverAlt": "Tenement Museum “Virtual Visit” screen with a red Start button over a photo of a brick building with a fire escape.",
     "livePreview": true,
     "demoUrl": null,

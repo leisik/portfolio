@@ -60,7 +60,7 @@
       "Web3",
       "Tokenomics"
     ],
-    "image": "/projects/paybsv.png",
+    "image": "/projects/paybsv.jpg",
     "coverAlt": "Strona główna PayBSV na żółtym tle, z polami na link do przedmiotu i adres e-mail oraz przyciskiem „Wyślij”.",
     "demoUrl": null,
     "sourceUrl": "https://paybsv.vercel.app/",
@@ -86,7 +86,7 @@
       "Blockchain",
       "Tokenomics"
     ],
-    "image": "/projects/wiesz-czemu-mowi-sie-tu-szyfrem.png",
+    "image": "/projects/wiesz-czemu-mowi-sie-tu-szyfrem.jpg",
     "coverAlt": "Strona albumu Pondemia ze zdjęciem artysty na tle ściany z graffiti i formularzem odbioru tokena na podstawie adresu e-mail i portfela.",
     "demoUrl": null,
     "sourceUrl": "https://wieszczemumowisietuszyfrem.vercel.app/",
@@ -169,7 +169,7 @@
       "ACF",
       "SendGrid"
     ],
-    "image": "/projects/calo.png",
+    "image": "/projects/calo.jpg",
     "coverAlt": "Strona z tygodniowym menu Calo z filtrami kategorii posiłków i zdjęciami czterech dań wraz z kalorycznością.",
     "demoUrl": null,
     "sourceUrl": "https://calo.app/en",
@@ -196,7 +196,7 @@
       "Zustand",
       "SCSS Modules"
     ],
-    "image": "/projects/next-stop-earth.png",
+    "image": "/projects/next-stop-earth.jpg",
     "coverAlt": "Strona główna Next Stop Earth z globem 3D pokrytym pinezkami miejsc i przyciskiem „Start Exploring”.",
     "demoUrl": null,
     "sourceUrl": "https://nextstop.earth/",
@@ -280,7 +280,7 @@
       "PDF Generation",
       "DocuSign"
     ],
-    "image": "/projects/sbg-funding.png",
+    "image": "/projects/sbg-funding.jpg",
     "coverAlt": "Formularz SBG Funding z pytaniem „What type of business do you own?” i czterema opcjami: LLC, Partnership, Corporation i Sole Proprietor.",
     "demoUrl": null,
     "sourceUrl": "https://apply.sbgfunding.com",
@@ -307,7 +307,7 @@
       "GSAP",
       "Motion"
     ],
-    "image": "/projects/codeway.png",
+    "image": "/projects/codeway.jpg",
     "coverAlt": "Strona główna Codeway z nagłówkiem „We Build Category Leading Consumer AI Apps at Global Scale” nad świecącą czerwoną kulą na ciemnym tle.",
     "demoUrl": null,
     "sourceUrl": "https://www.codeway.co/",
@@ -334,7 +334,7 @@
       "AWS",
       "Amazon S3"
     ],
-    "image": "/projects/tn-museum.png",
+    "image": "/projects/tn-museum.jpg",
     "coverAlt": "Ekran „Virtual Visit” Tenement Museum z czerwonym przyciskiem Start na tle zdjęcia ceglanej kamienicy ze schodami przeciwpożarowymi.",
     "demoUrl": null,
     "sourceUrl": "https://www.tenementonline.org/",
