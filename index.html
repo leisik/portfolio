@@ -7,15 +7,17 @@
     <meta name="theme-color" content="#161411" />
     <!-- page-metadata -->
     <script>
+      let theme;
       try {
-        const theme = localStorage.getItem('portfolio-theme');
-        if (theme === 'light' || theme === 'dark') {
-          document.documentElement.dataset.theme = theme;
-          document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#161411' : '#F5F3EE';
-        }
+        theme = localStorage.getItem('portfolio-theme');
       } catch {
-        // Keep the default theme when storage is unavailable.
+        // Storage is unavailable, so follow the system setting.
       }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#161411' : '#F5F3EE';
     </script>
   </head>
   <body>
