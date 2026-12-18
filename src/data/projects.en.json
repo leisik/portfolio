@@ -58,9 +58,11 @@
       "Next.js",
       "Vercel",
       "Blockchain",
-      "LiveChat"
+      "LiveChat",
+      "Web3",
+      "Tokenomics"
     ],
-    "image": "/projects/paybsv.png",
+    "image": "/projects/paybsv.jpg",
     "coverAlt": "PayBSV homepage on a yellow background, with fields for an item link and an email address and a “Wyślij” (Send) button.",
     "livePreview": true,
     "demoUrl": null,
@@ -78,12 +80,16 @@
     "technologies": [
       "Next.js",
       "Axios",
+      "REST API",
       "MongoDB",
       "CSS",
       "JavaScript",
-      "Material UI"
+      "Material UI",
+      "Web3",
+      "Blockchain",
+      "Tokenomics"
     ],
-    "image": "/projects/wiesz-czemu-mowi-sie-tu-szyfrem.png",
+    "image": "/projects/wiesz-czemu-mowi-sie-tu-szyfrem.jpg",
     "coverAlt": "Pondemia album page with a photo of the artist in front of a graffiti wall and a form for claiming a token with an email and wallet address.",
     "livePreview": true,
     "demoUrl": null,
@@ -106,7 +112,9 @@
       "Blockchain",
       "Material UI",
       "Zustand",
-      "NextAuth.js"
+      "NextAuth.js",
+      "Web3",
+      "Tokenomics"
     ],
     "image": "/projects/kupbsv.png",
     "coverAlt": "kupBSV exchange widget with Buy and Sell tabs, the current Bitcoin SV price in złoty, amount fields and BLIK and Tpay payment options.",
@@ -125,13 +133,20 @@
     "my-role": "Led frontend development, reviewed and approved UI designs, collaborated with the team on feature implementation, and conducted code reviews.",
     "technologies": [
       "Zustand",
+      "React Query",
       "Audio Streaming",
       "Blockchain",
       "Tailwind CSS",
+      "PWA",
       "NFT",
       "React Player",
+      "AWS",
+      "Amazon S3",
+      "Playwright",
       "NextAuth.js",
-      "API"
+      "REST API",
+      "Web3",
+      "Tokenomics"
     ],
     "image": "/projects/soundoshi.jpg",
     "coverAlt": "Soundoshi streaming app in a dark theme, with featured songs, featured artists, a sidebar menu and a music player bar.",
@@ -156,9 +171,10 @@
       "GraphQL",
       "Framer Motion",
       "Headless CMS",
-      "ACF"
+      "ACF",
+      "SendGrid"
     ],
-    "image": "/projects/calo.png",
+    "image": "/projects/calo.jpg",
     "coverAlt": "Calo weekly menu page with meal category filters and photos of four dishes with their calorie counts.",
     "livePreview": true,
     "demoUrl": null,
@@ -177,13 +193,16 @@
       "Next.js",
       "Mapbox",
       "Strapi",
+      "Headless CMS",
       "Heroku",
+      "GitHub Actions",
       "PostgreSQL",
       "Axios",
       "GraphQL",
-      "Zustand"
+      "Zustand",
+      "SCSS Modules"
     ],
-    "image": "/projects/next-stop-earth.png",
+    "image": "/projects/next-stop-earth.jpg",
     "coverAlt": "Next Stop Earth homepage with a 3D globe covered in location pins and a “Start Exploring” button.",
     "livePreview": true,
     "demoUrl": null,
@@ -201,12 +220,16 @@
     "my-role": "I redesigned the AskSustainable platform, from its navigation to the pages where users browse and compare sustainable financial products. I implemented multilingual support for Germany, Spain, and France. I integrated Airtable with Strapi so the content team could import financial product data directly from the admin panel.",
     "technologies": [
       "Strapi",
+      "Headless CMS",
       "Airtable",
-      "API",
+      "REST API",
+      "GraphQL",
       "NextAuth.js",
       "Finance",
       "Next.js",
-      "SCSS Modules"
+      "SCSS Modules",
+      "Azure",
+      "GitHub Actions"
     ],
     "image": "/projects/ask-sustainable.png",
     "coverAlt": "AskSustainable homepage with the headline “There’s change in your pocket” next to an illustration of a green globe with a tree, a wind turbine and solar panels.",
@@ -226,6 +249,7 @@
     "technologies": [
       "Next.js",
       "Strapi",
+      "Headless CMS",
       "Tailwind CSS",
       "Node.js",
       "GraphQL",
@@ -253,6 +277,9 @@
       "Next.js",
       "React Hook Form",
       "Salesforce",
+      "GraphQL",
+      "REST API",
+      "Headless CMS",
       "Firebase",
       "Resend",
       "Twilio",
@@ -261,7 +288,7 @@
       "PDF Generation",
       "DocuSign"
     ],
-    "image": "/projects/sbg-funding.png",
+    "image": "/projects/sbg-funding.jpg",
     "coverAlt": "SBG Funding application form asking “What type of business do you own?”, with four options: LLC, Partnership, Corporation and Sole Proprietor.",
     "demoUrl": null,
     "sourceUrl": "https://apply.sbgfunding.com",
@@ -281,12 +308,14 @@
       "TypeScript",
       "Tailwind CSS",
       "DatoCMS",
+      "Headless CMS",
       "GraphQL",
       "Turborepo",
+      "GitHub Actions",
       "GSAP",
       "Motion"
     ],
-    "image": "/projects/codeway.png",
+    "image": "/projects/codeway.jpg",
     "coverAlt": "Codeway homepage with the headline “We Build Category Leading Consumer AI Apps at Global Scale” above a glowing red sphere on a dark background.",
     "demoUrl": null,
     "sourceUrl": "https://www.codeway.co/",
@@ -307,10 +336,13 @@
       "Tailwind CSS",
       "Framer Motion",
       "Payload CMS",
+      "Headless CMS",
+      "GraphQL",
       "PostgreSQL",
+      "AWS",
       "Amazon S3"
     ],
-    "image": "/projects/tn-museum.png",
+    "image": "/projects/tn-museum.jpg",
     "coverAlt": "Tenement Museum “Virtual Visit” screen with a red Start button over a photo of a brick building with a fire escape.",
     "livePreview": true,
     "demoUrl": null,
@@ -318,6 +350,43 @@
     "createdAt": {
       "start": "2025-05",
       "end": "2025-06"
+    }
+  },
+  {
+    "id": "project-14",
+    "title": "Betting League",
+    "projectType": "nonprofit",
+    "excerpt": "A points-based prediction league for the FIFA World Cup and UEFA European Championship.",
+    "description": "A web app for predicting match scores and competing on a league leaderboard during the 2022 and 2026 FIFA World Cups and UEFA Euro 2024. Players sign in with Google or email, submit score predictions, and earn points as match results come in.",
+    "my-role": "Designed the application’s interface and Supabase database schema, built the homepage and leaderboard, implemented several sections of the admin panel, and reviewed teammates’ code.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "shadcn/ui",
+      "Server Actions",
+      "REST API",
+      "API-Football",
+      "PWA",
+      "Web Push",
+      "Vercel"
+    ],
+    "features": [
+      "Admin panel for managing the tournament.",
+      "Automatic scoring and scheduled match data synchronization with API-Football.",
+      "An installable progressive web app with push notifications.",
+      "PostgreSQL migrations and triggers."
+    ],
+    "image": "/projects/betting-league.png",
+    "coverAlt": "Betting League dashboard showing tournament winners, the top three league players, and the top scorers.",
+    "demoUrl": null,
+    "sourceUrl": "https://www.ligatyperow.online/",
+    "createdAt": {
+      "start": "2022-11",
+      "end": "2022-12"
     }
   }
 ]

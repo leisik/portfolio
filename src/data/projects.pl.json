@@ -56,9 +56,11 @@
       "Next.js",
       "Vercel",
       "Blockchain",
-      "LiveChat"
+      "LiveChat",
+      "Web3",
+      "Tokenomics"
     ],
-    "image": "/projects/paybsv.png",
+    "image": "/projects/paybsv.jpg",
     "coverAlt": "Strona główna PayBSV na żółtym tle, z polami na link do przedmiotu i adres e-mail oraz przyciskiem „Wyślij”.",
     "demoUrl": null,
     "sourceUrl": "https://paybsv.vercel.app/",
@@ -75,12 +77,16 @@
     "technologies": [
       "Next.js",
       "Axios",
+      "REST API",
       "MongoDB",
       "CSS",
       "JavaScript",
-      "Material UI"
+      "Material UI",
+      "Web3",
+      "Blockchain",
+      "Tokenomics"
     ],
-    "image": "/projects/wiesz-czemu-mowi-sie-tu-szyfrem.png",
+    "image": "/projects/wiesz-czemu-mowi-sie-tu-szyfrem.jpg",
     "coverAlt": "Strona albumu Pondemia ze zdjęciem artysty na tle ściany z graffiti i formularzem odbioru tokena na podstawie adresu e-mail i portfela.",
     "demoUrl": null,
     "sourceUrl": "https://wieszczemumowisietuszyfrem.vercel.app/",
@@ -102,7 +108,9 @@
       "Blockchain",
       "Material UI",
       "Zustand",
-      "NextAuth.js"
+      "NextAuth.js",
+      "Web3",
+      "Tokenomics"
     ],
     "image": "/projects/kupbsv.png",
     "coverAlt": "Panel wymiany kupBSV z zakładkami Kup i Sprzedaj, aktualnym kursem Bitcoin SV w złotych, polami kwot oraz płatnościami BLIK i Tpay.",
@@ -120,13 +128,20 @@
     "my-role": "Kierowałem pracami nad frontendem, oceniałem i zatwierdzałem projekty interfejsu, współpracowałem z zespołem przy wdrażaniu funkcji i przeprowadzałem przeglądy kodu.",
     "technologies": [
       "Zustand",
+      "React Query",
       "Audio Streaming",
       "Blockchain",
       "Tailwind CSS",
+      "PWA",
       "NFT",
       "React Player",
+      "AWS",
+      "Amazon S3",
+      "Playwright",
       "NextAuth.js",
-      "API"
+      "REST API",
+      "Web3",
+      "Tokenomics"
     ],
     "image": "/projects/soundoshi.jpg",
     "coverAlt": "Aplikacja streamingowa Soundoshi w ciemnym motywie, z polecanymi utworami, polecanymi artystami, menu bocznym i paskiem odtwarzacza.",
@@ -151,9 +166,10 @@
       "GraphQL",
       "Framer Motion",
       "Headless CMS",
-      "ACF"
+      "ACF",
+      "SendGrid"
     ],
-    "image": "/projects/calo.png",
+    "image": "/projects/calo.jpg",
     "coverAlt": "Strona z tygodniowym menu Calo z filtrami kategorii posiłków i zdjęciami czterech dań wraz z kalorycznością.",
     "demoUrl": null,
     "sourceUrl": "https://calo.app/en",
@@ -171,13 +187,16 @@
       "Next.js",
       "Mapbox",
       "Strapi",
+      "Headless CMS",
       "Heroku",
+      "GitHub Actions",
       "PostgreSQL",
       "Axios",
       "GraphQL",
-      "Zustand"
+      "Zustand",
+      "SCSS Modules"
     ],
-    "image": "/projects/next-stop-earth.png",
+    "image": "/projects/next-stop-earth.jpg",
     "coverAlt": "Strona główna Next Stop Earth z globem 3D pokrytym pinezkami miejsc i przyciskiem „Start Exploring”.",
     "demoUrl": null,
     "sourceUrl": "https://nextstop.earth/",
@@ -194,12 +213,16 @@
     "my-role": "Przeprojektowałem platformę AskSustainable, od nawigacji po strony, na których użytkownicy przeglądają i porównują zrównoważone produkty finansowe. Wdrożyłem obsługę wielu języków na rynkach niemieckim, hiszpańskim i francuskim. Zintegrowałem Airtable ze Strapi, aby zespół redakcyjny mógł importować dane o produktach finansowych bezpośrednio z panelu administracyjnego.",
     "technologies": [
       "Strapi",
+      "Headless CMS",
       "Airtable",
-      "API",
+      "REST API",
+      "GraphQL",
       "NextAuth.js",
       "Finance",
       "Next.js",
-      "SCSS Modules"
+      "SCSS Modules",
+      "Azure",
+      "GitHub Actions"
     ],
     "image": "/projects/ask-sustainable.png",
     "coverAlt": "Strona główna AskSustainable z nagłówkiem „There’s change in your pocket” obok ilustracji zielonego globu z drzewem, turbiną wiatrową i panelami słonecznymi.",
@@ -219,6 +242,7 @@
     "technologies": [
       "Next.js",
       "Strapi",
+      "Headless CMS",
       "Tailwind CSS",
       "Node.js",
       "GraphQL",
@@ -245,6 +269,9 @@
       "Next.js",
       "React Hook Form",
       "Salesforce",
+      "GraphQL",
+      "REST API",
+      "Headless CMS",
       "Firebase",
       "Resend",
       "Twilio",
@@ -253,7 +280,7 @@
       "PDF Generation",
       "DocuSign"
     ],
-    "image": "/projects/sbg-funding.png",
+    "image": "/projects/sbg-funding.jpg",
     "coverAlt": "Formularz SBG Funding z pytaniem „What type of business do you own?” i czterema opcjami: LLC, Partnership, Corporation i Sole Proprietor.",
     "demoUrl": null,
     "sourceUrl": "https://apply.sbgfunding.com",
@@ -273,12 +300,14 @@
       "TypeScript",
       "Tailwind CSS",
       "DatoCMS",
+      "Headless CMS",
       "GraphQL",
       "Turborepo",
+      "GitHub Actions",
       "GSAP",
       "Motion"
     ],
-    "image": "/projects/codeway.png",
+    "image": "/projects/codeway.jpg",
     "coverAlt": "Strona główna Codeway z nagłówkiem „We Build Category Leading Consumer AI Apps at Global Scale” nad świecącą czerwoną kulą na ciemnym tle.",
     "demoUrl": null,
     "sourceUrl": "https://www.codeway.co/",
@@ -299,16 +328,56 @@
       "Tailwind CSS",
       "Framer Motion",
       "Payload CMS",
+      "Headless CMS",
+      "GraphQL",
       "PostgreSQL",
+      "AWS",
       "Amazon S3"
     ],
-    "image": "/projects/tn-museum.png",
+    "image": "/projects/tn-museum.jpg",
     "coverAlt": "Ekran „Virtual Visit” Tenement Museum z czerwonym przyciskiem Start na tle zdjęcia ceglanej kamienicy ze schodami przeciwpożarowymi.",
     "demoUrl": null,
     "sourceUrl": "https://www.tenementonline.org/",
     "createdAt": {
       "start": "2025-05",
       "end": "2025-06"
+    }
+  },
+  {
+    "id": "project-14",
+    "title": "Betting League",
+    "projectType": "nonprofit",
+    "excerpt": "Liga typowania wyników piłkarskich mistrzostw świata i Europy.",
+    "description": "Aplikacja webowa do typowania wyników meczów i rywalizacji w rankingu ligowym podczas piłkarskich mistrzostw świata w 2022 i 2026 roku oraz UEFA Euro 2024. Uczestnicy logują się przez Google lub za pomocą adresu e-mail, typują wyniki spotkań i zdobywają punkty po zakończeniu meczów.",
+    "my-role": "Zaprojektowałem interfejs aplikacji i schemat bazy danych w Supabase. Zaimplementowałem stronę główną, ranking ligowy i kilka sekcji panelu administracyjnego oraz przeprowadzałem przeglądy kodu zespołu.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "shadcn/ui",
+      "Server Actions",
+      "REST API",
+      "API-Football",
+      "PWA",
+      "Web Push",
+      "Vercel"
+    ],
+    "features": [
+      "Panel administracyjny do zarządzania turniejem.",
+      "Automatyczne rozliczanie typów i cykliczna synchronizacja danych meczowych z API-Football.",
+      "Aplikacja PWA z możliwością instalacji i powiadomieniami push.",
+      "Migracje i triggery PostgreSQL."
+    ],
+    "image": "/projects/betting-league.png",
+    "coverAlt": "Panel główny Betting League ze zwycięzcami turnieju, pierwszą trójką ligi i klasyfikacją strzelców.",
+    "demoUrl": null,
+    "sourceUrl": "https://www.ligatyperow.online/",
+    "createdAt": {
+      "start": "2022-11",
+      "end": "2022-12"
     }
   }
 ]

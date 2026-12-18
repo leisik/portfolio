@@ -47,11 +47,13 @@ export function restorePosition(url: string) {
   } else {
     window.scrollTo({ top: restoreScroll ? scrollPositions.get(url) ?? 0 : 0, behavior: 'instant' })
   }
-  restoreScroll = false
+  // The flag stays set until the next navigation. React StrictMode runs the effect that calls this twice in
+  // development, and the second run must restore the same position instead of jumping to the top.
 }
 
 export function navigateTo(href: string) {
   if (snapshot() === href) {
+    restoreScroll = false
     restorePosition(href)
     return
   }

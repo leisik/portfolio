@@ -26,9 +26,6 @@
   "portraitAlt": "Portrait of {name}",
   "viewWork": "View My Work",
   "contactMe": "Contact Me",
-  "skillsLabel": "My Skills",
-  "pauseSkills": "Pause animation",
-  "playSkills": "Play animation",
   "featuredLabel": "Featured Work",
   "selectedProjects": "Project Highlights",
   "showMoreProjects": "Show more projects",
@@ -39,6 +36,12 @@
   "contactOutro": "I’d love to hear from you.",
   "viewProject": "View {title} project",
   "projectNavigation": "Project navigation",
+  "projectType": "Project type",
+  "projectTypes": {
+    "commercial": "Commercial",
+    "nonprofit": "Non-profit"
+  },
+  "projectDates": "Project dates",
   "previousProject": "Previous project",
   "nextProject": "Next project",
   "previewAlt": "{title} preview",
@@ -107,7 +110,6 @@
     "teamLeadership": "Team leadership",
     "projectDelivery": "End-to-end project delivery"
   },
-  "technologyHeading": "Technologies",
   "contactForm": {
     "name": "Your name",
     "email": "Your email",
@@ -116,30 +118,27 @@
     "sending": "Sending your message…",
     "sent": "Your message was sent.",
     "error": "Couldn’t send your message. Try again or email me directly.",
-    "location": "Remote · Poznań, Poland",
+    "location": "Poznań, Poland",
     "errors": {
       "name": "Enter your name.",
       "email": "Enter an email address like name@example.com.",
       "message": "Enter a message."
     }
   },
-  "technologyShowcase": {
-    "featured": "Featured technologies",
-    "showStack": "Show full stack",
-    "hideStack": "Hide full stack",
-    "count": "{count} technologies",
-    "uses": {
-      "React": "User interfaces",
-      "Next.js": "Full-stack web apps",
-      "TypeScript": "Type-safe JavaScript",
-      "Tailwind CSS": "Utility-first styling",
-      "Node.js": "Server-side JavaScript",
-      "GraphQL": "Data APIs",
-      "PostgreSQL": "Relational data",
-      "Payload CMS": "Headless content",
-      "Vercel": "Web deployments",
-      "Playwright": "End-to-end testing"
+  "skillsSection": {
+    "heading": "Skills & technologies",
+    "hint": "Pick a technology to see the projects that use it",
+    "more": "+{count} more",
+    "showLess": "Show less",
+    "usedIn": "Used in",
+    "projectCount": "{count} projects",
+    "areas": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "data": "Data",
+      "cloud": "Cloud & quality",
+      "integrations": "Integrations",
+      "work": "How I work"
     }
-  },
-  "technologyFolderCount": "{count} tools"
+  }
 }

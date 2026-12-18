@@ -8,10 +8,14 @@ export function projectPath(slug: string) {
   return `${projectsPath}${encodeURIComponent(slug)}/`
 }
 
+export type ProjectType = 'commercial' | 'nonprofit'
+
 export interface Project {
   id: string
   slug: string
   title: string
+  projectType?: ProjectType
+  createdAt: { start: string; end: string }
   description: string
   excerpt?: string
   technologies: string[]
@@ -33,17 +37,18 @@ export interface Project {
 const imageDimensions: Partial<Record<string, readonly [width: number, height: number]>> = {
   '/projects/landing-banach.png': [1920, 930],
   '/projects/landing-soundoshi.png': [1920, 932],
-  '/projects/paybsv.png': [1920, 938],
-  '/projects/wiesz-czemu-mowi-sie-tu-szyfrem.png': [1920, 938],
+  '/projects/paybsv.jpg': [1920, 938],
+  '/projects/wiesz-czemu-mowi-sie-tu-szyfrem.jpg': [1920, 938],
   '/projects/kupbsv.png': [1920, 937],
   '/projects/soundoshi.jpg': [1920, 1080],
-  '/projects/calo.png': [1920, 937],
-  '/projects/next-stop-earth.png': [1920, 938],
+  '/projects/calo.jpg': [1920, 937],
+  '/projects/next-stop-earth.jpg': [1920, 938],
   '/projects/ask-sustainable.png': [1903, 926],
   '/projects/adchitects.png': [1920, 935],
-  '/projects/sbg-funding.png': [1920, 936],
-  '/projects/codeway.png': [1920, 937],
-  '/projects/tn-museum.png': [1920, 937],
+  '/projects/sbg-funding.jpg': [1920, 936],
+  '/projects/codeway.jpg': [1920, 937],
+  '/projects/tn-museum.jpg': [1920, 937],
+  '/projects/betting-league.png': [1920, 934],
 }
 
 const polishArchive = new Map(archivePl.map((project) => [project.id, project]))
@@ -56,10 +61,13 @@ export function projectsFor(language: Language): Project[] {
   return newestFirst.map((original) => {
     const item = language === 'pl' ? polishArchive.get(original.id) ?? original : original
     const [imageWidth, imageHeight] = imageDimensions[item.image] ?? []
+    const { projectType } = original
     return {
       id: original.id,
       slug: original.image.split('/').pop()!.replace(/\.[^.]+$/, ''),
       title: item.title,
+      projectType: projectType === 'commercial' || projectType === 'nonprofit' ? projectType : undefined,
+      createdAt: original.createdAt,
       description: item.description,
       excerpt: item.excerpt,
       technologies: item.technologies,
@@ -69,6 +77,7 @@ export function projectsFor(language: Language): Project[] {
       imageHeight,
       livePreview: original.livePreview,
       role: item['my-role'],
+      features: item.features,
       demo: item.demoUrl,
       repository: item.sourceUrl?.startsWith('https://github.com/') ? item.sourceUrl : undefined,
       website: item.sourceUrl?.startsWith('https://github.com/') ? undefined : item.sourceUrl,

@@ -26,9 +26,6 @@
   "portraitAlt": "Na zdjęciu {name}",
   "viewWork": "Zobacz projekty",
   "contactMe": "Skontaktuj się",
-  "skillsLabel": "Moje umiejętności",
-  "pauseSkills": "Zatrzymaj animację",
-  "playSkills": "Wznów animację",
   "featuredLabel": "Wybrane realizacje",
   "selectedProjects": "Najciekawsze realizacje",
   "showMoreProjects": "Pokaż więcej projektów",
@@ -39,6 +36,12 @@
   "contactOutro": "Chętnie Cię poznam.",
   "viewProject": "Zobacz projekt {title}",
   "projectNavigation": "Nawigacja między projektami",
+  "projectType": "Typ projektu",
+  "projectTypes": {
+    "commercial": "Komercyjny",
+    "nonprofit": "Non-profit"
+  },
+  "projectDates": "Okres realizacji",
   "previousProject": "Poprzedni projekt",
   "nextProject": "Następny projekt",
   "previewAlt": "Podgląd projektu {title}",
@@ -107,7 +110,6 @@
     "teamLeadership": "Prowadzenie zespołu",
     "projectDelivery": "Realizacja projektów od koncepcji do wdrożenia"
   },
-  "technologyHeading": "Technologie",
   "contactForm": {
     "name": "Twoje imię",
     "email": "Twój e-mail",
@@ -116,30 +118,27 @@
     "sending": "Wysyłanie wiadomości…",
     "sent": "Twoja wiadomość została wysłana.",
     "error": "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz do mnie bezpośrednio.",
-    "location": "Zdalnie · Poznań, Polska",
+    "location": "Poznań, Polska",
     "errors": {
       "name": "Wpisz swoje imię.",
       "email": "Wpisz adres e-mail, np. imie@example.com.",
       "message": "Wpisz treść wiadomości."
     }
   },
-  "technologyShowcase": {
-    "featured": "Wybrane technologie",
-    "showStack": "Pokaż wszystkie technologie",
-    "hideStack": "Ukryj pełną listę",
-    "count": "Łącznie: {count}",
-    "uses": {
-      "React": "Interfejsy użytkownika",
-      "Next.js": "Aplikacje full-stack",
-      "TypeScript": "JavaScript z typami",
-      "Tailwind CSS": "Stylowanie klasami użytkowymi",
-      "Node.js": "JavaScript po stronie serwera",
-      "GraphQL": "API do pobierania danych",
-      "PostgreSQL": "Relacyjne bazy danych",
-      "Payload CMS": "Zarządzanie treścią",
-      "Vercel": "Wdrażanie aplikacji",
-      "Playwright": "Testy end-to-end"
+  "skillsSection": {
+    "heading": "Umiejętności i technologie",
+    "hint": "Wybierz technologię, aby zobaczyć projekty, w których jej użyto",
+    "more": "+{count} więcej",
+    "showLess": "Pokaż mniej",
+    "usedIn": "Użyte w",
+    "projectCount": "projektów: {count}",
+    "areas": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "data": "Dane",
+      "cloud": "Chmura i jakość",
+      "integrations": "Integracje",
+      "work": "Jak pracuję"
     }
-  },
-  "technologyFolderCount": "Liczba narzędzi: {count}"
+  }
 }
