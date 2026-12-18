@@ -190,7 +190,7 @@ function SkillsArea({ definition, projects }: { definition: (typeof definitions)
     {selected && <div className="skills-used" role="region" aria-label={`${copy.skillsSection.usedIn}: ${label(selected)}`}>
       <p className="eyebrow">{copy.skillsSection.usedIn} · {label(selected)}</p>
       <ul>{usedIn.map((project) => <li key={project.slug}>
-        <Link href={projectPath(project.slug)}><img src={project.image} alt="" loading="lazy" /><span>{project.title}</span></Link>
+        <Link href={projectPath(project.slug)}><img src={project.image} alt="" loading="lazy" /><span title={project.title}>{project.title}</span></Link>
       </li>)}</ul>
     </div>}
   </li>
