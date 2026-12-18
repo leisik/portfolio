@@ -16,6 +16,7 @@ export interface Project {
   excerpt?: string
   technologies: string[]
   image: string
+  coverAlt?: string
   imageWidth?: number
   imageHeight?: number
   livePreview?: boolean
@@ -63,6 +64,7 @@ export function projectsFor(language: Language): Project[] {
       excerpt: item.excerpt,
       technologies: item.technologies,
       image: item.image,
+      coverAlt: item.coverAlt,
       imageWidth,
       imageHeight,
       livePreview: original.livePreview,

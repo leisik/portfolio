@@ -27,6 +27,8 @@
   "viewWork": "View My Work",
   "contactMe": "Contact Me",
   "skillsLabel": "My Skills",
+  "pauseSkills": "Pause animation",
+  "playSkills": "Play animation",
   "featuredLabel": "Featured Work",
   "selectedProjects": "Project Highlights",
   "showMoreProjects": "Show more projects",
@@ -50,7 +52,7 @@
   "openSite": "Open site",
   "viewScreenshot": "View screenshot",
   "repository": "GitHub repository",
-  "backProjects": "Back to projects",
+  "back": "Back",
   "problemSolution": "Problem and solution",
   "myRole": "My role",
   "stack": "Technology stack",
@@ -65,7 +67,7 @@
     "covered": "Revealed",
     "progressLabel": "Pixels revealed",
     "restored": "All pixels revealed.",
-    "redirecting": "Taking you back to the homepage…"
+    "restoredNote": "You can head back to the homepage whenever you like."
   },
   "technologyGroups": {
     "frontend": "Frontend",
@@ -115,7 +117,11 @@
     "sent": "Your message was sent.",
     "error": "Couldn’t send your message. Try again or email me directly.",
     "location": "Remote · Poznań, Poland",
-    "emptyMessage": "Please enter a message."
+    "errors": {
+      "name": "Enter your name.",
+      "email": "Enter an email address like name@example.com.",
+      "message": "Enter a message."
+    }
   },
   "technologyShowcase": {
     "featured": "Featured technologies",

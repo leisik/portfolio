@@ -1,13 +1,12 @@
 import { useSyncExternalStore } from 'react'
+import { returnToProjectCard } from './project-transition'
 
 const navigationEvent = 'portfolio:navigate'
 const scrollPositions = new Map<string, number>()
 
 function subscribe(callback: () => void) {
-  window.addEventListener('popstate', callback)
   window.addEventListener(navigationEvent, callback)
   return () => {
-    window.removeEventListener('popstate', callback)
     window.removeEventListener(navigationEvent, callback)
   }
 }
@@ -19,14 +18,25 @@ function snapshot() {
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 let current = snapshot()
 let restoreScroll = false
-window.addEventListener('popstate', () => {
+// The URL React renders. It can trail the address bar until a view transition has captured the old page.
+let displayed = current
+
+function commit() {
+  displayed = snapshot()
+  window.dispatchEvent(new Event(navigationEvent))
+}
+
+window.addEventListener('popstate', (event) => {
+  const previous = current
   scrollPositions.set(current, window.scrollY)
   current = snapshot()
   restoreScroll = true
+  // The browser already animated this one, for example an iOS swipe back.
+  if (event.hasUAVisualTransition || !returnToProjectCard(previous, current, commit, false)) commit()
 })
 
 export function useLocation() {
-  return useSyncExternalStore(subscribe, snapshot)
+  return useSyncExternalStore(subscribe, () => displayed)
 }
 
 export function restorePosition(url: string) {
@@ -45,11 +55,12 @@ export function navigateTo(href: string) {
     restorePosition(href)
     return
   }
+  const previous = current
   scrollPositions.set(current, window.scrollY)
   history.pushState({ fromPortfolio: true }, '', href)
   current = snapshot()
   restoreScroll = false
-  window.dispatchEvent(new Event(navigationEvent))
+  if (!returnToProjectCard(previous, current, commit, true)) commit()
 }
 
 export function goBack() {

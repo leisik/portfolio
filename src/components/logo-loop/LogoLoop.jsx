@@ -746,6 +746,11 @@ const createEngine = (root, track, config, setLayout) => {
 
   const onUp = e => endDrag(e, false);
   const onCancel = e => endDrag(e, true);
+  // Touch pointers are implicitly captured by the pressed item, which loses
+  // that capture (and bubbles this event) once the root takes over the drag.
+  const onLostCapture = e => {
+    if (e.target === root) endDrag(e, true);
+  };
 
   const onClick = e => {
     if (performance.now() < st.suppressUntil) {
@@ -829,7 +834,7 @@ const createEngine = (root, track, config, setLayout) => {
   root.addEventListener('pointermove', onMove);
   root.addEventListener('pointerup', onUp);
   root.addEventListener('pointercancel', onCancel);
-  root.addEventListener('lostpointercapture', onCancel);
+  root.addEventListener('lostpointercapture', onLostCapture);
   root.addEventListener('click', onClick, true);
   root.addEventListener('dragstart', onDragStart);
   root.addEventListener('keydown', onKeyDown);
@@ -897,7 +902,7 @@ const createEngine = (root, track, config, setLayout) => {
     root.removeEventListener('pointermove', onMove);
     root.removeEventListener('pointerup', onUp);
     root.removeEventListener('pointercancel', onCancel);
-    root.removeEventListener('lostpointercapture', onCancel);
+    root.removeEventListener('lostpointercapture', onLostCapture);
     root.removeEventListener('click', onClick, true);
     root.removeEventListener('dragstart', onDragStart);
     root.removeEventListener('keydown', onKeyDown);

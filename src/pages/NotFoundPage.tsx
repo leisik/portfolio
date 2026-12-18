@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type RefObject }
 import { useCopy } from '../components/language-context'
 import { Link } from '../components/navigation'
 import { Icon } from '../components/portfolio-ui'
-import { navigateTo } from '../components/route-state'
 import './NotFoundPage.css'
 
 const desktop = '(min-width: 1024px)'
@@ -71,7 +70,6 @@ function MemoryField({ columns, rows, interactive, hero }: GridSize & { hero: Re
     if (!complete) return
 
     const started = performance.now()
-    const redirect = window.setTimeout(() => navigateTo('/'), 2200)
     const cells = Array.from(grid.current?.children ?? []) as HTMLElement[]
     let frame = 0
 
@@ -91,7 +89,6 @@ function MemoryField({ columns, rows, interactive, hero }: GridSize & { hero: Re
     if (!matchMedia(reducedMotion).matches) frame = requestAnimationFrame(sweep)
     return () => {
       cancelAnimationFrame(frame)
-      window.clearTimeout(redirect)
     }
   }, [columns, rows, complete])
 
@@ -113,7 +110,7 @@ function MemoryField({ columns, rows, interactive, hero }: GridSize & { hero: Re
       <div role="status">
         {complete && <p className="not-found-restored">
           <strong>{copy.restored}</strong>{' '}
-          <span>{copy.redirecting}</span>
+          <span>{copy.restoredNote}</span>
         </p>}
       </div>
       {!complete && <div>

@@ -40,7 +40,9 @@ function Navbar({ pathname, url, language, onLanguageChange }: {
       return element ? [{ id, element }] : []
     })
     const update = () => {
-      const threshold = Math.max(header.current?.offsetHeight ?? 0, window.innerHeight * .42)
+      // Starts at the header and grows with scroll, so a short hero doesn't activate Work at the top of the page.
+      const headerHeight = header.current?.offsetHeight ?? 0
+      const threshold = Math.max(headerHeight, Math.min(headerHeight + window.scrollY, window.innerHeight * .42))
       const current = targets.findLast(({ element }) => element.getBoundingClientRect().top <= threshold)
       const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
       setActive(atBottom ? 'contact' : current?.id ?? sections[0])
@@ -77,6 +79,15 @@ function Navbar({ pathname, url, language, onLanguageChange }: {
     return () => observer.disconnect()
   }, [activeSection, language])
 
+  useEffect(() => {
+    if (!menuOpen) return
+    function closeWhenFocusLeaves(event: FocusEvent) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setMenuUrl('')
+    }
+    document.addEventListener('focusin', closeWhenFocusLeaves)
+    return () => document.removeEventListener('focusin', closeWhenFocusLeaves)
+  }, [menuOpen])
+
   function dismissMenu() {
     setMenuUrl('')
     menuToggle.current?.focus({ preventScroll: true })
@@ -109,9 +120,9 @@ function Navbar({ pathname, url, language, onLanguageChange }: {
           </nav>
           <div className="header-actions">
             <div className="language-switch" role="group" aria-label={copy.language}>
-              <button type="button" lang="pl" aria-label="Polski" aria-pressed={language === 'pl'} onClick={() => onLanguageChange('pl')}>PL</button>
+              <button type="button" lang="pl" aria-label="PL, Polski" aria-pressed={language === 'pl'} onClick={() => onLanguageChange('pl')}>PL</button>
               <span aria-hidden="true">/</span>
-              <button type="button" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => onLanguageChange('en')}>EN</button>
+              <button type="button" lang="en" aria-label="EN, English" aria-pressed={language === 'en'} onClick={() => onLanguageChange('en')}>EN</button>
             </div>
             <ThemeToggle />
             {githubLink}
@@ -157,10 +168,12 @@ function RoutePosition({ url, pathname, onBackToTopChange }: {
 
 function initialLanguage(): Language {
   try {
-    return localStorage.getItem('portfolio-language') === 'pl' ? 'pl' : 'en'
+    const saved = localStorage.getItem('portfolio-language')
+    if (saved === 'pl' || saved === 'en') return saved
   } catch {
-    return 'en'
+    // Storage is unavailable, so fall back to the browser language.
   }
+  return navigator.language?.toLowerCase().startsWith('pl') ? 'pl' : 'en'
 }
 
 export default function App() {
@@ -174,6 +187,15 @@ export default function App() {
   const projectIndex = projects.findIndex((item) => pathname === projectPath(item.slug))
   const project = projects[projectIndex]
   const notFound = !project && pathname !== '/' && pathname !== projectsPath
+
+  // Navigation remounts <main>, so move focus into the new page. Hash links keep their own target.
+  const previousPath = useRef(pathname)
+  useEffect(() => {
+    if (previousPath.current === pathname) return
+    previousPath.current = pathname
+    if (url.includes('#')) return
+    document.getElementById('main-content')?.focus({ preventScroll: true })
+  }, [pathname, url])
 
   useLayoutEffect(() => {
     updatePageMetadata(language, pathname, project)
@@ -219,7 +241,6 @@ export default function App() {
       </Suspense>
     </main>
     <footer>
-      {!notFound && <div className="footer-edge" aria-hidden="true" />}
       <div className="frame site-footer">
         <p>© {copyrightYear} {profile.name}</p>
         <div className="footer-socials">

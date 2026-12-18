@@ -1,7 +1,18 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { profile } from '../data/profile'
 import { useCopy } from './language-context'
-import { Icon } from './portfolio-ui'
+import { Icon, type IconName } from './portfolio-ui'
+
+type Field = 'name' | 'email' | 'message'
+
+const fields = [
+  { key: 'name', icon: 'user', type: 'text', autoComplete: 'name', maxLength: 100 },
+  { key: 'email', icon: 'mail', type: 'email', autoComplete: 'email', maxLength: 254 },
+  { key: 'message', icon: 'message', type: undefined, autoComplete: undefined, maxLength: 1800 },
+] as const satisfies readonly { key: Field; icon: IconName; type?: string; autoComplete?: string; maxLength: number }[]
+
+// Matches the check in netlify/functions/contact.mjs.
+const emailPattern = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/
 
 export function ContactSection() {
   const copy = useCopy()
@@ -10,19 +21,27 @@ export function ContactSection() {
 
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
+  const [invalid, setInvalid] = useState<Partial<Record<Field, boolean>>>({})
+  const success = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (status === 'sent') success.current?.focus()
+  }, [status])
+
   async function sendEmail(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (status === 'sending') return
     const form = event.currentTarget
-    const fields = new FormData(form)
-    const name = String(fields.get('name')).trim()
-    const email = String(fields.get('email')).trim()
-    const message = String(fields.get('message')).trim()
-    const messageField = form.elements.namedItem('message')
+    const data = new FormData(form)
+    const name = String(data.get('name')).trim()
+    const email = String(data.get('email')).trim()
+    const message = String(data.get('message')).trim()
 
-    if (!message && messageField instanceof HTMLTextAreaElement) {
-      messageField.setCustomValidity(labels.emptyMessage)
-      messageField.reportValidity()
+    const errors = { name: !name, email: !emailPattern.test(email), message: !message }
+    setInvalid(errors)
+    const firstInvalid = fields.find(({ key }) => errors[key])
+    if (firstInvalid) {
+      form.querySelector<HTMLElement>(`[name="${firstInvalid.key}"]`)?.focus()
       return
     }
 
@@ -52,24 +71,30 @@ export function ContactSection() {
 
     <div className="contact-layout">
       <div>
-        {status !== 'sent' && <form className="contact-form" onSubmit={sendEmail} aria-describedby="contact-form-status" data-home-stagger>
-            <label className="contact-field">
-              <Icon name="user" size={19} />
-              <span className="visually-hidden">{labels.name}</span>
-              <input name="name" autoComplete="name" placeholder={labels.name} pattern=".*\S.*" maxLength={100} readOnly={status === 'sending'} required />
-            </label>
-            <label className="contact-field">
-              <Icon name="mail" size={19} />
-              <span className="visually-hidden">{labels.email}</span>
-              <input name="email" type="email" autoComplete="email" placeholder={labels.email} maxLength={254} readOnly={status === 'sending'} required />
-            </label>
-            <label className="contact-field contact-field-message">
-              <Icon name="message" size={19} />
-              <span className="visually-hidden">{labels.message}</span>
-              <textarea name="message" placeholder={labels.message} rows={4} maxLength={1800} readOnly={status === 'sending'} required
-                onInput={(event) => event.currentTarget.setCustomValidity('')} />
-            </label>
-            <button className="button button-dark contact-submit" type="submit" disabled={status === 'sending'}>
+        {status !== 'sent' && <form className="contact-form" onSubmit={sendEmail} noValidate aria-describedby="contact-form-status" data-home-stagger>
+            {fields.map(({ key, icon, type, autoComplete, maxLength }) => {
+              const props = {
+                id: `contact-${key}`,
+                name: key,
+                // A blank placeholder lets CSS detect an empty field with :placeholder-shown.
+                placeholder: ' ',
+                maxLength,
+                readOnly: status === 'sending',
+                required: true,
+                'aria-invalid': invalid[key] || undefined,
+                'aria-describedby': invalid[key] ? `contact-${key}-error` : undefined,
+                onInput: () => setInvalid((current) => current[key] ? { ...current, [key]: false } : current),
+              }
+              return <div className="contact-field" key={key}>
+                <label htmlFor={props.id}>{labels[key]} <span aria-hidden="true">*</span></label>
+                <div className="contact-control">
+                  <Icon name={icon} size={19} />
+                  {key === 'message' ? <textarea {...props} rows={4} /> : <input {...props} type={type} autoComplete={autoComplete} />}
+                </div>
+                {invalid[key] && <p className="contact-field-error" id={`contact-${key}-error`}>{labels.errors[key]}</p>}
+              </div>
+            })}
+            <button className="button button-dark contact-submit" type="submit" aria-disabled={status === 'sending'}>
               <Icon name="send" size={16} />
               {status === 'sending' ? labels.sending : labels.send}
             </button>
@@ -77,7 +102,7 @@ export function ContactSection() {
         <div id="contact-form-status" role="status">
           {status === 'sending' && <span className="visually-hidden">{labels.sending}</span>}
           {status === 'error' && <p className="contact-form-error">{labels.error}</p>}
-          {status === 'sent' && <div className="contact-success">
+          {status === 'sent' && <div className="contact-success" ref={success} tabIndex={-1}>
             <span className="contact-success-icon"><Icon name="mailCheck" size={30} /></span>
             <p>{labels.sent}</p>
           </div>}

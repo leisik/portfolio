@@ -18,7 +18,7 @@
   "seoTitle": "Programista full-stack",
   "seoDescription": "Portfolio programisty full-stack. {name} tworzy aplikacje webowe, dostępne interfejsy i API. Zobacz projekty, umiejętności i dane kontaktowe.",
   "archiveSeoDescription": "Zobacz wszystkie projekty, przy których pracował {name}. Opisy interaktywnych stron i aplikacji webowych pokazują jego rolę i wykorzystane technologie.",
-  "role": "Programista full-stack",
+  "role": "Full-Stack Developer",
   "heroLeadLines": ["Tworzę", "oprogramowanie,"],
   "heroLastLine": "z którego",
   "heroAccent": "chce się korzystać.",
@@ -27,6 +27,8 @@
   "viewWork": "Zobacz projekty",
   "contactMe": "Skontaktuj się",
   "skillsLabel": "Moje umiejętności",
+  "pauseSkills": "Zatrzymaj animację",
+  "playSkills": "Wznów animację",
   "featuredLabel": "Wybrane realizacje",
   "selectedProjects": "Najciekawsze realizacje",
   "showMoreProjects": "Pokaż więcej projektów",
@@ -50,7 +52,7 @@
   "openSite": "Otwórz stronę",
   "viewScreenshot": "Zobacz zrzut ekranu",
   "repository": "Repozytorium na GitHubie",
-  "backProjects": "Wróć do projektów",
+  "back": "Wróć",
   "problemSolution": "Problem i rozwiązanie",
   "myRole": "Moja rola",
   "stack": "Technologie",
@@ -65,7 +67,7 @@
     "covered": "Odkryto",
     "progressLabel": "Odkryte piksele",
     "restored": "Odkryto wszystkie piksele.",
-    "redirecting": "Powrót na stronę główną…"
+    "restoredNote": "Możesz wrócić na stronę główną, kiedy chcesz."
   },
   "technologyGroups": {
     "frontend": "Frontend",
@@ -115,7 +117,11 @@
     "sent": "Twoja wiadomość została wysłana.",
     "error": "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz do mnie bezpośrednio.",
     "location": "Zdalnie · Poznań, Polska",
-    "emptyMessage": "Wpisz treść wiadomości."
+    "errors": {
+      "name": "Wpisz swoje imię.",
+      "email": "Wpisz adres e-mail, np. imie@example.com.",
+      "message": "Wpisz treść wiadomości."
+    }
   },
   "technologyShowcase": {
     "featured": "Wybrane technologie",

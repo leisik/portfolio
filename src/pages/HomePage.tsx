@@ -12,6 +12,9 @@ import { useHomeReveals } from './useHomeReveals'
 import portrait from '../assets/hero-portrait.jpg'
 
 const projectMobileLayout = '(max-width: 620px)'
+const desktopHiddenCount = 4
+// Kept outside the component so going back from a project finds the list as it was left.
+let desktopShowAllProjects = false
 
 function subscribeToProjectLayout(onChange: () => void) {
   const query = matchMedia(projectMobileLayout)
@@ -32,7 +35,7 @@ export default function HomePage({ projects }: { projects: Project[] }) {
     <section className="hero" id="about" aria-labelledby="hero-title" data-back-to-top-after>
       <div className="frame hero-inner grid">
         <div className="hero-copy">
-          <p className="eyebrow" data-home-reveal="hero"><TitleText hover reveal={false}>{copy.role.toUpperCase()}</TitleText></p>
+          <p className="eyebrow" data-home-reveal="hero">{copy.role}</p>
           <h1 id="hero-title" data-home-reveal="hero">
             {copy.heroLeadLines.map((line) => <Fragment key={line}>
               <TitleText hover reveal={false}>{line}</TitleText><br />{' '}
@@ -66,6 +69,40 @@ function HomeProjects({ projects }: { projects: Project[] }) {
   const [olderProjectsExpanded, setOlderProjectsExpanded] = useState(false)
   const olderProjectsPanel = useRef<HTMLDivElement>(null)
   const focusFirstProject = useRef(false)
+  const [showAll, setShowAll] = useState(desktopShowAllProjects)
+  const grid = useRef<HTMLDivElement>(null)
+  const focusRevealedProject = useRef(false)
+  const animateRevealedProjects = useRef(false)
+  const hiddenProjects = projects.slice(-desktopHiddenCount)
+
+  useLayoutEffect(() => {
+    desktopShowAllProjects = showAll
+    if (showAll && focusRevealedProject.current) {
+      const links = grid.current?.querySelectorAll<HTMLAnchorElement>('a.card-image')
+      links?.[links.length - desktopHiddenCount]?.focus({ preventScroll: true })
+    }
+    focusRevealedProject.current = false
+    if (showAll && animateRevealedProjects.current && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const cards = Array.from(grid.current?.querySelectorAll<HTMLElement>('.older-projects-inner > .project-card') ?? [])
+      cards.slice(-desktopHiddenCount).forEach((card, index) => {
+        card.dataset.homeRevealed = ''
+        card.removeAttribute('data-home-pending')
+        card.animate(
+          [{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 420, delay: index * 60, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' },
+        )
+      })
+    }
+    animateRevealedProjects.current = false
+  }, [showAll])
+
+  function toggleAllProjects(event: MouseEvent<HTMLButtonElement>) {
+    const button = event.currentTarget
+    focusRevealedProject.current = !showAll && event.detail === 0
+    animateRevealedProjects.current = !showAll
+    setShowAll(!showAll)
+    if (showAll) requestAnimationFrame(() => button.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  }
 
   useLayoutEffect(() => {
     if (olderProjectsExpanded && focusFirstProject.current) {
@@ -90,7 +127,7 @@ function HomeProjects({ projects }: { projects: Project[] }) {
     const throughCalo = projects.findIndex((project) => project.slug === 'calo') + 1
     const initialCount = throughCalo || projects.length
     return {
-      recentCards: projects.slice(0, initialCount).map((project) => <ProjectCard key={project.slug} project={project} compactTags />),
+      recentCards: projects.slice(0, initialCount).map((project, index) => <ProjectCard key={project.slug} project={project} compactTags featured={index === 0} />),
       olderCards: projects.slice(initialCount).map((project, index) => <ProjectCard
         key={project.slug}
         project={project}
@@ -103,7 +140,7 @@ function HomeProjects({ projects }: { projects: Project[] }) {
   return <section className="frame work section-rule" id="work">
     <p className="eyebrow" data-home-reveal="work-heading">{copy.featuredLabel}</p>
     <h2 data-home-reveal="work-heading">{copy.selectedProjects}</h2>
-    <div className="project-grid grid" data-home-stagger="rows">
+    <div ref={grid} className="project-grid grid" id="home-projects" data-show-all={showAll || undefined} data-home-stagger="rows">
       {recentCards}
       {olderCards.length > 0 && <div className="project-disclosure" data-expanded={olderProjectsExpanded || undefined} data-home-stagger-contents>
         <div ref={olderProjectsPanel} className="older-projects" id="older-projects" data-mobile-disclosure={mobile || undefined} inert={mobile && !olderProjectsExpanded}>
@@ -121,5 +158,19 @@ function HomeProjects({ projects }: { projects: Project[] }) {
         </button>
       </div>}
     </div>
+    {projects.length > desktopHiddenCount && <button
+      className="projects-more"
+      type="button"
+      aria-expanded={showAll}
+      aria-controls="home-projects"
+      onClick={toggleAllProjects}
+    >
+      {!showAll && <span className="projects-more-thumbs" aria-hidden="true">
+        {hiddenProjects.map((project) => <img key={project.slug} src={project.image} alt="" loading="lazy" />)}
+      </span>}
+      <span>{showAll ? copy.showFewerProjects : copy.showMoreProjects}</span>
+      {!showAll && <span className="projects-more-count">+{hiddenProjects.length}</span>}
+      <Icon name="next" size={15} />
+    </button>}
   </section>
 }

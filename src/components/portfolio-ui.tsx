@@ -1,8 +1,10 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { projectPath, type Project } from '../data/projects'
 import { format } from '../data/language'
 import { useCopy } from './language-context'
 import { Link } from './navigation'
+import { openProject } from './project-transition'
+import { navigateTo } from './route-state'
 
 const iconPaths = {
 
@@ -104,7 +106,10 @@ function TechnologyRow({ technologies }: { technologies: string[] }) {
   return <div className="technology-row" ref={row}>
     <ul className="tags flex gap-1">
       {technologies.slice(0, visibleCount).map((tech) => <li key={tech}>{tech}</li>)}
-      {hidden.length > 0 && <li aria-label={format(copy.moreTechnologies, { count: String(hidden.length) })} title={hidden.join(', ')}>+{hidden.length}</li>}
+      {hidden.length > 0 && <li title={hidden.join(', ')}>
+        <span aria-hidden="true">+{hidden.length}</span>
+        <span className="visually-hidden">{format(copy.moreTechnologies, { count: String(hidden.length) })}: {hidden.join(', ')}</span>
+      </li>}
     </ul>
     <ul className="tags technology-row-measurement flex gap-1" ref={measurement} aria-hidden="true">
       {technologies.map((tech) => <li key={tech}>{tech}</li>)}
@@ -113,11 +118,20 @@ function TechnologyRow({ technologies }: { technologies: string[] }) {
   </div>
 }
 
-export function ProjectCard({ project, compactTags = false, style }: { project: Project; compactTags?: boolean; style?: CSSProperties }) {
+// The image is the real link. Clicks elsewhere on the card are forwarded to it, so they get the same transition.
+function openFromCard(event: MouseEvent<HTMLElement>) {
+  if (event.defaultPrevented || !(event.target instanceof Element) || event.target.closest('a, button') || getSelection()?.toString()) return
+  const link = event.currentTarget.querySelector<HTMLAnchorElement>('a.card-image')
+  if (!link) return
+  if (event.metaKey || event.ctrlKey) window.open(link.href, '_blank', 'noopener')
+  else link.click()
+}
+
+export function ProjectCard({ project, compactTags = false, featured = false, style }: { project: Project; compactTags?: boolean; featured?: boolean; style?: CSSProperties }) {
   const copy = useCopy()
   const imageClass = project.slug === 'soundoshi' ? 'card-image card-image-wide relative' : 'card-image relative'
-  return <article className="project-card" style={style}>
-    <Link className={imageClass} href={projectPath(project.slug)} aria-label={format(copy.viewProject, { title: project.title })}>
+  return <article className={featured ? 'project-card project-card-featured' : 'project-card'} style={style} onClick={openFromCard}>
+    <Link className={imageClass} href={projectPath(project.slug)} onClick={(event) => openProject(event, projectPath(project.slug), navigateTo)} aria-label={format(copy.viewProject, { title: project.title })}>
       <img src={project.image} alt={format(copy.previewAlt, { title: project.title })} loading="lazy" width={project.imageWidth} height={project.imageHeight} />
       <span className="round-button grid place-items-center"><Icon name="up" size={16} /></span>
     </Link>
