@@ -186,6 +186,7 @@
     "technologies": [
       "Next.js",
       "Mapbox",
+      "Geocoding",
       "Strapi",
       "Headless CMS",
       "Heroku",
@@ -238,7 +239,7 @@
     "id": "project-10",
     "title": "Adchitects",
     "description": "Nowoczesna strona internetowa agencji tworzącej cyfrowe produkty, aplikacje, platformy webowe i rozwiązania e-commerce dla klientów z całego świata.",
-    "my-role": "Pracowałem jako full-stack developer przy stronie Adchitects, którą tworzyłem w Next.js wspólnie z deweloperem frontendowym. Współtworzyłem komponenty wielokrotnego użytku i połączyłem opisy realizacji ze Strapi, aby zespół mógł zarządzać ich treścią w CMS-ie. Pracowałem też nad integracją z HubSpotem po stronie serwera, która przesyła zapytania ze strony do CRM-u.",
+    "my-role": "Jako full-stack developer współtworzyłem stronę Adchitects w Next.js razem z frontend developerem. Budowałem komponenty wielokrotnego użytku i podpiąłem całą treść strony pod Strapi, dzięki czemu zespół może sam edytować ją w CMS-ie. Zająłem się też integracją z HubSpotem po stronie serwera: zapytania wysłane przez formularz na stronie trafiają bezpośrednio do CRM-u.",
     "technologies": [
       "Next.js",
       "Strapi",

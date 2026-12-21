@@ -237,7 +237,7 @@ export default function App() {
     <main id="main-content" tabIndex={-1} key={pathname} className={notFound ? 'page-enter not-found-page' : pathname === '/' ? undefined : 'page-enter'}>
       <Suspense fallback={<p className="frame route-loading" role="status">{copy.loading}</p>}>
         <RoutePosition url={url} pathname={pathname} onBackToTopChange={setBackToTopPath} />
-        {pathname === '/' ? <HomePage projects={projects} /> : pathname === projectsPath ? <ProjectsPage projects={projects} /> : project ? <ProjectDetailsPage project={project} previous={projects[projectIndex - 1]} next={projects[projectIndex + 1]} /> : <NotFoundPage />}
+        {pathname === '/' ? <HomePage projects={projects} /> : pathname === projectsPath ? <ProjectsPage projects={projects} /> : project ? <ProjectDetailsPage project={project} projects={projects} previous={projects[projectIndex - 1]} next={projects[projectIndex + 1]} /> : <NotFoundPage />}
       </Suspense>
     </main>
     <footer>

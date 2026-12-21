@@ -42,6 +42,12 @@
     "nonprofit": "Non-profit"
   },
   "projectDates": "Project dates",
+  "projectStories": "Project stories",
+  "watchStories": "Watch as stories",
+  "pauseStories": "Pause stories",
+  "playStories": "Play stories",
+  "closeStories": "Close stories",
+  "viewProject": "View {title}",
   "previousProject": "Previous project",
   "nextProject": "Next project",
   "previewAlt": "{title} preview",

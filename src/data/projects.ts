@@ -20,6 +20,7 @@ export interface Project {
   excerpt?: string
   technologies: string[]
   image: string
+  mobileImage?: string
   coverAlt?: string
   imageWidth?: number
   imageHeight?: number
@@ -51,6 +52,9 @@ const imageDimensions: Partial<Record<string, readonly [width: number, height: n
   '/projects/betting-league.png': [1920, 934],
 }
 
+// Phone-sized captures used by the stories viewer, in public/projects/mobile/<slug>.jpg.
+const mobileCaptures = new Set(['landing-banach', 'landing-soundoshi', 'paybsv', 'wiesz-czemu-mowi-sie-tu-szyfrem', 'kupbsv', 'soundoshi', 'calo', 'next-stop-earth', 'ask-sustainable', 'adchitects', 'sbg-funding', 'codeway', 'tn-museum', 'betting-league'])
+
 const polishArchive = new Map(archivePl.map((project) => [project.id, project]))
 const newestFirst = [...archiveEn].sort((a, b) =>
   b.createdAt.end.localeCompare(a.createdAt.end) ||
@@ -62,9 +66,10 @@ export function projectsFor(language: Language): Project[] {
     const item = language === 'pl' ? polishArchive.get(original.id) ?? original : original
     const [imageWidth, imageHeight] = imageDimensions[item.image] ?? []
     const { projectType } = original
+    const slug = original.image.split('/').pop()!.replace(/\.[^.]+$/, '')
     return {
       id: original.id,
-      slug: original.image.split('/').pop()!.replace(/\.[^.]+$/, ''),
+      slug,
       title: item.title,
       projectType: projectType === 'commercial' || projectType === 'nonprofit' ? projectType : undefined,
       createdAt: original.createdAt,
@@ -72,6 +77,7 @@ export function projectsFor(language: Language): Project[] {
       excerpt: item.excerpt,
       technologies: item.technologies,
       image: item.image,
+      mobileImage: mobileCaptures.has(slug) ? `/projects/mobile/${slug}.jpg` : undefined,
       coverAlt: item.coverAlt,
       imageWidth,
       imageHeight,
