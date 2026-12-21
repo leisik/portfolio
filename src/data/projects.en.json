@@ -11,6 +11,8 @@
       "CSS",
       "HTML",
       "Next.js",
+      "React",
+      "TypeScript",
       "Vercel"
     ],
     "image": "/projects/landing-banach.png",
@@ -32,6 +34,7 @@
     "technologies": [
       "Next.js",
       "React",
+      "TypeScript",
       "Tailwind CSS",
       "Framer Motion"
     ],
@@ -56,6 +59,8 @@
       "CSS",
       "HTML",
       "Next.js",
+      "React",
+      "TypeScript",
       "Vercel",
       "Blockchain",
       "LiveChat",
@@ -79,6 +84,8 @@
     "my-role": "Collaborated with the client on the design, developed the website, managed its production launch, and maintained it after release.",
     "technologies": [
       "Next.js",
+      "React",
+      "TypeScript",
       "Axios",
       "REST API",
       "MongoDB",
@@ -107,6 +114,7 @@
     "technologies": [
       "Next.js",
       "React",
+      "TypeScript",
       "API",
       "Axios",
       "Blockchain",
@@ -129,9 +137,10 @@
   {
     "id": "project-06",
     "title": "Soundoshi",
-    "description": "A Web3 music streaming platform built around a blockchain-based token economy.",
-    "my-role": "Led frontend development, reviewed and approved UI designs, collaborated with the team on feature implementation, and conducted code reviews.",
+    "description": "A Web3 music streaming platform built around a blockchain-based token economy. The project took part in a 3-month accelerator for blockchain startups, grew into a startup, and secured seed funding.",
+    "my-role": "Coordinated a team of 7. Led frontend development, reviewed and approved UI designs, collaborated with the team on feature implementation, and conducted code reviews.",
     "technologies": [
+      "React",
       "Zustand",
       "React Query",
       "Audio Streaming",
@@ -156,7 +165,8 @@
     "createdAt": {
       "start": "2022-04",
       "end": "2023-07"
-    }
+    },
+    "excerpt": "A Web3 music streaming platform built around a blockchain-based token economy."
   },
   {
     "id": "project-07",
@@ -167,6 +177,8 @@
       "TypeScript",
       "WordPress",
       "Next.js",
+      "React",
+      "Node.js",
       "SCSS Modules",
       "GraphQL",
       "Framer Motion",
@@ -191,7 +203,10 @@
     "my-role": "I led development of Next Stop Earth, an interactive travel discovery site built with Next.js and Mapbox. I set up the code repository and configured Strapi to manage points of interest, curated collections, and travel stories. I coordinated directly with the U.S.-based client and managed the production rollout.",
     "technologies": [
       "Next.js",
+      "React",
+      "Node.js",
       "Mapbox",
+      "Geocoding",
       "Strapi",
       "Headless CMS",
       "Heroku",
@@ -227,6 +242,8 @@
       "NextAuth.js",
       "Finance",
       "Next.js",
+      "React",
+      "Node.js",
       "SCSS Modules",
       "Azure",
       "GitHub Actions"
@@ -248,6 +265,7 @@
     "my-role": "I worked as a full-stack developer on the Adchitects website, collaborating with a frontend developer to build the site in Next.js. I helped build reusable page components and connected the case studies to Strapi so the team could manage content through the CMS. I also worked on the server-side HubSpot integration that sends website inquiries to the CRM.",
     "technologies": [
       "Next.js",
+      "React",
       "Strapi",
       "Headless CMS",
       "Tailwind CSS",
@@ -272,9 +290,10 @@
     "id": "project-11",
     "title": "SBG Funding",
     "description": "A multi-step web application that lets business owners start the process of applying for business funding.",
-    "my-role": "Rebuilt the original four-step WordPress funding application from scratch. The old form grouped many questions into a single step. The redesign made the form more visually appealing, cut the time applicants spent filling it out by 37%, and reduced the drop-off rate by 23%. Integrated the application with Salesforce, stored application data in Firebase, and added email and phone verification and real-time validation for email addresses, phone numbers, tax IDs, and Social Security numbers. Implemented PDF agreement generation and integrated DocuSign for electronic signatures.",
     "technologies": [
       "Next.js",
+      "React",
+      "Node.js",
       "React Hook Form",
       "Salesforce",
       "GraphQL",
@@ -295,6 +314,24 @@
     "createdAt": {
       "start": "2025-07",
       "end": "2026-01"
+    },
+    "roleBreakdown": {
+      "problem": "The original four-step WordPress funding application grouped many questions into a single step.",
+      "actions": [
+        "Rebuilt the application from scratch and redesigned the form.",
+        "Integrated the application with Salesforce.",
+        "Stored application data in Firebase.",
+        "Added email and phone verification.",
+        "Added real-time validation for email addresses, phone numbers, tax IDs, and Social Security numbers.",
+        "Implemented PDF agreement generation.",
+        "Integrated DocuSign for electronic signatures.",
+        "Used Plaid."
+      ],
+      "results": [
+        "The new form was more visually appealing.",
+        "Applicants spent 37% less time filling it out.",
+        "The drop-off rate fell by 23%."
+      ]
     }
   },
   {

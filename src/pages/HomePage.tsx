@@ -67,7 +67,7 @@ export default function HomePage({ projects }: { projects: Project[] }) {
 
 function HomeProjects({ projects }: { projects: Project[] }) {
   const copy = useCopy()
-  const mobile = useSyncExternalStore(subscribeToProjectLayout, projectLayoutIsMobile)
+  const mobile = useSyncExternalStore(subscribeToProjectLayout, projectLayoutIsMobile, () => false)
   const [olderProjectsExpanded, setOlderProjectsExpanded] = useState(mobileOlderProjectsExpanded)
   const olderProjectsPanel = useRef<HTMLDivElement>(null)
   const focusFirstProject = useRef(false)

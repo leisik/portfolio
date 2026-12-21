@@ -1,10 +1,11 @@
-import { useContext, useState } from 'react'
+import { useContext, useState, useSyncExternalStore } from 'react'
 import { projectPath, projectsPath, type Project } from '../data/projects'
 import { format } from '../data/language'
 import { LanguageContext, useCopy } from '../components/language-context'
 import { Icon, ProjectCard, Tags } from '../components/portfolio-ui'
 import { Link } from '../components/navigation'
 import { goBack } from '../components/route-state'
+import { ProjectStories } from '../components/ProjectStories'
 import { TitleText } from '../components/TitleText'
 
 const projectThumbnails = import.meta.glob<string>('../assets/project-thumbnails/*.jpg', {
@@ -12,6 +13,19 @@ const projectThumbnails = import.meta.glob<string>('../assets/project-thumbnails
   import: 'default',
   query: '?url',
 })
+
+const phoneQuery = '(max-width: 740px)'
+function usePhone() {
+  return useSyncExternalStore(
+    (callback) => {
+      const query = matchMedia(phoneQuery)
+      query.addEventListener('change', callback)
+      return () => query.removeEventListener('change', callback)
+    },
+    () => matchMedia(phoneQuery).matches,
+    () => false,
+  )
+}
 
 function externalUrl(value?: string | null) {
   try {
@@ -42,10 +56,12 @@ function ProjectNavLink({ project, direction }: { project: Project; direction: '
   </Link>
 }
 
-export function ProjectDetailsPage({ project, previous, next }: { project: Project; previous?: Project; next?: Project }) {
+export function ProjectDetailsPage({ project, projects, previous, next }: { project: Project; projects: Project[]; previous?: Project; next?: Project }) {
   const copy = useCopy()
   const language = useContext(LanguageContext)
   const [previewOpen, setPreviewOpen] = useState(false)
+  const [storiesOpen, setStoriesOpen] = useState(false)
+  const screenshotUrl = usePhone() && project.mobileImage ? project.mobileImage : project.image
   const { start, end } = project.createdAt
   const dateFormatter = new Intl.DateTimeFormat(language, { month: 'long', year: 'numeric', timeZone: 'UTC' })
   const projectDates = dateFormatter.formatRange(new Date(`${start}-01T00:00:00Z`), new Date(`${end}-01T00:00:00Z`))
@@ -72,12 +88,14 @@ export function ProjectDetailsPage({ project, previous, next }: { project: Proje
         </dl>
       </div>
       <div className="detail-preview-actions flex flex-wrap gap-3">
+        <button className="button button-outline inline-flex items-center gap-2" type="button" onClick={() => setStoriesOpen(true)}>{copy.watchStories}<Icon name="play" size={14} /></button>
         {siteUrl && <a className={`button ${previewUrl ? 'button-outline' : 'button-dark'} detail-open-site inline-flex items-center gap-2`} href={siteUrl} target="_blank" rel="noopener noreferrer">{copy.openSite}<Icon name="up" size={14} /></a>}
         {previewUrl ? <button className="button button-dark detail-preview-toggle inline-flex items-center gap-2" type="button" aria-expanded={previewOpen} aria-controls="project-media" onClick={() => setPreviewOpen((open) => !open)}>
           {previewOpen ? copy.hidePreview : copy.livePreview}<Icon name={previewOpen ? 'close' : 'monitor'} size={14} />
-        </button> : <a className={`button ${siteUrl ? 'button-outline' : 'button-dark'} inline-flex items-center gap-2`} href={project.image} target="_blank" rel="noopener noreferrer">{copy.viewScreenshot}<Icon name="up" size={14} /></a>}
+        </button> : !siteUrl && <a className="button button-dark inline-flex items-center gap-2" href={screenshotUrl} target="_blank" rel="noopener noreferrer">{copy.viewScreenshot}<Icon name="up" size={14} /></a>}
       </div>
     </header>
+    {storiesOpen && <ProjectStories projects={projects} startIndex={Math.max(0, projects.findIndex((item) => item.id === project.id))} onClose={() => setStoriesOpen(false)} />}
     <div id="project-media" data-back-to-top-after>
       {previewOpen && previewUrl ? <iframe
         className="detail-preview-frame"
@@ -90,7 +108,11 @@ export function ProjectDetailsPage({ project, previous, next }: { project: Proje
     </div>
     <div className="detail-content">
       {project.problem && project.solution && <section><h2><TitleText>{copy.problemSolution}</TitleText></h2><p>{project.problem}</p><p>{project.solution}</p></section>}
-      <section><h2><TitleText>{copy.myRole}</TitleText></h2><p>{project.role}</p></section>
+      {project.roleBreakdown ? <>
+        <section><h2><TitleText>{copy.problem}</TitleText></h2><p>{project.roleBreakdown.problem}</p></section>
+        <section><h2><TitleText>{copy.whatIDid}</TitleText></h2><ul className="feature-list">{project.roleBreakdown.actions.map((action) => <li key={action}>{action}</li>)}</ul></section>
+        <section><h2><TitleText>{copy.results}</TitleText></h2><ul className="feature-list">{project.roleBreakdown.results.map((result) => <li key={result}>{result}</li>)}</ul></section>
+      </> : project.role && <section><h2><TitleText>{copy.myRole}</TitleText></h2><p>{project.role}</p></section>}
       <section><h2><TitleText>{copy.stack}</TitleText></h2><Tags project={project} /></section>
       {project.features?.length && <section><h2><TitleText>{copy.features}</TitleText></h2><ul className="feature-list">{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></section>}
       {project.screenshots?.length && <section><h2><TitleText>{copy.screenshots}</TitleText></h2>{project.screenshots.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</section>}

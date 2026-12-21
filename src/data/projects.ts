@@ -10,6 +10,13 @@ export function projectPath(slug: string) {
 
 export type ProjectType = 'commercial' | 'nonprofit'
 
+/** A role told as a short case study, for projects where the numbers matter. */
+export interface RoleBreakdown {
+  problem: string
+  actions: string[]
+  results: string[]
+}
+
 export interface Project {
   id: string
   slug: string
@@ -20,13 +27,15 @@ export interface Project {
   excerpt?: string
   technologies: string[]
   image: string
+  mobileImage?: string
   coverAlt?: string
   imageWidth?: number
   imageHeight?: number
   livePreview?: boolean
   problem?: string
   solution?: string
-  role: string
+  role?: string
+  roleBreakdown?: RoleBreakdown
   features?: string[]
   screenshots?: { src: string; alt: string }[]
   demo?: string | null
@@ -51,8 +60,14 @@ const imageDimensions: Partial<Record<string, readonly [width: number, height: n
   '/projects/betting-league.png': [1920, 934],
 }
 
+// Phone-sized captures used by the stories viewer, in public/projects/mobile/<slug>.jpg.
+const mobileCaptures = new Set(['landing-banach', 'landing-soundoshi', 'paybsv', 'wiesz-czemu-mowi-sie-tu-szyfrem', 'kupbsv', 'soundoshi', 'calo', 'next-stop-earth', 'ask-sustainable', 'adchitects', 'sbg-funding', 'codeway', 'tn-museum', 'betting-league'])
+
 const polishArchive = new Map(archivePl.map((project) => [project.id, project]))
+// SBG Funding is shown first, ahead of newer projects. Everything else follows newest first.
+const pinnedFirstId = 'project-11'
 const newestFirst = [...archiveEn].sort((a, b) =>
+  Number(b.id === pinnedFirstId) - Number(a.id === pinnedFirstId) ||
   b.createdAt.end.localeCompare(a.createdAt.end) ||
   b.createdAt.start.localeCompare(a.createdAt.start),
 )
@@ -62,9 +77,10 @@ export function projectsFor(language: Language): Project[] {
     const item = language === 'pl' ? polishArchive.get(original.id) ?? original : original
     const [imageWidth, imageHeight] = imageDimensions[item.image] ?? []
     const { projectType } = original
+    const slug = original.image.split('/').pop()!.replace(/\.[^.]+$/, '')
     return {
       id: original.id,
-      slug: original.image.split('/').pop()!.replace(/\.[^.]+$/, ''),
+      slug,
       title: item.title,
       projectType: projectType === 'commercial' || projectType === 'nonprofit' ? projectType : undefined,
       createdAt: original.createdAt,
@@ -72,11 +88,13 @@ export function projectsFor(language: Language): Project[] {
       excerpt: item.excerpt,
       technologies: item.technologies,
       image: item.image,
+      mobileImage: mobileCaptures.has(slug) ? `/projects/mobile/${slug}.jpg` : undefined,
       coverAlt: item.coverAlt,
       imageWidth,
       imageHeight,
       livePreview: original.livePreview,
       role: item['my-role'],
+      roleBreakdown: item.roleBreakdown,
       features: item.features,
       demo: item.demoUrl,
       repository: item.sourceUrl?.startsWith('https://github.com/') ? item.sourceUrl : undefined,

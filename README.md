@@ -9,7 +9,7 @@ My personal portfolio, built with React, TypeScript and Vite.
 - Shared-element transitions between project cards and project pages, using the View Transitions API
 - Skills and technologies bento grid, where each technology links to the projects that use it
 - Contact form backed by a Netlify Function and Resend
-- Prerendered pages with route-specific metadata and social previews
+- Prerendered pages: the homepage, the project list and every project page ship with their full text in the HTML, plus route-specific metadata and social previews
 - Support for the operating system’s reduced-motion preference
 
 ## Development
@@ -31,7 +31,7 @@ npm run preview  # preview the production build
 
 ## Deployment
 
-The site is built for Netlify and publishes from `dist/`. The build writes HTML for the homepage, the project list and each project page. Project URLs use trailing slashes. On another static host, serve directory indexes and use the generated `404.html` for missing URLs.
+The site is built for Netlify and publishes from `dist/`. The build writes HTML for the homepage, the project list and each project page, then renders the React app into each file (`scripts/prerender.mjs`). The prerendered text is English. In the browser, the page is hydrated for English visitors and re-rendered in Polish for Polish ones. Project URLs use trailing slashes. On another static host, serve directory indexes and use the generated `404.html` for missing URLs.
 
 Canonical URLs, social image URLs and the sitemap use the Netlify site’s primary URL. Set `VITE_SITE_URL` to override it or to build on another host.
 
@@ -51,6 +51,6 @@ Set them in Netlify for production. For local testing, put them in a `.env` file
 
 - **Profile and links:** `src/data/profile.ts`
 - **Interface copy and bio:** `src/data/content.en.json` and `src/data/content.pl.json`
-- **Projects:** `src/data/projects.en.json` and `src/data/projects.pl.json`. Keep IDs matching in both files. Projects are sorted by completion month, and the newest is featured on the homepage. URL slugs come from the English image filenames.
+- **Projects:** `src/data/projects.en.json` and `src/data/projects.pl.json`. Keep IDs matching in both files. Projects are sorted by completion month, except SBG Funding, which is pinned first (`pinnedFirstId` in `projects.ts`) and featured on the homepage. URL slugs come from the English image filenames.
 - **Technologies:** `src/data/technologies.ts`. Logos are in `public/technology-logos`, with sources listed in `src/data/technology-logos.json`.
 - **Colors and styles:** CSS variables in `src/index.css`

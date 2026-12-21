@@ -174,7 +174,6 @@ function SkillsArea({ definition, projects }: { definition: (typeof definitions)
             type="button"
             className="skills-chip"
             aria-pressed={selected === technology}
-            aria-label={`${label(technology)}, ${format(copy.skillsSection.projectCount, { count: String(count) })}`}
             onClick={() => setSelected(selected === technology ? undefined : technology)}
           >{content}<Icon name="next" size={12} /></button>
           : <span className="skills-chip">{content}</span>}</li>

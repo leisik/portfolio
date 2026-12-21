@@ -11,6 +11,8 @@
       "CSS",
       "HTML",
       "Next.js",
+      "React",
+      "TypeScript",
       "Vercel"
     ],
     "image": "/projects/landing-banach.png",
@@ -31,6 +33,7 @@
     "technologies": [
       "Next.js",
       "React",
+      "TypeScript",
       "Tailwind CSS",
       "Framer Motion"
     ],
@@ -54,6 +57,8 @@
       "CSS",
       "HTML",
       "Next.js",
+      "React",
+      "TypeScript",
       "Vercel",
       "Blockchain",
       "LiveChat",
@@ -76,6 +81,8 @@
     "my-role": "Współpracowałem z klientem nad projektem strony, zbudowałem ją, przeprowadziłem wdrożenie produkcyjne i odpowiadałem za jej utrzymanie po uruchomieniu.",
     "technologies": [
       "Next.js",
+      "React",
+      "TypeScript",
       "Axios",
       "REST API",
       "MongoDB",
@@ -103,6 +110,7 @@
     "technologies": [
       "Next.js",
       "React",
+      "TypeScript",
       "API",
       "Axios",
       "Blockchain",
@@ -124,9 +132,10 @@
   {
     "id": "project-06",
     "title": "Soundoshi",
-    "description": "Platforma Web3 do strumieniowego odtwarzania muzyki, wykorzystująca system tokenów oparty na blockchainie.",
-    "my-role": "Kierowałem pracami nad frontendem, oceniałem i zatwierdzałem projekty interfejsu, współpracowałem z zespołem przy wdrażaniu funkcji i przeprowadzałem przeglądy kodu.",
+    "description": "Platforma Web3 do strumieniowego odtwarzania muzyki, wykorzystująca system tokenów oparty na blockchainie. Projekt wziął udział w trzymiesięcznym akceleratorze dla startupów blockchainowych, rozwinął się w startup i pozyskał finansowanie typu seed.",
+    "my-role": "Koordynowałem zespół siedmiu osób. Kierowałem pracami nad frontendem, oceniałem i zatwierdzałem projekty interfejsu, współpracowałem z zespołem przy wdrażaniu funkcji i przeprowadzałem przeglądy kodu.",
     "technologies": [
+      "React",
       "Zustand",
       "React Query",
       "Audio Streaming",
@@ -151,7 +160,8 @@
     "createdAt": {
       "start": "2022-04",
       "end": "2023-07"
-    }
+    },
+    "excerpt": "Platforma Web3 do strumieniowego odtwarzania muzyki, wykorzystująca system tokenów oparty na blockchainie."
   },
   {
     "id": "project-07",
@@ -162,6 +172,8 @@
       "TypeScript",
       "WordPress",
       "Next.js",
+      "React",
+      "Node.js",
       "SCSS Modules",
       "GraphQL",
       "Framer Motion",
@@ -185,7 +197,10 @@
     "my-role": "Kierowałem pracami nad Next Stop Earth, interaktywną platformą do odkrywania miejsc wartych odwiedzenia, stworzoną z wykorzystaniem Next.js i Mapbox. Założyłem repozytorium kodu i skonfigurowałem Strapi do zarządzania punktami zainteresowania, tematycznymi kolekcjami i relacjami z podróży. Koordynowałem prace bezpośrednio z klientem ze Stanów Zjednoczonych i odpowiadałem za wdrożenie produkcyjne.",
     "technologies": [
       "Next.js",
+      "React",
+      "Node.js",
       "Mapbox",
+      "Geocoding",
       "Strapi",
       "Headless CMS",
       "Heroku",
@@ -220,6 +235,8 @@
       "NextAuth.js",
       "Finance",
       "Next.js",
+      "React",
+      "Node.js",
       "SCSS Modules",
       "Azure",
       "GitHub Actions"
@@ -238,9 +255,10 @@
     "id": "project-10",
     "title": "Adchitects",
     "description": "Nowoczesna strona internetowa agencji tworzącej cyfrowe produkty, aplikacje, platformy webowe i rozwiązania e-commerce dla klientów z całego świata.",
-    "my-role": "Pracowałem jako full-stack developer przy stronie Adchitects, którą tworzyłem w Next.js wspólnie z deweloperem frontendowym. Współtworzyłem komponenty wielokrotnego użytku i połączyłem opisy realizacji ze Strapi, aby zespół mógł zarządzać ich treścią w CMS-ie. Pracowałem też nad integracją z HubSpotem po stronie serwera, która przesyła zapytania ze strony do CRM-u.",
+    "my-role": "Jako full-stack developer współtworzyłem stronę Adchitects w Next.js z drugim developerem. Budowałem komponenty wielokrotnego użytku i podpiąłem całą treść strony pod Strapi, dzięki czemu zespół może sam edytować ją w CMS-ie. Zająłem się też integracją z HubSpotem po stronie serwera: zapytania wysłane przez formularz na stronie trafiają bezpośrednio do CRM-u.",
     "technologies": [
       "Next.js",
+      "React",
       "Strapi",
       "Headless CMS",
       "Tailwind CSS",
@@ -264,9 +282,10 @@
     "id": "project-11",
     "title": "SBG Funding",
     "description": "Wieloetapowa aplikacja webowa umożliwiająca przedsiębiorcom rozpoczęcie procesu ubiegania się o finansowanie biznesu.",
-    "my-role": "Przebudowałem od podstaw czteroetapowy formularz wniosku o finansowanie oparty na WordPressie, który wyświetlał wiele pytań na jednym etapie. Nowa wersja formularza była atrakcyjniejsza wizualnie, skróciła czas wypełniania o 37% i zmniejszyła odsetek porzuconych wniosków o 23%. Zintegrowałem formularz z Salesforce i wdrożyłem zapisywanie danych w Firebase. Dodałem weryfikację adresów e-mail i numerów telefonu oraz sprawdzanie poprawności adresów e-mail, numerów telefonu, identyfikatorów podatkowych i numerów Social Security (SSN) podczas wpisywania. Wdrożyłem generowanie umów w formacie PDF oraz zintegrowałem formularz z DocuSign, aby umożliwić ich elektroniczne podpisywanie.",
     "technologies": [
       "Next.js",
+      "React",
+      "Node.js",
       "React Hook Form",
       "Salesforce",
       "GraphQL",
@@ -287,6 +306,24 @@
     "createdAt": {
       "start": "2025-07",
       "end": "2026-01"
+    },
+    "roleBreakdown": {
+      "problem": "Oryginalny czteroetapowy formularz wniosku o finansowanie, oparty na WordPressie, wyświetlał wiele pytań na jednym etapie.",
+      "actions": [
+        "Przebudowałem aplikację od podstaw i zaprojektowałem formularz na nowo.",
+        "Zintegrowałem aplikację z Salesforce.",
+        "Wdrożyłem zapisywanie danych wniosków w Firebase.",
+        "Dodałem weryfikację adresów e-mail i numerów telefonu.",
+        "Dodałem sprawdzanie poprawności adresów e-mail, numerów telefonu, identyfikatorów podatkowych i numerów Social Security (SSN) podczas wpisywania.",
+        "Wdrożyłem generowanie umów w formacie PDF.",
+        "Zintegrowałem DocuSign, aby umożliwić elektroniczne podpisywanie umów.",
+        "Wykorzystałem Plaid."
+      ],
+      "results": [
+        "Nowa wersja formularza była atrakcyjniejsza wizualnie.",
+        "Czas wypełniania formularza skrócił się o 37%.",
+        "Odsetek porzuconych wniosków zmniejszył się o 23%."
+      ]
     }
   },
   {

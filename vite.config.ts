@@ -21,7 +21,7 @@ function renderMetadata(html: string, pathname: string, project: Project | undef
   return html.replace('<!-- page-metadata -->', () => head.join('\n    '))
 }
 
-export default defineConfig(({ mode, isPreview }) => {
+export default defineConfig(({ mode, isPreview, isSsrBuild }) => {
   const siteUrl = loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL || (process.env.NETLIFY ? process.env.URL : undefined)
   const site = siteUrl ? new URL(siteUrl) : undefined
   if (site && site.protocol !== 'https:' && site.protocol !== 'http:') {
@@ -75,6 +75,8 @@ export default defineConfig(({ mode, isPreview }) => {
         generateBundle: {
           order: 'post',
           handler(_, bundle) {
+            // The server build only feeds scripts/prerender.mjs. The pages come from the client build.
+            if (isSsrBuild) return
             const index = bundle['index.html']
             if (index?.type !== 'asset' || typeof index.source !== 'string') {
               this.error('The portfolio build did not generate index.html.')

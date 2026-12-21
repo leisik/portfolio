@@ -3,6 +3,8 @@ import { returnToProjectCard } from './project-transition'
 
 const navigationEvent = 'portfolio:navigate'
 const scrollPositions = new Map<string, number>()
+// The same module is loaded by the build-time prerender, where there is no window.
+const browser = typeof window !== 'undefined'
 
 function subscribe(callback: () => void) {
   window.addEventListener(navigationEvent, callback)
@@ -15,8 +17,8 @@ function snapshot() {
   return location.pathname + location.search + location.hash
 }
 
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
-let current = snapshot()
+if (browser && 'scrollRestoration' in history) history.scrollRestoration = 'manual'
+let current = browser ? snapshot() : '/'
 let restoreScroll = false
 // The URL React renders. It can trail the address bar until a view transition has captured the old page.
 let displayed = current
@@ -26,17 +28,20 @@ function commit() {
   window.dispatchEvent(new Event(navigationEvent))
 }
 
-window.addEventListener('popstate', (event) => {
-  const previous = current
-  scrollPositions.set(current, window.scrollY)
-  current = snapshot()
-  restoreScroll = true
-  // The browser already animated this one, for example an iOS swipe back.
-  if (event.hasUAVisualTransition || !returnToProjectCard(previous, current, commit, false)) commit()
-})
+if (browser) {
+  window.addEventListener('popstate', (event) => {
+    const previous = current
+    scrollPositions.set(current, window.scrollY)
+    current = snapshot()
+    restoreScroll = true
+    // The browser already animated this one, for example an iOS swipe back.
+    if (event.hasUAVisualTransition || !returnToProjectCard(previous, current, commit, false)) commit()
+  })
+}
 
-export function useLocation() {
-  return useSyncExternalStore(subscribe, () => displayed)
+/** `serverUrl` is the page being prerendered. In the browser, hydration uses the real address. */
+export function useLocation(serverUrl = '/') {
+  return useSyncExternalStore(subscribe, () => displayed, () => browser ? displayed : serverUrl)
 }
 
 export function restorePosition(url: string) {
