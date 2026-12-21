@@ -57,7 +57,7 @@ export const hiddenFromSkills = new Set(['HTML', 'CSS', 'JavaScript', 'App Route
 
 // Using the key means using the values too, so projects don't need to tag both.
 const implications: Record<string, string[]> = {
-  'Next.js': ['React', 'Node.js'],
+  'Next.js': ['React'],
   'NextAuth.js': ['Next.js'],
   'Material UI': ['React'],
   Zustand: ['React'],

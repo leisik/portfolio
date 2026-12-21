@@ -9,10 +9,12 @@ import { content, type Language } from './data/language'
 import { updatePageMetadata } from './components/page-metadata'
 import { pagePath } from './data/seo'
 import { LanguageContext, useCopy } from './components/language-context'
+import { initialLanguage } from './components/initial-language'
 import HomePage from './pages/HomePage'
+import { ProjectDetailsPage, ProjectsPage } from './pages/ProjectPages'
 
-const ProjectsPage = lazy(() => import('./pages/ProjectPages').then((module) => ({ default: module.ProjectsPage })))
-const ProjectDetailsPage = lazy(() => import('./pages/ProjectPages').then((module) => ({ default: module.ProjectDetailsPage })))
+// Only the 404 page is loaded on demand. The homepage and project pages are in the first bundle, so they can be
+// prerendered into the HTML and never show a loading state.
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const copyrightYear = new Date().getFullYear()
 const sections = ['about', 'work', 'skills', 'contact'] as const
@@ -166,22 +168,13 @@ function RoutePosition({ url, pathname, onBackToTopChange }: {
   return null
 }
 
-function initialLanguage(): Language {
-  try {
-    const saved = localStorage.getItem('portfolio-language')
-    if (saved === 'pl' || saved === 'en') return saved
-  } catch {
-    // Storage is unavailable, so fall back to the browser language.
-  }
-  return navigator.language?.toLowerCase().startsWith('pl') ? 'pl' : 'en'
-}
-
-export default function App() {
-  const [language, setLanguage] = useState(initialLanguage)
+/** The prerendered pages are English, so `prerenderUrl` also means English. */
+export default function App({ prerenderUrl }: { prerenderUrl?: string }) {
+  const [language, setLanguage] = useState<Language>(() => prerenderUrl ? 'en' : initialLanguage())
   const [backToTopPath, setBackToTopPath] = useState<string>()
   const previousLanguage = useRef(language)
   const copy = content[language]
-  const url = useLocation()
+  const url = useLocation(prerenderUrl)
   const pathname = pagePath(url)
   const projects = useMemo(() => projectsFor(language), [language])
   const projectIndex = projects.findIndex((item) => pathname === projectPath(item.slug))
@@ -242,7 +235,7 @@ export default function App() {
     </main>
     <footer>
       <div className="frame site-footer">
-        <p>© {copyrightYear} {profile.name}</p>
+        <p suppressHydrationWarning>© {copyrightYear} {profile.name}</p>
         <div className="footer-socials">
           {profile.github && <a href={profile.github} aria-label="GitHub"><Icon name="github" /></a>}
           {profile.linkedin && <a href={profile.linkedin} aria-label="LinkedIn"><Icon name="linkedin" /></a>}

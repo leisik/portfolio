@@ -108,7 +108,11 @@ export function ProjectDetailsPage({ project, projects, previous, next }: { proj
     </div>
     <div className="detail-content">
       {project.problem && project.solution && <section><h2><TitleText>{copy.problemSolution}</TitleText></h2><p>{project.problem}</p><p>{project.solution}</p></section>}
-      <section><h2><TitleText>{copy.myRole}</TitleText></h2><p>{project.role}</p></section>
+      {project.roleBreakdown ? <>
+        <section><h2><TitleText>{copy.problem}</TitleText></h2><p>{project.roleBreakdown.problem}</p></section>
+        <section><h2><TitleText>{copy.whatIDid}</TitleText></h2><ul className="feature-list">{project.roleBreakdown.actions.map((action) => <li key={action}>{action}</li>)}</ul></section>
+        <section><h2><TitleText>{copy.results}</TitleText></h2><ul className="feature-list">{project.roleBreakdown.results.map((result) => <li key={result}>{result}</li>)}</ul></section>
+      </> : project.role && <section><h2><TitleText>{copy.myRole}</TitleText></h2><p>{project.role}</p></section>}
       <section><h2><TitleText>{copy.stack}</TitleText></h2><Tags project={project} /></section>
       {project.features?.length && <section><h2><TitleText>{copy.features}</TitleText></h2><ul className="feature-list">{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></section>}
       {project.screenshots?.length && <section><h2><TitleText>{copy.screenshots}</TitleText></h2>{project.screenshots.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</section>}

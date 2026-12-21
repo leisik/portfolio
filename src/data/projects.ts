@@ -10,6 +10,13 @@ export function projectPath(slug: string) {
 
 export type ProjectType = 'commercial' | 'nonprofit'
 
+/** A role told as a short case study, for projects where the numbers matter. */
+export interface RoleBreakdown {
+  problem: string
+  actions: string[]
+  results: string[]
+}
+
 export interface Project {
   id: string
   slug: string
@@ -27,7 +34,8 @@ export interface Project {
   livePreview?: boolean
   problem?: string
   solution?: string
-  role: string
+  role?: string
+  roleBreakdown?: RoleBreakdown
   features?: string[]
   screenshots?: { src: string; alt: string }[]
   demo?: string | null
@@ -56,7 +64,10 @@ const imageDimensions: Partial<Record<string, readonly [width: number, height: n
 const mobileCaptures = new Set(['landing-banach', 'landing-soundoshi', 'paybsv', 'wiesz-czemu-mowi-sie-tu-szyfrem', 'kupbsv', 'soundoshi', 'calo', 'next-stop-earth', 'ask-sustainable', 'adchitects', 'sbg-funding', 'codeway', 'tn-museum', 'betting-league'])
 
 const polishArchive = new Map(archivePl.map((project) => [project.id, project]))
+// SBG Funding is shown first, ahead of newer projects. Everything else follows newest first.
+const pinnedFirstId = 'project-11'
 const newestFirst = [...archiveEn].sort((a, b) =>
+  Number(b.id === pinnedFirstId) - Number(a.id === pinnedFirstId) ||
   b.createdAt.end.localeCompare(a.createdAt.end) ||
   b.createdAt.start.localeCompare(a.createdAt.start),
 )
@@ -83,6 +94,7 @@ export function projectsFor(language: Language): Project[] {
       imageHeight,
       livePreview: original.livePreview,
       role: item['my-role'],
+      roleBreakdown: item.roleBreakdown,
       features: item.features,
       demo: item.demoUrl,
       repository: item.sourceUrl?.startsWith('https://github.com/') ? item.sourceUrl : undefined,
