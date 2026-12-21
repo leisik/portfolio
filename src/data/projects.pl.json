@@ -239,7 +239,7 @@
     "id": "project-10",
     "title": "Adchitects",
     "description": "Nowoczesna strona internetowa agencji tworzącej cyfrowe produkty, aplikacje, platformy webowe i rozwiązania e-commerce dla klientów z całego świata.",
-    "my-role": "Jako full-stack developer współtworzyłem stronę Adchitects w Next.js razem z frontend developerem. Budowałem komponenty wielokrotnego użytku i podpiąłem całą treść strony pod Strapi, dzięki czemu zespół może sam edytować ją w CMS-ie. Zająłem się też integracją z HubSpotem po stronie serwera: zapytania wysłane przez formularz na stronie trafiają bezpośrednio do CRM-u.",
+    "my-role": "Jako full-stack developer współtworzyłem stronę Adchitects w Next.js z drugim developerem. Budowałem komponenty wielokrotnego użytku i podpiąłem całą treść strony pod Strapi, dzięki czemu zespół może sam edytować ją w CMS-ie. Zająłem się też integracją z HubSpotem po stronie serwera: zapytania wysłane przez formularz na stronie trafiają bezpośrednio do CRM-u.",
     "technologies": [
       "Next.js",
       "Strapi",
