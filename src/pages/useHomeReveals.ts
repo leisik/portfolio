@@ -1,6 +1,6 @@
 import { useLayoutEffect, type RefObject } from 'react'
 
-const revealSelector = '[data-home-reveal], [data-home-stagger] > :not([data-home-stagger-contents]), [data-home-stagger-contents] .project-card'
+const revealSelector = '[data-home-reveal], [data-home-stagger] > *'
 const staggerStep = 72
 const maxDelay = 288
 const viewportInset = 24
@@ -41,7 +41,7 @@ export function useHomeReveals(homepage: RefObject<HTMLElement | null>) {
       for (const target of ordered) {
         if (!pending.has(target)) continue
         settle(target)
-        if (reducedMotion.matches || target.hasAttribute('data-home-revealed') || document.documentElement.dataset.projectTransition === 'back' || target.matches(':focus-within') || target.closest('[data-mobile-disclosure]')) continue
+        if (reducedMotion.matches || target.hasAttribute('data-home-revealed') || document.documentElement.dataset.projectTransition === 'back' || target.matches(':focus-within')) continue
 
         const container = target.closest<HTMLElement>('[data-home-stagger]')
         const name = target.dataset.homeReveal

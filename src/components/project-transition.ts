@@ -50,7 +50,6 @@ export function openProject(event: MouseEvent<HTMLAnchorElement>, href: string, 
 const trimSlash = (path: string) => path.replace(/\/+$/, '') || '/'
 
 function isOnScreen(element: HTMLElement) {
-  if (element.closest('.project-disclosure:not([data-expanded]) .older-projects')) return false
   const { top, bottom, width, height } = element.getBoundingClientRect()
   const headerBottom = document.querySelector('.sticky-header')?.getBoundingClientRect().bottom ?? 0
   return width > 0 && height > 0 && bottom > headerBottom && top < window.innerHeight
