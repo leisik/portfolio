@@ -19,6 +19,15 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const copyrightYear = new Date().getFullYear()
 const sections = ['about', 'work', 'skills', 'contact'] as const
 
+function LanguageSwitch({ language, onLanguageChange }: { language: Language; onLanguageChange: (language: Language) => void }) {
+  const copy = useCopy()
+  return <div className="language-switch" role="group" aria-label={copy.language}>
+    <button type="button" lang="pl" aria-label="PL, Polski" aria-pressed={language === 'pl'} onClick={() => onLanguageChange('pl')}>PL</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" lang="en" aria-label="EN, English" aria-pressed={language === 'en'} onClick={() => onLanguageChange('en')}>EN</button>
+  </div>
+}
+
 function Navbar({ pathname, url, language, onLanguageChange }: {
   pathname: string
   url: string
@@ -120,15 +129,15 @@ function Navbar({ pathname, url, language, onLanguageChange }: {
             {sectionLinks}
             {githubLink}
           </nav>
-          <div className="header-actions">
-            <div className="language-switch" role="group" aria-label={copy.language}>
-              <button type="button" lang="pl" aria-label="PL, Polski" aria-pressed={language === 'pl'} onClick={() => onLanguageChange('pl')}>PL</button>
-              <span aria-hidden="true">/</span>
-              <button type="button" lang="en" aria-label="EN, English" aria-pressed={language === 'en'} onClick={() => onLanguageChange('en')}>EN</button>
-            </div>
+          <div className="menu-settings">
+            <LanguageSwitch language={language} onLanguageChange={onLanguageChange} />
             <ThemeToggle />
-            {githubLink}
           </div>
+        </div>
+        <div className="header-actions">
+          <LanguageSwitch language={language} onLanguageChange={onLanguageChange} />
+          <ThemeToggle />
+          {githubLink}
         </div>
       </div>
     </header>
